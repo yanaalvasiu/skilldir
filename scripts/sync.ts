@@ -115,8 +115,6 @@ for (const [i, e] of skillEntries.entries()) {
     rankScore: rank(r.stargazerCount, starsDelta7d, r.pushedAt),
   });
 }
-skills.sort((a, b) => b.rankScore - a.rankScore);
-writeFileSync('src/data/skills-index.json', JSON.stringify(skills, null, 2));
 
 // ---------- skill zips ----------
 // Folder zips are build artifacts: written to public/dl (gitignored), then shipped by the deploy.
@@ -145,6 +143,9 @@ async function buildZip(j: (typeof zipJobs)[number]) {
   writeFileSync(`public/dl/${j.id}.zip`, zipSync(files, { level: 9 }));
 }
 for (let i = 0; i < zipJobs.length; i += 8) await Promise.all(zipJobs.slice(i, i + 8).map((j) => buildZip(j).catch((e) => console.warn(`zip ${j.id}: ${e.message}`))));
+
+skills.sort((a, b) => b.rankScore - a.rankScore);
+writeFileSync('src/data/skills-index.json', JSON.stringify(skills, null, 2));
 
 // ---------- mcp ----------
 const mcpEntries = z.array(McpEntry).parse(parse(readFileSync('mcp.yml', 'utf8')));
