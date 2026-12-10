@@ -6,9 +6,9 @@
     "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
     "domain": "Research",
     "tags": [],
-    "stars": 494854,
+    "stars": 494866,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:50:49Z",
+    "updatedAt": "2026-12-10T03:00:57Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
@@ -23,9 +23,9 @@
     "description": "Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correctness and Evidence. Use for analysis bottlenecks and cache or query design; CI/test-suite optimization belongs to rea-ci-tests-audit.",
     "domain": "Agents",
     "tags": [],
-    "stars": 494854,
+    "stars": 494866,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:50:49Z",
+    "updatedAt": "2026-12-10T03:00:57Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
@@ -40,9 +40,9 @@
     "description": "Add or change a file format that inspect_artifact recognizes and extract_artifact extracts, such as a firmware image, ROM or compiled program container; not for provider-backed native analysis.",
     "domain": "Agents",
     "tags": [],
-    "stars": 494854,
+    "stars": 494866,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:50:49Z",
+    "updatedAt": "2026-12-10T03:00:57Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
@@ -57,7 +57,7 @@
     "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
     "domain": "Agents",
     "tags": [],
-    "stars": 335544,
+    "stars": 335548,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -65,7 +65,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/brainstorming/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill brainstorming",
-    "rankScore": 582.37
+    "rankScore": 582.36
   },
   {
     "id": "obra--systematic-debugging",
@@ -74,7 +74,7 @@
     "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
     "domain": "Agents",
     "tags": [],
-    "stars": 335544,
+    "stars": 335548,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -82,7 +82,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/systematic-debugging/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill systematic-debugging",
-    "rankScore": 582.37
+    "rankScore": 582.36
   },
   {
     "id": "obra--test-driven-development",
@@ -91,7 +91,7 @@
     "description": "Use when implementing any feature or bugfix, before writing implementation code",
     "domain": "Agents",
     "tags": [],
-    "stars": 335544,
+    "stars": 335548,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -99,7 +99,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/test-driven-development/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill test-driven-development",
-    "rankScore": 582.37
+    "rankScore": 582.36
   },
   {
     "id": "obra--writing-plans",
@@ -108,7 +108,7 @@
     "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
     "domain": "Agents",
     "tags": [],
-    "stars": 335544,
+    "stars": 335548,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -116,7 +116,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/writing-plans/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill writing-plans",
-    "rankScore": 582.37
+    "rankScore": 582.36
   },
   {
     "id": "obra--diagnosing-superpowers",
@@ -125,7 +125,7 @@
     "description": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
     "domain": "Agents",
     "tags": [],
-    "stars": 335544,
+    "stars": 335548,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -133,7 +133,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/diagnosing-superpowers/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill diagnosing-superpowers",
-    "rankScore": 582.37
+    "rankScore": 582.36
   },
   {
     "id": "DietrichGebert--ponytail",
@@ -142,15 +142,15 @@
     "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 207946,
+    "stars": 207950,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T01:28:36Z",
+    "updatedAt": "2026-12-10T02:54:59Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/skills/ponytail/SKILL.md",
     "installCmd": "npx skills add https://github.com/DietrichGebert/ponytail --skill ponytail",
-    "rankScore": 561.74
+    "rankScore": 561.79
   },
   {
     "id": "DietrichGebert--ponytail-audit",
@@ -159,15 +159,15 @@
     "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 207946,
+    "stars": 207950,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T01:28:36Z",
+    "updatedAt": "2026-12-10T02:54:59Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/skills/ponytail-audit/SKILL.md",
     "installCmd": "npx skills add https://github.com/DietrichGebert/ponytail --skill ponytail-audit",
-    "rankScore": 561.74
+    "rankScore": 561.79
   },
   {
     "id": "anthropics--frontend-design",
@@ -176,7 +176,7 @@
     "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
     "domain": "Design",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -193,7 +193,7 @@
     "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
     "domain": "Design",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -210,7 +210,7 @@
     "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
     "domain": "Agents",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -227,7 +227,7 @@
     "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
     "domain": "Backend",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -244,7 +244,7 @@
     "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -261,7 +261,7 @@
     "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -278,7 +278,7 @@
     "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -295,7 +295,7 @@
     "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user mentions \"deck,\" \"slides,\" \"presentation,\" or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. If a .pptx or .potx file needs to be opened, created, or touched, use this skill.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -312,7 +312,7 @@
     "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206416,
+    "stars": 206420,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -329,7 +329,7 @@
     "description": "Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub. Trigger on: \"how do I\", \"how can I\", \"getting started with\", \"what can Claude do\", \"teach me\", \"learn to use\"; questions about artifacts, projects, skills, plugins, connectors, MCP; requests about rolling Claude out to a team, class, or organization; and any ask for training materials, onboarding content, or learning resources. Use it when the user is learning how to use a feature or product — not when they are mid-task and just want the task done. This skill composes with other skills: after consulting product documentation to answer how a Claude feature works, also check here for a matching course or tutorial — a docs-grounded answer and an Academy recommendation belong together. Only recommend on a strong match; never invent Academy content.\n",
     "domain": "Design",
     "tags": [],
-    "stars": 206416,
+    "stars": 206421,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -346,7 +346,7 @@
     "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
     "domain": "Agents",
     "tags": [],
-    "stars": 206416,
+    "stars": 206421,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -363,9 +363,9 @@
     "description": "Operate a Dify server, through the dify_* MCP tools when they are available and through difyctl otherwise: find and run any operation, and build, test, publish and change Workflow and Chatflow apps. Use when the task involves Dify apps, a Dify server, the dify_find / dify_read / dify_write tools, or difyctl.",
     "domain": "Agents",
     "tags": [],
-    "stars": 162744,
+    "stars": 162745,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:49:21Z",
+    "updatedAt": "2026-12-10T03:00:31Z",
     "license": "NOASSERTION",
     "hasScripts": false,
     "compatibility": null,
@@ -380,9 +380,9 @@
     "description": "Use only when the user explicitly requests a review or audit of backend code under `api/`. Supports pending-change, file-focused, and pasted-diff reviews. Do not use for implementation-only requests, diagnosis without review intent, frontend code, or backend code outside `api/`.",
     "domain": "Backend",
     "tags": [],
-    "stars": 162744,
+    "stars": 162745,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:49:21Z",
+    "updatedAt": "2026-12-10T03:00:31Z",
     "license": "NOASSERTION",
     "hasScripts": false,
     "compatibility": null,
@@ -397,7 +397,7 @@
     "description": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the existing graph should answer the question before any raw file search. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools.",
     "domain": "Agents",
     "tags": [],
-    "stars": 159145,
+    "stars": 159152,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T01:27:19Z",
     "license": "Apache-2.0",
@@ -414,9 +414,9 @@
     "description": "Drive a real browser via Aside: open pages, click flows, take screenshots, check console. Use for: browse a page, open this url, take page screenshot. (gstack)",
     "domain": "Automation",
     "tags": [],
-    "stars": 143123,
+    "stars": 143126,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:48:12Z",
+    "updatedAt": "2026-12-10T02:55:30Z",
     "license": "MIT",
     "hasScripts": true,
     "compatibility": null,
@@ -431,9 +431,9 @@
     "description": "Auto-review pipeline: runs CEO, design, eng and DX reviews in order, auto-deciding. Use for: run all reviews, automatic review pipeline. (gstack)",
     "domain": "Agents",
     "tags": [],
-    "stars": 143123,
+    "stars": 143126,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:48:12Z",
+    "updatedAt": "2026-12-10T02:55:30Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
@@ -448,9 +448,9 @@
     "description": "Post-deploy canary monitoring. Use for: monitor after deploy, canary check. (gstack)",
     "domain": "DevOps",
     "tags": [],
-    "stars": 143123,
+    "stars": 143126,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:48:12Z",
+    "updatedAt": "2026-12-10T02:55:30Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
@@ -465,9 +465,9 @@
     "description": "Safety guardrails for destructive commands. Use for: be careful, warn before destructive, safety mode. (gstack)",
     "domain": "Agents",
     "tags": [],
-    "stars": 143123,
+    "stars": 143126,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:48:12Z",
+    "updatedAt": "2026-12-10T02:55:30Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
@@ -482,9 +482,9 @@
     "description": "Picks the right gstack skill: planning, review, QA, shipping, docs, security or design. Use for: gstack, which gstack skill, route this with gstack. (gstack)",
     "domain": "Other",
     "tags": [],
-    "stars": 143123,
+    "stars": 143126,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:48:12Z",
+    "updatedAt": "2026-12-10T02:55:30Z",
     "license": "MIT",
     "hasScripts": true,
     "compatibility": null,
@@ -499,7 +499,7 @@
     "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
     "domain": "Design",
     "tags": [],
-    "stars": 124625,
+    "stars": 124627,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T01:28:36Z",
     "license": "Apache-2.0",
@@ -516,7 +516,7 @@
     "description": "Land community pull requests as the contributor and answer community issues on thedotmack/claude-mem. Takes stock of every open PR (the owner's own included, except the ones the owner marked experimental) and community issue, triages each against the owner's merge philosophy and the cmem.ai hosted-service boundary, finishes somewhat-aligned PRs on the contributor's own branch, squash-merges so the contributor stays the commit author on main, thanks them by name, closes fixed issues with credit to reporter and fixer, keeps the private ledger and contributor roster current, and reports what it decided. Use when asked to \"go through the PRs\", \"merge contributor PRs\", \"help contributors with their PRs\", \"land the new community PRs\", \"triage new issues and PRs\", \"run the community sweep\", \"keep the momentum\", or \"grow the community\".",
     "domain": "Agents",
     "tags": [],
-    "stars": 122386,
+    "stars": 122387,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T19:51:25Z",
     "license": "Apache-2.0",
@@ -535,13 +535,13 @@
     "tags": [],
     "stars": 120754,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:47:20Z",
+    "updatedAt": "2026-12-10T02:52:03Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/paperclipai/paperclip/HEAD/skills/agentmail/SKILL.md",
     "installCmd": "npx skills add https://github.com/paperclipai/paperclip --skill agentmail",
-    "rankScore": 538.19
+    "rankScore": 538.18
   },
   {
     "id": "paperclipai--complain",
@@ -552,13 +552,13 @@
     "tags": [],
     "stars": 120754,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:47:20Z",
+    "updatedAt": "2026-12-10T02:52:03Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/paperclipai/paperclip/HEAD/skills/complain/SKILL.md",
     "installCmd": "npx skills add https://github.com/paperclipai/paperclip --skill complain",
-    "rankScore": 538.19
+    "rankScore": 538.18
   },
   {
     "id": "multica-ai--karpathy-guidelines",
@@ -567,7 +567,7 @@
     "description": "Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.",
     "domain": "Agents",
     "tags": [],
-    "stars": 239729,
+    "stars": 239730,
     "starsDelta7d": 0,
     "updatedAt": "2026-04-20T10:05:04Z",
     "license": null,
@@ -584,7 +584,7 @@
     "description": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
     "domain": "Design",
     "tags": [],
-    "stars": 127647,
+    "stars": 127650,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T13:41:16Z",
     "license": "MIT",
@@ -669,7 +669,7 @@
     "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accept requirements or Mermaid and trace repository evidence for code-backed diagrams. Use when visualizing systems, API calls, pipelines, schemas, histories, timings, or everyday steps and relationships. Investigate repository architecture, coupling and refactoring scope with Code Analysis. Add guided stories and video to native diagrams. For page or explainer requests (做成一页, 用页面讲), turn the answer into a one-page Explainer with the conclusion first, structured panels, native diagrams and charts. By default, briefly offer a page for a complex flow, diagnosis, comparison or test/review report and generate only on request. Set [archify explainer: on-demand] to silence offers or [archify explainer: proactive] to generate for eligible answers unasked. Not for dashboards.",
     "domain": "Design",
     "tags": [],
-    "stars": 106965,
+    "stars": 106970,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T01:53:08Z",
     "license": "Apache-2.0",
@@ -686,7 +686,7 @@
     "description": "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. When a pull request carries material architectural, flow, schema, or async-state changes, lightly offer optional Archify PR diagrams and their review benefit without forcing them; build and attach Camo-safe dual-theme story or static diagrams when the user agrees or explicitly asks. Requires the companion archify core Skill.",
     "domain": "Other",
     "tags": [],
-    "stars": 106966,
+    "stars": 106970,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T01:53:08Z",
     "license": "Apache-2.0",
@@ -711,7 +711,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/frontend-ui-engineering/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill frontend-ui-engineering",
-    "rankScore": 532.4
+    "rankScore": 532.39
   },
   {
     "id": "addyosmani--accessibility-engineering",
@@ -728,7 +728,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/accessibility-engineering/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill accessibility-engineering",
-    "rankScore": 532.4
+    "rankScore": 532.39
   },
   {
     "id": "addyosmani--performance-optimization",
@@ -745,7 +745,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/performance-optimization/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill performance-optimization",
-    "rankScore": 532.4
+    "rankScore": 532.39
   },
   {
     "id": "addyosmani--api-and-interface-design",
@@ -762,7 +762,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/api-and-interface-design/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill api-and-interface-design",
-    "rankScore": 532.4
+    "rankScore": 532.39
   },
   {
     "id": "addyosmani--security-and-hardening",
@@ -779,7 +779,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/security-and-hardening/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill security-and-hardening",
-    "rankScore": 532.4
+    "rankScore": 532.39
   },
   {
     "id": "addyosmani--ci-cd-and-automation",
@@ -796,7 +796,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/ci-cd-and-automation/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill ci-cd-and-automation",
-    "rankScore": 532.4
+    "rankScore": 532.39
   },
   {
     "id": "heygen-com--hyperframes",
@@ -805,9 +805,9 @@
     "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
     "domain": "Design",
     "tags": [],
-    "stars": 98019,
+    "stars": 98020,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:50:40Z",
+    "updatedAt": "2026-12-10T02:54:42Z",
     "license": "Apache-2.0",
     "hasScripts": true,
     "compatibility": null,
@@ -822,9 +822,9 @@
     "description": "Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com link is not that ask.",
     "domain": "Design",
     "tags": [],
-    "stars": 98019,
+    "stars": 98020,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:50:40Z",
+    "updatedAt": "2026-12-10T02:54:42Z",
     "license": "Apache-2.0",
     "hasScripts": true,
     "compatibility": null,
@@ -839,7 +839,7 @@
     "description": "Analyze a codebase to produce an interactive knowledge graph for understanding architecture, components, and relationships",
     "domain": "Agents",
     "tags": [],
-    "stars": 96016,
+    "stars": 96017,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T08:00:12Z",
     "license": "MIT",
@@ -847,7 +847,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Egonex-AI/Understand-Anything/HEAD/understand-anything-plugin/skills/understand/SKILL.md",
     "installCmd": "npx skills add https://github.com/Egonex-AI/Understand-Anything --skill understand",
-    "rankScore": 526.45
+    "rankScore": 526.44
   },
   {
     "id": "Egonex-AI--understand-chat",
@@ -856,7 +856,7 @@
     "description": "Use when you need to ask questions about a codebase or understand code using a knowledge graph",
     "domain": "Agents",
     "tags": [],
-    "stars": 96016,
+    "stars": 96017,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T08:00:12Z",
     "license": "MIT",
@@ -864,7 +864,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Egonex-AI/Understand-Anything/HEAD/understand-anything-plugin/skills/understand-chat/SKILL.md",
     "installCmd": "npx skills add https://github.com/Egonex-AI/Understand-Anything --skill understand-chat",
-    "rankScore": 526.45
+    "rankScore": 526.44
   },
   {
     "id": "career-ops-hq--career-ops",
@@ -873,7 +873,7 @@
     "description": "Open-source AI job search agent -- evaluate offers, generate CVs, scan portals, track applications. Use when the user pastes a job URL or JD, asks to scan portals, generate a CV/PDF, track applications, prepare for interviews, draft outreach/emails, or run any career-ops mode.",
     "domain": "Automation",
     "tags": [],
-    "stars": 87666,
+    "stars": 87667,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T01:34:27Z",
     "license": "MIT",
@@ -881,7 +881,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/career-ops-hq/career-ops/HEAD/claude-directory/skills/career-ops/SKILL.md",
     "installCmd": "npx skills add https://github.com/career-ops-hq/career-ops --skill career-ops",
-    "rankScore": 524.23
+    "rankScore": 524.22
   },
   {
     "id": "lobehub--acceptance",
@@ -890,7 +890,7 @@
     "description": "Verify delivery outcomes on the real product, capture inspected evidence, and deliver an acceptance report with the lh CLI: published to LobeHub when signed in, or rendered as a local offline report when not. Use for product acceptance, manual verification, evidence collection, or publishing an existing report, with or without a supplied plan. Reuse valid evidence; run new verification through bounded, lower-cost agent contexts when available.\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 86565,
+    "stars": 86566,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T02:51:34Z",
     "license": "NOASSERTION",
@@ -907,7 +907,7 @@
     "description": "Add an AI model provider to LobeHub, including runtime integration, model cards, configuration, branding, documentation, and acceptance. Also use for provider documentation updates; adding models to an existing provider does not require a new provider integration.",
     "domain": "Agents",
     "tags": [],
-    "stars": 86565,
+    "stars": 86566,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T02:51:34Z",
     "license": "NOASSERTION",
@@ -924,7 +924,7 @@
     "description": "Research the last 30 days; doctor diagnoses broken sources.",
     "domain": "Agents",
     "tags": [],
-    "stars": 82874,
+    "stars": 82876,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T06:35:59Z",
     "license": "MIT",
@@ -932,7 +932,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/skills/last30days/SKILL.md",
     "installCmd": "npx skills add https://github.com/mvanhorn/last30days-skill --skill last30days",
-    "rankScore": 521
+    "rankScore": 520.99
   },
   {
     "id": "cathrynlavery--diagram-design",
@@ -941,7 +941,7 @@
     "description": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with .drawio, Mermaid, .excalidraw, and PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding guidance.",
     "domain": "Design",
     "tags": [],
-    "stars": 81122,
+    "stars": 81123,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T01:42:03Z",
     "license": "MIT",
@@ -949,7 +949,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/skills/diagram-design/SKILL.md",
     "installCmd": "npx skills add https://github.com/cathrynlavery/diagram-design --skill diagram-design",
-    "rankScore": 520.87
+    "rankScore": 520.86
   },
   {
     "id": "code-yeongyu--codex-qa",
@@ -960,13 +960,13 @@
     "tags": [],
     "stars": 71426,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:46:44Z",
+    "updatedAt": "2026-12-10T03:00:06Z",
     "license": "NOASSERTION",
     "hasScripts": true,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/HEAD/.agents/skills/codex-qa/SKILL.md",
     "installCmd": "npx skills add https://github.com/code-yeongyu/oh-my-openagent --skill codex-qa",
-    "rankScore": 515.38
+    "rankScore": 515.39
   },
   {
     "id": "code-yeongyu--get-unpublished-changes",
@@ -977,13 +977,13 @@
     "tags": [],
     "stars": 71426,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:46:44Z",
+    "updatedAt": "2026-12-10T03:00:06Z",
     "license": "NOASSERTION",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/HEAD/.agents/skills/get-unpublished-changes/SKILL.md",
     "installCmd": "npx skills add https://github.com/code-yeongyu/oh-my-openagent --skill get-unpublished-changes",
-    "rankScore": 515.38
+    "rankScore": 515.39
   },
   {
     "id": "shanraisshan--agent-browser",
@@ -1026,7 +1026,7 @@
     "description": "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names the evidence that would unlock it. No AI tells like 'it's not X, it's Y' or 'no X, no Y, no Z'. For editing, see copy-editing. For emails, see emails. For the offer, see offers.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1043,7 +1043,7 @@
     "description": "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1060,7 +1060,7 @@
     "description": "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1077,7 +1077,7 @@
     "description": "When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences. Send from secondary domains, verify lists first, turn off open tracking, stop every channel when a prospect replies. No AI tells like 'it's not X, it's Y'. For the list, see prospecting. For lifecycle email, see emails. For call scripts, see sales-enablement.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1094,7 +1094,7 @@
     "description": "When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-seat vs usage, freemium and trials, willingness to pay, pricing pages. For in-app upgrade screens, see paywalls. For offers on services, courses, and high-ticket B2B, see offers.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1111,7 +1111,7 @@
     "description": "When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign. End with facts, hypotheses, and missing data; label unavailable inputs MISSING instead of estimating. For ad copy, see ad-creative. For pixels and CAPI, see conversion-tracking. For landing pages, see cro.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1128,7 +1128,7 @@
     "description": "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X, it's Y' or broetry. For content strategy, see content-strategy. For paid ads, see ad-creative. For press, see public-relations.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1145,7 +1145,7 @@
     "description": "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1162,7 +1162,7 @@
     "description": "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. For marketing after launch, see marketing-ideas. For the offer, see offers.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1179,7 +1179,7 @@
     "description": "When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic clusters, editorial calendars, roadmaps tied to customers and search. For writing pieces, see copywriting. For SEO audits, see seo-audit. For social content, see social.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1196,7 +1196,7 @@
     "description": "When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sample size, duration, significance, hypotheses, and experiment backlogs. For tracking setup, see analytics. For page-level conversion fixes, see cro.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1213,7 +1213,7 @@
     "description": "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65454,
+    "stars": 65458,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -1230,7 +1230,7 @@
     "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until \"stop adhd mode\".",
     "domain": "Agents",
     "tags": [],
-    "stars": 65817,
+    "stars": 65819,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T00:07:17Z",
     "license": "MIT",
@@ -1238,7 +1238,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/ayghri/i-have-adhd/HEAD/skills/i-have-adhd/SKILL.md",
     "installCmd": "npx skills add https://github.com/ayghri/i-have-adhd --skill i-have-adhd",
-    "rankScore": 510.72
+    "rankScore": 510.71
   },
   {
     "id": "emilkowalski--apple-design",
@@ -1247,7 +1247,7 @@
     "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
     "domain": "Design",
     "tags": [],
-    "stars": 64166,
+    "stars": 64167,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -1255,7 +1255,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/emilkowalski/skill/HEAD/skills/apple-design/SKILL.md",
     "installCmd": "npx skills add https://github.com/emilkowalski/skill --skill apple-design",
-    "rankScore": 510.56
+    "rankScore": 510.55
   },
   {
     "id": "emilkowalski--emil-design-eng",
@@ -1264,7 +1264,7 @@
     "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
     "domain": "Design",
     "tags": [],
-    "stars": 64166,
+    "stars": 64167,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -1272,7 +1272,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/emilkowalski/skill/HEAD/skills/emil-design-eng/SKILL.md",
     "installCmd": "npx skills add https://github.com/emilkowalski/skill --skill emil-design-eng",
-    "rankScore": 510.56
+    "rankScore": 510.55
   },
   {
     "id": "emilkowalski--animate",
@@ -1281,7 +1281,7 @@
     "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
     "domain": "Design",
     "tags": [],
-    "stars": 64166,
+    "stars": 64167,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -1289,7 +1289,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/emilkowalski/skill/HEAD/skills/animate/SKILL.md",
     "installCmd": "npx skills add https://github.com/emilkowalski/skill --skill animate",
-    "rankScore": 510.56
+    "rankScore": 510.55
   },
   {
     "id": "emilkowalski--break-ui",
@@ -1298,7 +1298,7 @@
     "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 64166,
+    "stars": 64167,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -1306,7 +1306,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/emilkowalski/skill/HEAD/skills/break-ui/SKILL.md",
     "installCmd": "npx skills add https://github.com/emilkowalski/skill --skill break-ui",
-    "rankScore": 510.56
+    "rankScore": 510.55
   },
   {
     "id": "emilkowalski--mobile-native",
@@ -1315,7 +1315,7 @@
     "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
     "domain": "Mobile",
     "tags": [],
-    "stars": 64166,
+    "stars": 64167,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -1323,7 +1323,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/emilkowalski/skill/HEAD/skills/mobile-native/SKILL.md",
     "installCmd": "npx skills add https://github.com/emilkowalski/skill --skill mobile-native",
-    "rankScore": 510.56
+    "rankScore": 510.55
   },
   {
     "id": "emilkowalski--write-swift",
@@ -1332,7 +1332,7 @@
     "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
     "domain": "Mobile",
     "tags": [],
-    "stars": 64166,
+    "stars": 64167,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -1340,7 +1340,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/emilkowalski/skill/HEAD/skills/write-swift/SKILL.md",
     "installCmd": "npx skills add https://github.com/emilkowalski/skill --skill write-swift",
-    "rankScore": 510.56
+    "rankScore": 510.55
   },
   {
     "id": "emilkowalski--animate-expo",
@@ -1349,7 +1349,7 @@
     "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
     "domain": "Design",
     "tags": [],
-    "stars": 64166,
+    "stars": 64168,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -1357,7 +1357,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills/animate-expo/SKILL.md",
     "installCmd": "npx skills add https://github.com/emilkowalski/skills --skill animate-expo",
-    "rankScore": 510.56
+    "rankScore": 510.55
   },
   {
     "id": "alibaba--open-code-review",
@@ -1366,7 +1366,7 @@
     "description": "Review workspace changes, PRs, commits, or branch comparisons with OCR's native review pipeline and independently configured model provider. Produces line-level findings and explains the behavior and impact of committed changes by default. Fixes code only when requested. Use when the user wants native mode or has an OCR provider configured. To use the host agent's model without separate OCR credentials, choose open-code-review-delegate instead.\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 59103,
+    "stars": 59104,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T12:06:32Z",
     "license": "Apache-2.0",
@@ -1374,7 +1374,7 @@
     "compatibility": "Requires the `ocr` CLI installed (via `npm install -g @alibaba-group/open-code-review` or GitHub release binary). Requires a configured supported LLM provider before first run (protocols: Anthropic, OpenAI Chat Completions, OpenAI Responses, AWS Bedrock).\n",
     "rawUrl": "https://raw.githubusercontent.com/alibaba/open-code-review/HEAD/skills/open-code-review/SKILL.md",
     "installCmd": "npx skills add https://github.com/alibaba/open-code-review --skill open-code-review",
-    "rankScore": 506.55
+    "rankScore": 506.54
   },
   {
     "id": "alibaba--open-code-review-delegate",
@@ -1383,7 +1383,7 @@
     "description": "Review workspace changes, PRs, commits, or branch comparisons with the host agent's model. OCR's CLI selects files and resolves rules; the host reviews them for defects and explains changes that affect users or callers. Use when the user has no separate API key for OCR or wants to reuse their coding-agent subscription or model setup. For OCR's full native pipeline with its own model provider, choose open-code-review instead.\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 59103,
+    "stars": 59104,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T12:06:32Z",
     "license": "Apache-2.0",
@@ -1391,7 +1391,7 @@
     "compatibility": "Requires the `ocr` CLI installed (via `npm install -g @alibaba-group/open-code-review` or GitHub release binary). Does NOT require a configured LLM endpoint — delegation mode is LLM-free on the OCR side.\n",
     "rawUrl": "https://raw.githubusercontent.com/alibaba/open-code-review/HEAD/skills/open-code-review-delegate/SKILL.md",
     "installCmd": "npx skills add https://github.com/alibaba/open-code-review --skill open-code-review-delegate",
-    "rankScore": 506.55
+    "rankScore": 506.54
   },
   {
     "id": "K-Dense-AI--biopython",
@@ -1400,7 +1400,7 @@
     "description": "Provides Biopython workflows for sequence manipulation, file parsing (FASTA/GenBank/PDB), phylogenetics, and programmatic NCBI/PubMed access (Bio.Entrez). Supports batch processing, custom molecular-biology pipelines, BLAST automation, structure analysis, and motif analysis.",
     "domain": "Research",
     "tags": [],
-    "stars": 60103,
+    "stars": 60104,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T09:22:48Z",
     "license": "MIT",
@@ -1417,7 +1417,7 @@
     "description": "Core Python library for astronomy and astrophysics workflows that need Astropy APIs, including units/quantities, coordinates, FITS I/O, tables, time systems, WCS, and cosmology. Use when implementing or debugging astronomical data analysis code with Astropy.",
     "domain": "Research",
     "tags": [],
-    "stars": 60103,
+    "stars": 60104,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T09:22:48Z",
     "license": "MIT",
@@ -1434,7 +1434,7 @@
     "description": "Handles annotated matrices in single-cell analysis, .h5ad and Zarr files, and integration with the scverse ecosystem. This is the data format skill—for analysis workflows use scanpy; for probabilistic models use scvi-tools; for population-scale queries use cellxgene-census.",
     "domain": "Data",
     "tags": [],
-    "stars": 60103,
+    "stars": 60104,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T09:22:48Z",
     "license": "MIT",
@@ -1451,7 +1451,7 @@
     "description": "Estimates intracellular metabolic fluxes from steady-state carbon-13 isotope-tracing measurements using validated atom maps, mfapy isotope simulation, constrained multistart fitting, and flux-profile diagnostics. Use for 13C-MFA, carbon tracing, mass isotopomer distributions (MDVs/MIDs), positional isotopomers, parallel tracer experiments, and determining whether labeling data constrain a pathway flux. Distinguishes measured-label inference from COBRA flux balance analysis and flags experiments requiring nonstationary MFA.",
     "domain": "Design",
     "tags": [],
-    "stars": 60103,
+    "stars": 60104,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T09:22:48Z",
     "license": "MIT",
@@ -1468,7 +1468,7 @@
     "description": "Uses the Adaptyv Bio Foundry API and Python SDK to design protein characterization experiments, estimate costs, submit sequences, monitor laboratory progress, and retrieve results. Applies to Adaptyv Foundry, its target catalog, binding screening and affinity assays, thermostability, expression, fluorescence, epitope binning, and enzyme activity workflows, including code using adaptyv or FoundryClient.",
     "domain": "DevOps",
     "tags": [],
-    "stars": 60103,
+    "stars": 60104,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T09:22:48Z",
     "license": "MIT",
@@ -1479,13 +1479,30 @@
     "rankScore": 505.16
   },
   {
+    "id": "CherryHQ--cherry-electron-dev",
+    "repo": "CherryHQ/cherry-studio",
+    "name": "cherry-electron-dev",
+    "description": "Develop, fix, profile, and test PRs in a tracked Cherry Studio Electron instance. Use for implementation, UI and interaction work, runtime debugging, DevTools inspection, performance analysis, and interactive PR verification with a test report. Reuse a verified workspace instance and manage its lifetime according to the selected workflow.",
+    "domain": "Agents",
+    "tags": [],
+    "stars": 54295,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T03:01:15Z",
+    "license": "AGPL-3.0",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.agents/skills/cherry-electron-dev/SKILL.md",
+    "installCmd": "npx skills add https://github.com/CherryHQ/cherry-studio --skill cherry-electron-dev",
+    "rankScore": 503.48
+  },
+  {
     "id": "CherryHQ--agent-notes",
     "repo": "CherryHQ/cherry-studio",
     "name": "agent-notes",
     "description": "Use when deciding whether a Cherry Studio change needs an Agent Note, authoring or reviewing a Spec, recording a durable bug-fix decision, moving a note between proposed/implemented/rejected, or checking supersession and stacked Spec approval.",
     "domain": "Agents",
     "tags": [],
-    "stars": 54294,
+    "stars": 54295,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T02:27:51Z",
     "license": "AGPL-3.0",
@@ -1493,24 +1510,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.agents/skills/agent-notes/SKILL.md",
     "installCmd": "npx skills add https://github.com/CherryHQ/cherry-studio --skill agent-notes",
-    "rankScore": 503.46
-  },
-  {
-    "id": "CherryHQ--cherry-electron-dev",
-    "repo": "CherryHQ/cherry-studio",
-    "name": "cherry-electron-dev",
-    "description": "Develop, fix, profile, and test PRs in a tracked Cherry Studio Electron instance. Use for implementation, UI and interaction work, runtime debugging, DevTools inspection, performance analysis, and interactive PR verification with a test report. Reuse a verified workspace instance and manage its lifetime according to the selected workflow.",
-    "domain": "Agents",
-    "tags": [],
-    "stars": 54294,
-    "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:27:51Z",
-    "license": "AGPL-3.0",
-    "hasScripts": false,
-    "compatibility": null,
-    "rawUrl": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.agents/skills/cherry-electron-dev/SKILL.md",
-    "installCmd": "npx skills add https://github.com/CherryHQ/cherry-studio --skill cherry-electron-dev",
-    "rankScore": 503.46
+    "rankScore": 503.45
   },
   {
     "id": "sickn33--00-andruia-consultant",
@@ -1527,7 +1527,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/HEAD/skills/00-andruia-consultant/SKILL.md",
     "installCmd": "npx skills add https://github.com/sickn33/agentic-awesome-skills --skill 00-andruia-consultant",
-    "rankScore": 500.73
+    "rankScore": 500.72
   },
   {
     "id": "sickn33--007",
@@ -1544,7 +1544,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/HEAD/skills/007/SKILL.md",
     "installCmd": "npx skills add https://github.com/sickn33/agentic-awesome-skills --skill 007",
-    "rankScore": 500.73
+    "rankScore": 500.72
   },
   {
     "id": "anthropics--access",
@@ -1553,7 +1553,7 @@
     "description": "Manage Discord channel access — approve pairings, edit allowlists, set DM/group policy. Use when the user asks to pair, approve someone, check who's allowed, or change policy for the Discord channel.",
     "domain": "DevOps",
     "tags": [],
-    "stars": 49525,
+    "stars": 49526,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T00:22:02Z",
     "license": "Apache-2.0",
@@ -1561,7 +1561,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/HEAD/external_plugins/discord/skills/access/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/claude-plugins-official --skill access",
-    "rankScore": 499.38
+    "rankScore": 499.37
   },
   {
     "id": "anthropics--configure",
@@ -1570,7 +1570,7 @@
     "description": "Set up the Discord channel — save the bot token and review access policy. Use when the user pastes a Discord bot token, asks to configure Discord, asks \"how do I set this up\" or \"who can reach me,\" or wants to check channel status.",
     "domain": "DevOps",
     "tags": [],
-    "stars": 49525,
+    "stars": 49526,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T00:22:02Z",
     "license": "Apache-2.0",
@@ -1578,7 +1578,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/HEAD/external_plugins/discord/skills/configure/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/claude-plugins-official --skill configure",
-    "rankScore": 499.38
+    "rankScore": 499.37
   },
   {
     "id": "blader--humanizer",
@@ -1587,7 +1587,7 @@
     "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.\nUse when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line\nclosers, staged openers, forced triads, dashes everywhere, inflated claims, sales\nlanguage, stock AI words, bold labels, or filler.\n",
     "domain": "Other",
     "tags": [],
-    "stars": 78863,
+    "stars": 78870,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-19T18:53:14Z",
     "license": "MIT",
@@ -1595,7 +1595,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/blader/humanizer/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/blader/humanizer --skill humanizer",
-    "rankScore": 499.36
+    "rankScore": 499.35
   },
   {
     "id": "zhayujie--image-generation",
@@ -1604,7 +1604,7 @@
     "description": "Generate or edit images from text prompts. Use when the user asks to create, draw, design, or edit an image, illustration, photo, icon, poster, or any visual content.",
     "domain": "Agents",
     "tags": [],
-    "stars": 48293,
+    "stars": 48294,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T02:23:02Z",
     "license": "MIT",
@@ -1612,7 +1612,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/zhayujie/CowAgent/HEAD/skills/image-generation/SKILL.md",
     "installCmd": "npx skills add https://github.com/zhayujie/CowAgent --skill image-generation",
-    "rankScore": 498.37
+    "rankScore": 498.36
   },
   {
     "id": "zhayujie--knowledge-wiki",
@@ -1621,7 +1621,7 @@
     "description": "Manage the personal knowledge wiki. Use when the user shares articles, documents, or asks to organize knowledge; when a conversation produces insights worth preserving as structured knowledge; or when the user asks about the knowledge base.",
     "domain": "Agents",
     "tags": [],
-    "stars": 48293,
+    "stars": 48294,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T02:23:02Z",
     "license": "MIT",
@@ -1629,7 +1629,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/zhayujie/CowAgent/HEAD/skills/knowledge-wiki/SKILL.md",
     "installCmd": "npx skills add https://github.com/zhayujie/CowAgent --skill knowledge-wiki",
-    "rankScore": 498.37
+    "rankScore": 498.36
   },
   {
     "id": "LibreChat-AI--codebase-design",
@@ -1638,15 +1638,15 @@
     "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
     "domain": "Design",
     "tags": [],
-    "stars": 48039,
+    "stars": 48042,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:33:43Z",
+    "updatedAt": "2026-12-10T02:59:17Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/HEAD/.claude/skills/codebase-design/SKILL.md",
     "installCmd": "npx skills add https://github.com/LibreChat-AI/LibreChat --skill codebase-design",
-    "rankScore": 498.15
+    "rankScore": 498.16
   },
   {
     "id": "LibreChat-AI--improve-codebase-architecture",
@@ -1655,15 +1655,15 @@
     "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
     "domain": "Agents",
     "tags": [],
-    "stars": 48039,
+    "stars": 48042,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:33:43Z",
+    "updatedAt": "2026-12-10T02:59:17Z",
     "license": "MIT",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/HEAD/.claude/skills/improve-codebase-architecture/SKILL.md",
     "installCmd": "npx skills add https://github.com/LibreChat-AI/LibreChat --skill improve-codebase-architecture",
-    "rankScore": 498.15
+    "rankScore": 498.16
   },
   {
     "id": "reactive-resume--fill-translations",
@@ -1706,7 +1706,7 @@
     "description": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
     "domain": "Documents",
     "tags": [],
-    "stars": 57694,
+    "stars": 57697,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-26T17:50:16Z",
     "license": "MIT",
@@ -1714,7 +1714,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/HEAD/plugins/obsidian/skills/obsidian-markdown/SKILL.md",
     "installCmd": "npx skills add https://github.com/obsidianmd/obsidian-skills --skill obsidian-markdown",
-    "rankScore": 492.74
+    "rankScore": 492.73
   },
   {
     "id": "obsidianmd--defuddle",
@@ -1723,7 +1723,7 @@
     "description": "Extract clean Markdown from HTML pages with Defuddle CLI.",
     "domain": "Agents",
     "tags": [],
-    "stars": 57694,
+    "stars": 57697,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-26T17:50:16Z",
     "license": "MIT",
@@ -1731,7 +1731,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/HEAD/plugins/obsidian/skills/defuddle/SKILL.md",
     "installCmd": "npx skills add https://github.com/obsidianmd/obsidian-skills --skill defuddle",
-    "rankScore": 492.74
+    "rankScore": 492.73
   },
   {
     "id": "obsidianmd--json-canvas",
@@ -1740,7 +1740,7 @@
     "description": "Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas files, creating visual canvases, mind maps, flowcharts, or when the user mentions Canvas files in Obsidian.",
     "domain": "Agents",
     "tags": [],
-    "stars": 57694,
+    "stars": 57697,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-26T17:50:16Z",
     "license": "MIT",
@@ -1748,7 +1748,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/HEAD/plugins/obsidian/skills/json-canvas/SKILL.md",
     "installCmd": "npx skills add https://github.com/obsidianmd/obsidian-skills --skill json-canvas",
-    "rankScore": 492.74
+    "rankScore": 492.73
   },
   {
     "id": "wshobson--api-design-principles",
@@ -1765,7 +1765,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/backend-development/skills/api-design-principles/SKILL.md",
     "installCmd": "npx skills add https://github.com/wshobson/agents --skill api-design-principles",
-    "rankScore": 492.33
+    "rankScore": 492.32
   },
   {
     "id": "wshobson--architecture-patterns",
@@ -1782,7 +1782,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/backend-development/skills/architecture-patterns/SKILL.md",
     "installCmd": "npx skills add https://github.com/wshobson/agents --skill architecture-patterns",
-    "rankScore": 492.33
+    "rankScore": 492.32
   },
   {
     "id": "wshobson--fastapi-templates",
@@ -1799,7 +1799,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/api-scaffolding/skills/fastapi-templates/SKILL.md",
     "installCmd": "npx skills add https://github.com/wshobson/agents --skill fastapi-templates",
-    "rankScore": 492.33
+    "rankScore": 492.32
   },
   {
     "id": "wshobson--wcag-audit-patterns",
@@ -1816,7 +1816,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
     "installCmd": "npx skills add https://github.com/wshobson/agents --skill wcag-audit-patterns",
-    "rankScore": 492.33
+    "rankScore": 492.32
   },
   {
     "id": "wshobson--screen-reader-testing",
@@ -1833,7 +1833,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/accessibility-compliance/skills/screen-reader-testing/SKILL.md",
     "installCmd": "npx skills add https://github.com/wshobson/agents --skill screen-reader-testing",
-    "rankScore": 492.33
+    "rankScore": 492.32
   },
   {
     "id": "github--acquire-codebase-knowledge",
@@ -1850,7 +1850,7 @@
     "compatibility": "Cross-platform. Requires Python 3.8+ and git. Run scripts/scan.py from the target project root.",
     "rawUrl": "https://raw.githubusercontent.com/github/awesome-copilot/HEAD/skills/acquire-codebase-knowledge/SKILL.md",
     "installCmd": "npx skills add https://github.com/github/awesome-copilot --skill acquire-codebase-knowledge",
-    "rankScore": 492.26
+    "rankScore": 492.25
   },
   {
     "id": "github--acreadiness-assess",
@@ -1867,7 +1867,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/github/awesome-copilot/HEAD/skills/acreadiness-assess/SKILL.md",
     "installCmd": "npx skills add https://github.com/github/awesome-copilot --skill acreadiness-assess",
-    "rankScore": 492.26
+    "rankScore": 492.25
   },
   {
     "id": "ComposioHQ--artifacts-builder",
@@ -1910,7 +1910,7 @@
     "description": "Rebuild existing web pages as working local code, matching their real content, assets, responsive layout, and interactions. Use for website cloning, replication, or reverse engineering, including Framer sites and animated pages.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 40953,
+    "stars": 40955,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T07:31:07Z",
     "license": "MIT",
@@ -1935,7 +1935,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/virgiliojr94/book-to-skill/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/virgiliojr94/book-to-skill --skill book-to-skill",
-    "rankScore": 489.79
+    "rankScore": 489.78
   },
   {
     "id": "agentscope-ai--terraform-cli-setup",
@@ -1944,7 +1944,7 @@
     "description": "Terraform CLI 安装与初始化技能。当用户本地未安装 Terraform 时自动完成安装，确保 terraform 命令可用并能执行 init/validate。不负责 Provider 凭证配置，凭证在实际使用时由 terraform-skill 引导。",
     "domain": "DevOps",
     "tags": [],
-    "stars": 38648,
+    "stars": 38649,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T02:22:34Z",
     "license": "Apache-2.0",
@@ -1961,7 +1961,7 @@
     "description": "女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物Skill。\n两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。\n触发词：「造skill」「蒸馏XX」「女娲」「造人」「XX的思维方式」「做个XX视角」「更新XX的skill」「升级XX的skill」。\n模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。\nEnglish triggers: \"distill [person]\", \"nuwa\", \"create a [person] perspective skill\", \"how does [person] think\", \"I need a thinking advisor\".\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 40090,
+    "stars": 40092,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T03:56:39Z",
     "license": "MIT",
@@ -1978,7 +1978,7 @@
     "description": "End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx decompilation, secret/URL/JWT/Firebase grep, pinned-cert extraction, exported-component enumeration, Frida runtime instrumentation templates, intent-injection probes. Built from an authorized external red-team engagement where 7 APKs were pulled manually, 4 download attempts truncated, and a hardcoded JWT + 30 internal API endpoints were recovered from one of the apps. Use when target has a mobile app catalogue (Play Store developer page), when you find an APK URL hosted on a web server, or when post-recon mentions \"mobile app\" in scope.",
     "domain": "Agents",
     "tags": [],
-    "stars": 37070,
+    "stars": 37072,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T09:16:58Z",
     "license": "MIT",
@@ -1995,7 +1995,7 @@
     "description": "Use the full bug bounty workflow when you also need the local path of a tool, wordlist, or clone (SecLists, jhaddix, ffuf, dalfox, ghauri, trufflehog). Covers recon, pre-hunt research, source code audit, web and API vulnerability testing (IDOR, SSRF, XSS, SQLi, OAuth), LLM security testing, bug chaining, finding validation, and reporting. For general workflow routing without local tooling, use bug-bounty. 中文触发词：漏洞赏金、安全测试、渗透测试、漏洞挖掘、信息收集、子域名枚举、XSS测试、SQL注入、SSRF、安全审计、漏洞报告",
     "domain": "Agents",
     "tags": [],
-    "stars": 37070,
+    "stars": 37072,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T09:16:58Z",
     "license": "MIT",
@@ -2046,7 +2046,7 @@
     "description": "Check that context-mode is installed and working, as a table.",
     "domain": "Documents",
     "tags": [],
-    "stars": 35441,
+    "stars": 35446,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T03:32:46Z",
     "license": "NOASSERTION",
@@ -2063,7 +2063,7 @@
     "description": "Show how much context context-mode saved, as a detailed report.",
     "domain": "Agents",
     "tags": [],
-    "stars": 35441,
+    "stars": 35446,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T03:32:46Z",
     "license": "NOASSERTION",
@@ -2080,7 +2080,7 @@
     "description": "Choose GPT-Image2 / gpt-image-2 visual styles and industrial prompt templates from the awesome-gpt-image-2 style library. Use when an agent needs to create, rewrite, classify, or improve image-generation prompts with repository-backed templates, categories, style tags, scene tags, pitfalls, and example cases.",
     "domain": "Agents",
     "tags": [],
-    "stars": 36544,
+    "stars": 36545,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T03:32:05Z",
     "license": "MIT",
@@ -2097,7 +2097,7 @@
     "description": "Use when the user wants to drive cognee from the terminal with cognee-cli — remember/recall/forget/improve memory commands, managing datasets and config, or database migrations.",
     "domain": "Agents",
     "tags": [],
-    "stars": 33911,
+    "stars": 33910,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T00:56:31Z",
     "license": "Apache-2.0",
@@ -2105,7 +2105,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/topoteretes/cognee/HEAD/.agents/skills/cognee-cli/SKILL.md",
     "installCmd": "npx skills add https://github.com/topoteretes/cognee --skill cognee-cli",
-    "rankScore": 482.96
+    "rankScore": 482.95
   },
   {
     "id": "topoteretes--cognee-community",
@@ -2114,7 +2114,7 @@
     "description": "Use when the user needs something that ships outside cognee core — community database adapters (Qdrant, Milvus, Weaviate, Redis, Pinecone, FalkorDB, Memgraph, DuckDB, NetworkX, …), data-source connectors (Slack, Gmail, Notion, Confluence, Google Drive), custom tasks/pipelines/retrievers (Exa, ScrapeGraph, codify), Keywords AI observability — or wants to contribute a package to the cognee-community repo.",
     "domain": "Agents",
     "tags": [],
-    "stars": 33911,
+    "stars": 33910,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T00:56:31Z",
     "license": "Apache-2.0",
@@ -2122,7 +2122,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/topoteretes/cognee/HEAD/.agents/skills/cognee-community/SKILL.md",
     "installCmd": "npx skills add https://github.com/topoteretes/cognee --skill cognee-community",
-    "rankScore": 482.96
+    "rankScore": 482.95
   },
   {
     "id": "alibaba--nacos-skill-registry",
@@ -2139,7 +2139,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/alibaba/nacos/HEAD/skills/nacos-skill-registry/SKILL.md",
     "installCmd": "npx skills add https://github.com/alibaba/nacos --skill nacos-skill-registry",
-    "rankScore": 481.87
+    "rankScore": 481.86
   },
   {
     "id": "iOfficeAI--officecli",
@@ -2148,7 +2148,7 @@
     "description": "Create, analyze, proofread, and modify Office documents (.docx, .xlsx, .pptx) using the officecli CLI tool. Use when the user wants to create, inspect, check formatting, find issues, add charts, or modify Office documents.",
     "domain": "Other",
     "tags": [],
-    "stars": 33876,
+    "stars": 33878,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T08:29:42Z",
     "license": "Apache-2.0",
@@ -2156,7 +2156,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/iOfficeAI/OfficeCLI/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/iOfficeAI/OfficeCLI --skill officecli",
-    "rankScore": 481.23
+    "rankScore": 481.22
   },
   {
     "id": "iOfficeAI--morph-ppt",
@@ -2165,7 +2165,7 @@
     "description": "Use this skill when the user wants a .pptx with smooth cross-slide animation — PowerPoint Morph transitions, Keynote-style continuous motion, shapes that grow / move / rotate as the slide advances. Trigger on: 'morph', 'morph transition', 'smooth transition', 'continuous animation across slides', 'Keynote-style transition', 'animated slide sequence', 'shape continuity across slides'. Output is a single .pptx. This skill is a scene layer on top of officecli-pptx — inherits every pptx v2 rule (visual floor, grid, palettes, connector canon, Delivery Gate 1–5a). DO NOT invoke for a generic deck, pitch deck, or board review without cross-slide motion — route those to officecli-pptx base or officecli-pitch-deck.",
     "domain": "Agents",
     "tags": [],
-    "stars": 33876,
+    "stars": 33878,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T08:29:42Z",
     "license": "Apache-2.0",
@@ -2173,7 +2173,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/iOfficeAI/OfficeCLI/HEAD/skills/morph-ppt/SKILL.md",
     "installCmd": "npx skills add https://github.com/iOfficeAI/OfficeCLI --skill morph-ppt",
-    "rankScore": 481.23
+    "rankScore": 481.22
   },
   {
     "id": "nanocoai--add-anydoc",
@@ -2224,7 +2224,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/alchaincyf/huashu-design --skill huashu-design",
-    "rankScore": 478.58
+    "rankScore": 478.57
   },
   {
     "id": "googleworkspace--gws-admin-reports",
@@ -2241,7 +2241,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/googleworkspace/cli/HEAD/skills/gws-admin-reports/SKILL.md",
     "installCmd": "npx skills add https://github.com/googleworkspace/cli --skill gws-admin-reports",
-    "rankScore": 476.97
+    "rankScore": 476.96
   },
   {
     "id": "googleworkspace--gws-calendar",
@@ -2258,7 +2258,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/googleworkspace/cli/HEAD/skills/gws-calendar/SKILL.md",
     "installCmd": "npx skills add https://github.com/googleworkspace/cli --skill gws-calendar",
-    "rankScore": 476.97
+    "rankScore": 476.96
   },
   {
     "id": "NVIDIA--skill-inspector",
@@ -2292,7 +2292,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/guillaumemeyer/watermarks-remover/HEAD/skills/clean-user-facing-text/SKILL.md",
     "installCmd": "npx skills add https://github.com/guillaumemeyer/watermarks-remover --skill clean-user-facing-text",
-    "rankScore": 476.37
+    "rankScore": 476.36
   },
   {
     "id": "guillaumemeyer--remove-ai-marks",
@@ -2309,7 +2309,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/guillaumemeyer/watermarks-remover/HEAD/skills/remove-ai-marks/SKILL.md",
     "installCmd": "npx skills add https://github.com/guillaumemeyer/watermarks-remover --skill remove-ai-marks",
-    "rankScore": 476.37
+    "rankScore": 476.36
   },
   {
     "id": "yikart--aitoearn",
@@ -2318,7 +2318,7 @@
     "description": "全域内容运营助手（AiToEarn）：生成文章、短视频、图文与海报，并一键分发到抖音、快手、小红书、微信视频号、Facebook、TikTok 等海内外全平台，覆盖起号、涨粉、带货与变现全链路。当用户想要创作或发布内容、生成/编辑图片、生成/剪辑/续写视频、提取字幕或语音转写、生成配音与音效、多平台一键发布或定时发布、给内容做变现规划时使用此技能。安装或更新 AiToEarn、切换站点、连接器或授权异常时也使用此技能。生成与发布依赖 AiToEarn MCP，不虚构工具调用。覆盖素材上传与草稿、矩阵发布、DramaBox 短剧、任务广场和推广；处理同一 AiToEarn MCP 连接提供的其他工具。",
     "domain": "Agents",
     "tags": [],
-    "stars": 29196,
+    "stars": 29197,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T08:27:38Z",
     "license": "MIT",
@@ -2326,7 +2326,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/skills/aitoearn/SKILL.md",
     "installCmd": "npx skills add https://github.com/yikart/AiToEarn --skill aitoearn",
-    "rankScore": 475.77
+    "rankScore": 475.76
   },
   {
     "id": "AgriciDaniel--seo",
@@ -2343,7 +2343,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/AgriciDaniel/claude-seo/HEAD/skills/seo/SKILL.md",
     "installCmd": "npx skills add https://github.com/AgriciDaniel/claude-seo --skill seo",
-    "rankScore": 475.76
+    "rankScore": 475.75
   },
   {
     "id": "AgriciDaniel--seo-agentic",
@@ -2360,7 +2360,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/AgriciDaniel/claude-seo/HEAD/skills/seo-agentic/SKILL.md",
     "installCmd": "npx skills add https://github.com/AgriciDaniel/claude-seo --skill seo-agentic",
-    "rankScore": 475.76
+    "rankScore": 475.75
   },
   {
     "id": "OthmanAdi--secure-planning-with-files",
@@ -2377,7 +2377,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/HEAD/secure-planning/skill/SKILL.md",
     "installCmd": "npx skills add https://github.com/OthmanAdi/planning-with-files --skill secure-planning-with-files",
-    "rankScore": 475.14
+    "rankScore": 475.13
   },
   {
     "id": "OthmanAdi--planning-with-files",
@@ -2394,7 +2394,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/HEAD/skills/planning-with-files/SKILL.md",
     "installCmd": "npx skills add https://github.com/OthmanAdi/planning-with-files --skill planning-with-files",
-    "rankScore": 475.14
+    "rankScore": 475.13
   },
   {
     "id": "alirezarezvani--loop-library",
@@ -2445,7 +2445,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/citrolabs/ego-lite/HEAD/skills/ego-browser/SKILL.md",
     "installCmd": "npx skills add https://github.com/citrolabs/ego-lite --skill ego-browser",
-    "rankScore": 472.33
+    "rankScore": 472.32
   },
   {
     "id": "citrolabs--ego-lite-simplify",
@@ -2462,7 +2462,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/citrolabs/ego-lite/HEAD/.github/dev-skills/ego-lite-simplify/SKILL.md",
     "installCmd": "npx skills add https://github.com/citrolabs/ego-lite --skill ego-lite-simplify",
-    "rankScore": 472.33
+    "rankScore": 472.32
   },
   {
     "id": "google--egm-bootstrap",
@@ -2471,7 +2471,7 @@
     "description": "Bootstrap directory README.md files across a repository subtree.",
     "domain": "Agents",
     "tags": [],
-    "stars": 26431,
+    "stars": 26432,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T19:50:06Z",
     "license": "Apache-2.0",
@@ -2488,7 +2488,7 @@
     "description": "Interactive ideation and brainstorming skill for the Elephant & Goldfish Model (EGM). Helps turn half-baked concepts into structured hypotheses via clarifying questions, review, and iterative refinement. Produces an RFC summary for human review or more detailed design with egm-draft.",
     "domain": "Agents",
     "tags": [],
-    "stars": 26431,
+    "stars": 26432,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T19:50:06Z",
     "license": "Apache-2.0",
@@ -2539,7 +2539,7 @@
     "description": "Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, reproducing Ink Press, single shot-card effects, or finding, adding, replacing and aligning sound effects in an existing product video or shot, including candidate-only SFX searches. 用真实页面、镜头卡与 Ink Press 模板制作产品宣传片；用户要求用 video-shotcraft 做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。",
     "domain": "Other",
     "tags": [],
-    "stars": 26135,
+    "stars": 26137,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T09:14:35Z",
     "license": "Apache-2.0",
@@ -2556,7 +2556,7 @@
     "description": "让你正在用的 AI 编程助手在需要时调用本机安装的其他 AI 助手（Claude、GPT/Codex、Gemini/Antigravity 或支持 ACP 的工具）：独立出方案、看方案、派活、审改动、随便问。用户说“让 GPT 审一下”“也让 Gemini 出一份方案”“让某某看看方案”“这块交给 Codex 做”“问问另一个模型”“多模型协作”，或问能配合哪些工具、想改默认设置、自定义场景时触发。",
     "domain": "Agents",
     "tags": [],
-    "stars": 22963,
+    "stars": 22970,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:52:01Z",
     "license": "MIT",
@@ -2573,7 +2573,7 @@
     "description": "查询 AIHOT（aihot.news）的中文 AI 资讯。用户问今天或最近 AI 圈发生了什么、AI 新闻和 AI 日报、大模型与 AI 产品发布、OpenAI／Anthropic／Google 等公司或某个 AI 话题的最新消息、当前最热的 AI 事件及来龙去脉、AI 模型排行、Codex 额度重置，或其它 AI 行业动态时使用。必须实时查询 AIHOT，不凭训练记忆回答新闻；匿名只读，无需 API Key。",
     "domain": "Agents",
     "tags": [],
-    "stars": 22964,
+    "stars": 22970,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:52:01Z",
     "license": "MIT",
@@ -2590,7 +2590,7 @@
     "description": "Direct and produce a short film made entirely in code, in one of the styles of the Lemo-Opuscar library (e.g. Impasto Oil Painting 油画厚涂, Watercolor Brush 水彩笔刷, Ukiyo-e 浮世绘, Satellite Briefing 卫星简报, Exploded Teardown 产品拆解). Use when the user asks for a video, film, short, promo, explainer or animation (视频、短片、动画、宣传片) in a named style, including explainers built from real material such as satellite imagery, laser scans, CAD files or archive scans (数据解说、科普、产品拆解), and new films cut from real archive footage and documents (剪辑纪实, e.g. 用档案影像剪一支新闻片); when they want a film about their own topic and haven't chosen a style (help them choose); when they want to change a style into their own, make their own style from a blank page, or use a style they saved (改风格、从空白开始、我的风格); when they start the skill without saying what they want; or when they ask which film styles there are. Not for plain editing, trimming or converting the user's existing video files.",
     "domain": "Other",
     "tags": [],
-    "stars": 27548,
+    "stars": 27549,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-26T09:48:06Z",
     "license": "NOASSERTION",
@@ -2598,7 +2598,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/HEAD/tools/directory/SKILL.md",
     "installCmd": "npx skills add https://github.com/lemomo-ai/lemo-opuscar --skill lemo-opuscar",
-    "rankScore": 460.3
+    "rankScore": 460.29
   },
   {
     "id": "teng-lin--notebooklm",
@@ -2615,7 +2615,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/teng-lin/notebooklm-py/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/teng-lin/notebooklm-py --skill notebooklm",
-    "rankScore": 459.79
+    "rankScore": 459.78
   },
   {
     "id": "JimLiu--baoyu-article-illustrator",
@@ -2632,7 +2632,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/JimLiu/baoyu-skills/HEAD/skills/baoyu-article-illustrator/SKILL.md",
     "installCmd": "npx skills add https://github.com/JimLiu/baoyu-skills --skill baoyu-article-illustrator",
-    "rankScore": 455.35
+    "rankScore": 455.34
   },
   {
     "id": "JimLiu--baoyu-comic",
@@ -2649,7 +2649,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/JimLiu/baoyu-skills/HEAD/skills/baoyu-comic/SKILL.md",
     "installCmd": "npx skills add https://github.com/JimLiu/baoyu-skills --skill baoyu-comic",
-    "rankScore": 455.35
+    "rankScore": 455.34
   },
   {
     "id": "iOfficeAI--architecture",
@@ -2683,7 +2683,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wanshuiyin/Auto-claude-code-research-in-sleep/HEAD/skills/ablation-planner/SKILL.md",
     "installCmd": "npx skills add https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep --skill ablation-planner",
-    "rankScore": 453.62
+    "rankScore": 453.61
   },
   {
     "id": "wanshuiyin--alphaxiv",
@@ -2700,7 +2700,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wanshuiyin/Auto-claude-code-research-in-sleep/HEAD/skills/alphaxiv/SKILL.md",
     "installCmd": "npx skills add https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep --skill alphaxiv",
-    "rankScore": 453.62
+    "rankScore": 453.61
   },
   {
     "id": "backnotprop--release-plannotator",
@@ -2711,7 +2711,7 @@
     "tags": [],
     "stars": 17067,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:51:37Z",
+    "updatedAt": "2026-12-10T02:56:53Z",
     "license": "Apache-2.0",
     "hasScripts": false,
     "compatibility": null,
@@ -2728,7 +2728,7 @@
     "tags": [],
     "stars": 17067,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:51:37Z",
+    "updatedAt": "2026-12-10T02:56:53Z",
     "license": "Apache-2.0",
     "hasScripts": false,
     "compatibility": null,
@@ -2751,7 +2751,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/ConardLi/garden-skills/HEAD/skills/beautiful-article/SKILL.md",
     "installCmd": "npx skills add https://github.com/ConardLi/garden-skills --skill beautiful-article",
-    "rankScore": 451.27
+    "rankScore": 451.26
   },
   {
     "id": "ConardLi--figure-studio",
@@ -2768,7 +2768,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/ConardLi/garden-skills/HEAD/skills/figure-studio/SKILL.md",
     "installCmd": "npx skills add https://github.com/ConardLi/garden-skills --skill figure-studio",
-    "rankScore": 451.27
+    "rankScore": 451.26
   },
   {
     "id": "AgriciDaniel--autoresearch",
@@ -2777,7 +2777,7 @@
     "description": "Run a bounded, source-grounded research loop, draft a cited dossier, and optionally propose a separately reviewed canonical vault merge. Use when the user wants autonomous or deep research that may access the public web. Triggers: /autoresearch, autoresearch, research this topic, deep dive into, investigate, find everything about, research and file, go research, build a wiki on.",
     "domain": "DevOps",
     "tags": [],
-    "stars": 17063,
+    "stars": 17064,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-06T22:22:13Z",
     "license": "MIT",
@@ -2794,7 +2794,7 @@
     "description": "Create, inspect, and update Obsidian JSON Canvas boards with text, file, link, group, and edge nodes. Use for canvas status, canvas lists, visual maps, zones, spatial layouts, adding vault notes or media to a .canvas file, and requests such as create canvas, add to canvas, or put this on the canvas.",
     "domain": "DevOps",
     "tags": [],
-    "stars": 17063,
+    "stars": 17064,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-06T22:22:13Z",
     "license": "MIT",
@@ -2811,15 +2811,15 @@
     "description": "Launch, restart, or troubleshoot the real AO Electron desktop app from this repository; run a checkout against isolated or real local AO data; combine PR branches for local UI review; and diagnose stale Electron processes, port conflicts, or preload bridge mismatches. Use whenever asked to run, open, show, or visually verify AO frontend changes in the actual desktop app rather than ao preview, dev:web, or mock data.",
     "domain": "Agents",
     "tags": [],
-    "stars": 15709,
+    "stars": 15708,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:48:54Z",
+    "updatedAt": "2026-12-10T02:59:24Z",
     "license": "Apache-2.0",
     "hasScripts": false,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/OrchestratorInc/agent-orchestrator/HEAD/.agents/skills/ao-desktop-dev/SKILL.md",
     "installCmd": "npx skills add https://github.com/OrchestratorInc/agent-orchestrator --skill ao-desktop-dev",
-    "rankScore": 449.62
+    "rankScore": 449.61
   },
   {
     "id": "OrchestratorInc--bug-triage",
@@ -2828,15 +2828,15 @@
     "description": "Help clarify human bug reports, search for duplicates, and gather diagnostic evidence, including harness install, login, auth, and model diagnostics, separately from a concise issue draft.",
     "domain": "Agents",
     "tags": [],
-    "stars": 15709,
+    "stars": 15708,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:48:54Z",
+    "updatedAt": "2026-12-10T02:59:24Z",
     "license": "Apache-2.0",
     "hasScripts": true,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/OrchestratorInc/agent-orchestrator/HEAD/.agents/skills/bug-triage/SKILL.md",
     "installCmd": "npx skills add https://github.com/OrchestratorInc/agent-orchestrator --skill bug-triage",
-    "rankScore": 449.62
+    "rankScore": 449.61
   },
   {
     "id": "op7418--guizang-ppt-skill",
@@ -2845,7 +2845,7 @@
     "description": "生成横向翻页网页 PPT（单 HTML 文件），含 WebGL 背景、演讲者视图、观众屏同步、讲稿备注、章节幕封、数据大字报、图片网格等模板。提供两种风格：① \"电子杂志 × 电子墨水\"（衬线 + 流体背景 + 暖色） ② \"瑞士国际主义\"（无衬线 + 网格点阵 + IKB/柠檬黄/柠檬绿/安全橙高亮）。当用户需要制作分享 / 演讲 / 发布会风格的网页 PPT，或提到\"杂志风 PPT\"、\"瑞士风 PPT\"、\"Swiss Style\"、\"horizontal swipe deck\"时使用。",
     "domain": "Design",
     "tags": [],
-    "stars": 31142,
+    "stars": 31143,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-30T12:45:28Z",
     "license": "AGPL-3.0",
@@ -2862,7 +2862,7 @@
     "description": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter's order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a \"Linear-style\" or \"premium\" technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say \"isometric\". Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout) and publishes it to the Anatomy community gallery when asked.",
     "domain": "Other",
     "tags": [],
-    "stars": 31006,
+    "stars": 31007,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-18T20:20:24Z",
     "license": "MIT",
@@ -2904,7 +2904,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/NevaMind-AI/memU/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/NevaMind-AI/memU --skill install-memu",
-    "rankScore": 446.16
+    "rankScore": 446.15
   },
   {
     "id": "phuryn--code-review",
@@ -2955,7 +2955,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/krillinai/OpenCreator/HEAD/skills/krillinai-cli/SKILL.md",
     "installCmd": "npx skills add https://github.com/krillinai/OpenCreator --skill krillinai-cli",
-    "rankScore": 445.52
+    "rankScore": 445.51
   },
   {
     "id": "krillinai--krillinai-cover",
@@ -2972,7 +2972,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/krillinai/OpenCreator/HEAD/skills/krillinai-cover/SKILL.md",
     "installCmd": "npx skills add https://github.com/krillinai/OpenCreator --skill krillinai-cover",
-    "rankScore": 445.52
+    "rankScore": 445.51
   },
   {
     "id": "EverMind-AI--add-memory-kind",
@@ -2989,7 +2989,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/EverMind-AI/EverOS/HEAD/.claude/skills/add-memory-kind/SKILL.md",
     "installCmd": "npx skills add https://github.com/EverMind-AI/EverOS --skill add-memory-kind",
-    "rankScore": 443.68
+    "rankScore": 443.67
   },
   {
     "id": "EverMind-AI--commit",
@@ -3006,7 +3006,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/EverMind-AI/EverOS/HEAD/.claude/skills/commit/SKILL.md",
     "installCmd": "npx skills add https://github.com/EverMind-AI/EverOS --skill commit",
-    "rankScore": 443.68
+    "rankScore": 443.67
   },
   {
     "id": "latent-spaces--brag",
@@ -3015,7 +3015,7 @@
     "description": "Turn the current project website into a short, polished, shareable launch video using Hyperframes. Use when someone says \"/brag\", \"let's brag about this\", \"make a launch video\", \"turn this into a video\", or wants to share what they built. Reads the project code directly — no live URL or screenshots needed.",
     "domain": "Agents",
     "tags": [],
-    "stars": 23876,
+    "stars": 23877,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-15T17:07:46Z",
     "license": "MIT",
@@ -3032,7 +3032,7 @@
     "description": "Turn a project directory or a website URL into a short, shareable launch video with music, motion, and share copy. One file, no bundled assets — built entirely by the model with the tools already on the machine. Use when someone says \"/brag-slim\", \"let's /brag about this\", \"brag about a website\", \"make a launch video\", or wants to show off what they built. If the /brag skill is also installed, let /brag handle those phrases; it hands off here on Opus 5.5, Sonnet 5.5 and Fable 5.2.",
     "domain": "Agents",
     "tags": [],
-    "stars": 23876,
+    "stars": 23877,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-15T17:07:46Z",
     "license": "MIT",
@@ -3049,7 +3049,7 @@
     "description": "Set up the owner profile so a personal agent knows who it works for (first-run setup, \"get to know me\"), or distill colleague, relationship, or celebrity source material into reusable Person Profiles for agents.",
     "domain": "Other",
     "tags": [],
-    "stars": 27087,
+    "stars": 27088,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-13T05:57:17Z",
     "license": "MIT",
@@ -3066,7 +3066,7 @@
     "description": "Routes any game-development request to the right skills: detects the engine (Godot, Unity, Unreal, Ebitengine, Bevy, Phaser, PixiJS, three.js, Defold, LÖVE, pygame, Roblox) and the task, then reads the chosen skill. Use to make a game or when unsure which gamedev skill fits a gameplay, art, UI, audio, AI, genre or shipping task.\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 14188,
+    "stars": 14190,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T16:38:58Z",
     "license": "Apache-2.0",
@@ -3083,7 +3083,7 @@
     "description": "Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive composites, decorators and response-curve scoring. Use when an enemy keeps chasing after losing sight, restarts its action every frame or flip-flops between choices. Not for FSMs, steering or pathfinding (`game-ai`) or Unreal BT, EQS and StateTree (`unreal-behavior-trees`).\n",
     "domain": "DevOps",
     "tags": [],
-    "stars": 14188,
+    "stars": 14190,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-07T16:38:58Z",
     "license": "Apache-2.0",
@@ -3108,7 +3108,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Jeffallan/claude-skills/HEAD/plugin/skills/angular-architect/SKILL.md",
     "installCmd": "npx skills add https://github.com/Jeffallan/claude-skills --skill angular-architect",
-    "rankScore": 439.93
+    "rankScore": 439.92
   },
   {
     "id": "Jeffallan--api-designer",
@@ -3125,7 +3125,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Jeffallan/claude-skills/HEAD/plugin/skills/api-designer/SKILL.md",
     "installCmd": "npx skills add https://github.com/Jeffallan/claude-skills --skill api-designer",
-    "rankScore": 439.93
+    "rankScore": 439.92
   },
   {
     "id": "kaomei--directing-stickman-videos",
@@ -3134,7 +3134,7 @@
     "description": "Turn topics, requirements, articles or scripts into stickman (stick figure) animated videos: explainers, short stories and faceless YouTube, Shorts or TikTok content, in styles from minimal line art and retro TV to pixel art, rubber hose and meme animation. Model Engine (A) delivers storyboards and standalone prompts, or uses available authorized tools to generate and finish videos; Code Engine (B, formerly Autopilot) produces narrated, captioned illustration-and-micro-animation videos through configured generation tools and a local renderer. Also use for 火柴人视频 requests, and to guide installation handoff, first use and setup of this specific Skill.",
     "domain": "Agents",
     "tags": [],
-    "stars": 10907,
+    "stars": 10912,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T04:52:20Z",
     "license": "MIT",
@@ -3142,7 +3142,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/kaomei/stickman-video-director/HEAD/skills/directing-stickman-videos/SKILL.md",
     "installCmd": "npx skills add https://github.com/kaomei/stickman-video-director --skill directing-stickman-videos",
-    "rankScore": 432.86
+    "rankScore": 432.87
   },
   {
     "id": "anbeime--xiaoyue-companion",
@@ -3202,7 +3202,7 @@
     "description": "Reconstructs reference images into high-fidelity, editable Draw.io files with rendered previews: native Draw.io elements carry text and structure, SVG covers simple icons that match the reference, and cropped or transparent PNGs preserve complex visuals. Use when the user wants a diagram image, research figure, architecture diagram, slide, UI screenshot, or image folder turned into `.drawio` XML; batch requests use a manifest with bounded parallelism when available and a full-fidelity serial fallback otherwise.",
     "domain": "Agents",
     "tags": [],
-    "stars": 14589,
+    "stars": 14590,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-23T12:53:43Z",
     "license": "NOASSERTION",
@@ -3219,7 +3219,7 @@
     "description": "Provides actionable peer-review rebuttal guidance (not full rebuttal prose) using conditional persuasion P(Z|X,Y): match reviewer mindset X, recommend strategy Y, optionally ground in manuscript evidence and similar successful historical (review, rebuttal) pairs. Use when the user pastes reviewer comments, asks for rebuttal help, rebuttal guidance, response to reviewers, how to reply to R1.W2, OpenReview rebuttal, or the reviewer ignored the rebuttal.",
     "domain": "Design",
     "tags": [],
-    "stars": 14589,
+    "stars": 14590,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-23T12:53:43Z",
     "license": "NOASSERTION",
@@ -3244,7 +3244,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/AgriciDaniel/claude-ads/HEAD/plugins/paid-ads/skills/ads/SKILL.md",
     "installCmd": "npx skills add https://github.com/AgriciDaniel/claude-ads --skill ads",
-    "rankScore": 428.6
+    "rankScore": 428.59
   },
   {
     "id": "AgriciDaniel--ads-amazon",
@@ -3261,7 +3261,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/AgriciDaniel/claude-ads/HEAD/plugins/paid-ads/skills/ads-amazon/SKILL.md",
     "installCmd": "npx skills add https://github.com/AgriciDaniel/claude-ads --skill ads-amazon",
-    "rankScore": 428.6
+    "rankScore": 428.59
   },
   {
     "id": "composio-community--agent-deep-links",
@@ -3346,7 +3346,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/zenstory-ai/oh-story-claudecode/HEAD/skills/browser-cdp/SKILL.md",
     "installCmd": "npx skills add https://github.com/zenstory-ai/oh-story-claudecode --skill browser-cdp",
-    "rankScore": 422.89
+    "rankScore": 422.88
   },
   {
     "id": "zenstory-ai--story",
@@ -3363,7 +3363,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/zenstory-ai/oh-story-claudecode/HEAD/skills/story/SKILL.md",
     "installCmd": "npx skills add https://github.com/zenstory-ai/oh-story-claudecode --skill story",
-    "rankScore": 422.89
+    "rankScore": 422.88
   },
   {
     "id": "nidhinjs--prompt-master",
@@ -3397,7 +3397,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/alchaincyf/huashu-art-motion --skill huashu-art-motion",
-    "rankScore": 421.09
+    "rankScore": 421.08
   },
   {
     "id": "Ryze-AI-Adgent--ab-test-analyzer",
@@ -3414,7 +3414,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Ryze-AI-Adgent/marketing-engineering-skills/HEAD/skills/ab-test-analyzer/SKILL.md",
     "installCmd": "npx skills add https://github.com/Ryze-AI-Adgent/marketing-engineering-skills --skill ab-test-analyzer",
-    "rankScore": 419.76
+    "rankScore": 419.75
   },
   {
     "id": "Ryze-AI-Adgent--account-structure-review",
@@ -3431,7 +3431,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Ryze-AI-Adgent/marketing-engineering-skills/HEAD/skills/account-structure-review/SKILL.md",
     "installCmd": "npx skills add https://github.com/Ryze-AI-Adgent/marketing-engineering-skills --skill account-structure-review",
-    "rankScore": 419.76
+    "rankScore": 419.75
   },
   {
     "id": "Orchestra-Research--autoresearch",
@@ -3482,7 +3482,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/HEAD/Skills/active-directory/offensive-active-directory/SKILL.md",
     "installCmd": "npx skills add https://github.com/SnailSploit/Claude-Red --skill offensive-active-directory",
-    "rankScore": 415.56
+    "rankScore": 415.55
   },
   {
     "id": "SnailSploit--offensive-netexec",
@@ -3499,7 +3499,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/HEAD/Skills/active-directory/offensive-netexec/SKILL.md",
     "installCmd": "npx skills add https://github.com/SnailSploit/Claude-Red --skill offensive-netexec",
-    "rankScore": 415.56
+    "rankScore": 415.55
   },
   {
     "id": "alchaincyf--darwin-skill",
@@ -3550,7 +3550,7 @@
     "compatibility": "Python 3.11-3.14. Invisible image removal needs NVIDIA CUDA. Audio needs ffmpeg and ffprobe. The video extra bundles these tools on supported platforms. Installer may be uv, pipx, pip, or Homebrew.",
     "rawUrl": "https://raw.githubusercontent.com/wiltodelta/remove-ai-watermarks/HEAD/skills/remove-ai-watermarks/SKILL.md",
     "installCmd": "npx skills add https://github.com/wiltodelta/remove-ai-watermarks --skill remove-ai-watermarks",
-    "rankScore": 412.53
+    "rankScore": 412.52
   },
   {
     "id": "wiltodelta--provider-oracles",
@@ -3567,7 +3567,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/wiltodelta/remove-ai-watermarks/HEAD/.claude/skills/provider-oracles/SKILL.md",
     "installCmd": "npx skills add https://github.com/wiltodelta/remove-ai-watermarks --skill provider-oracles",
-    "rankScore": 412.53
+    "rankScore": 412.52
   },
   {
     "id": "sergebulaev--linkedin-marketing",
@@ -3584,7 +3584,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/sergebulaev/linkedin-skills/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/sergebulaev/linkedin-skills --skill linkedin-marketing",
-    "rankScore": 409.71
+    "rankScore": 409.7
   },
   {
     "id": "Jakeschincariol--replica-architect",
@@ -3593,7 +3593,7 @@
     "description": "Plans the stack, database schema and API for an app clone, from the recon map replica-recon wrote. Picks boring, managed tech, turns the inferred data model into real SQL with indexes and access rules, lists every route by flow, and orders the build as a thin vertical slice first. Use when the user says \"plan the clone\", \"what stack should I use\", \"design the database\", \"write the schema\", \"plan the API\", \"architecture for my version of X\", or after /replica-recon finishes.",
     "domain": "Agents",
     "tags": [],
-    "stars": 11920,
+    "stars": 11922,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-03T12:07:53Z",
     "license": "MIT",
@@ -3601,7 +3601,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Jakeschincariol/replica-skill/HEAD/replica-architect/SKILL.md",
     "installCmd": "npx skills add https://github.com/Jakeschincariol/replica-skill --skill replica-architect",
-    "rankScore": 407.63
+    "rankScore": 407.64
   },
   {
     "id": "Jakeschincariol--replica-backend",
@@ -3610,7 +3610,7 @@
     "description": "Builds the backend of an app clone: auth, database migrations and access rules, payments with Stripe, email, background jobs and third-party integrations through official APIs only, plus a security checklist. Use when the user says \"add login\", \"set up auth\", \"wire up the database\", \"add payments\", \"connect Stripe\", \"add Google Calendar\", \"send emails\", \"backend for my clone\", or when /replica-build is running on fake data.",
     "domain": "Backend",
     "tags": [],
-    "stars": 11920,
+    "stars": 11922,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-03T12:07:53Z",
     "license": "MIT",
@@ -3618,7 +3618,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Jakeschincariol/replica-skill/HEAD/replica-backend/SKILL.md",
     "installCmd": "npx skills add https://github.com/Jakeschincariol/replica-skill --skill replica-backend",
-    "rankScore": 407.63
+    "rankScore": 407.64
   },
   {
     "id": "chuspeeism--dashi-ppt",
@@ -3644,7 +3644,7 @@
     "description": "Price Alerts. Rings when a price, a stop or the opening bell hits. Turns the trade plan into three alerts in one go (the stop, the target and \"flat by close\" at your flat-by time), plus above / below / stop / target levels, percent moves from the previous close, any time of day, and the NYSE opening bell, each ringing once so you are not spammed. Knows NYSE hours with the 2026 and 2027 holidays and 1:00 p.m. early closes, works out New York time itself, fetches free delayed quotes (Yahoo chart JSON, Stooq CSV) one ticker at a time, and writes trader/prices.json for sizing and the risk check. Use when the user says \"alert me when\", \"tell me if TSLA hits\", \"watch my stop\", \"watch my trade\", \"remind me to close by 3:55\", \"is the market open\", \"when does the market open\", \"get me a price\", or right after /trader-exit writes a plan.",
     "domain": "Agents",
     "tags": [],
-    "stars": 11591,
+    "stars": 11592,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-20T14:18:00Z",
     "license": "MIT",
@@ -3661,7 +3661,7 @@
     "description": "The Earnings Analyst. Reads a company's reported numbers straight from SEC EDGAR (XBRL company facts from its 10-Qs and 10-Ks, plus the latest earnings 8-K and its press release) and sums up what changed: revenue, gross, operating and net margins, net income and diluted EPS, quarter by quarter, each against the same quarter a year earlier, with the trailing twelve months. Reads an earnings call transcript when you paste one. Use when the user says \"how did Tesla's earnings look\", \"analyze the earnings\", \"what changed this quarter\", \"is revenue growing\", \"check the 10-Q\", \"compare margins\", \"sum up the call\", \"does it report this week\", or before trading a stock around its earnings.",
     "domain": "Agents",
     "tags": [],
-    "stars": 11591,
+    "stars": 11592,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-20T14:18:00Z",
     "license": "MIT",
@@ -3686,7 +3686,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/eugeniughelbur/obsidian-second-brain/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/eugeniughelbur/obsidian-second-brain --skill obsidian-second-brain",
-    "rankScore": 404.56
+    "rankScore": 404.55
   },
   {
     "id": "zenstory-ai--short-drama",
@@ -3695,7 +3695,7 @@
     "description": "创建或继续短剧、漫剧项目，处理全局配置、制作形态选型、视觉定调（Lookdev）统筹、跨环节路由、本地创作台（Dashboard）与交付打包。用于立项、改配置、看进度、启动创作台或导出打包；单一环节的写作、设定、提示词、分镜、剪辑与审查交由对应子技能。",
     "domain": "Agents",
     "tags": [],
-    "stars": 5570,
+    "stars": 5571,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T07:38:45Z",
     "license": "MIT",
@@ -3712,7 +3712,7 @@
     "description": "从短剧剧本拆解并维护人物、造型、场景、道具、角色声线设定及跨场连戏锁，写入《视觉设定.md》。用于“拆角色/场景/道具”“做视觉设定”“判断沿用或新造型”“更新造型状态与声线”；不写图片或视频提示词，不负责跨文档审查或媒体生成。",
     "domain": "Agents",
     "tags": [],
-    "stars": 5570,
+    "stars": 5571,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T07:38:45Z",
     "license": "MIT",
@@ -3754,7 +3754,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/michael-denyer/pstack-claude/HEAD/plugins/pstack/skills/architect/SKILL.md",
     "installCmd": "npx skills add https://github.com/michael-denyer/pstack-claude --skill architect",
-    "rankScore": 403.44
+    "rankScore": 403.43
   },
   {
     "id": "michael-denyer--arena",
@@ -3771,7 +3771,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/michael-denyer/pstack-claude/HEAD/plugins/pstack/skills/arena/SKILL.md",
     "installCmd": "npx skills add https://github.com/michael-denyer/pstack-claude --skill arena",
-    "rankScore": 403.44
+    "rankScore": 403.43
   },
   {
     "id": "Manavarya09--extract-design",
@@ -3814,7 +3814,7 @@
     "description": "Use when generating sexy/NSFW or posed images with local Qwen-Image 2.1 — pose/NSFW LoRAs (tawsLoRa femaledVaginus, TheseAlpacas, posture-v3), pose transfer from an existing image, exact pose control via VNCCS PoseStudio 3D pose library, searching the 1,439-render online pose reference atlas, or picking portraits/outfits/scenes from the 12-collection character reference library. Triggers: 性感姿势, 摆姿势, NSFW 出图, 换姿势, 姿势控制, pose transfer, pose lora, VNCCS, 人偶姿势, 姿势库, 姿势参考, pose reference, 服装参考, 场景参考, 人像参考, character reference. Independent of any general image-generation skill (which handles SFW text/edit/cutout work).",
     "domain": "Agents",
     "tags": [],
-    "stars": 5420,
+    "stars": 5422,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T05:11:38Z",
     "license": "Apache-2.0",
@@ -3822,7 +3822,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Arekejoker/qwen21-nsfw-pose-skill/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/Arekejoker/qwen21-nsfw-pose-skill --skill qwen21-nsfw-pose",
-    "rankScore": 401.5
+    "rankScore": 401.51
   },
   {
     "id": "htdt--asset-gen",
@@ -3907,7 +3907,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/zebbern/claude-code-guide/HEAD/skills/academic-paper-reviewer/SKILL.md",
     "installCmd": "npx skills add https://github.com/zebbern/claude-code-guide --skill academic-paper-reviewer",
-    "rankScore": 397.52
+    "rankScore": 397.51
   },
   {
     "id": "zebbern--active-directory-attacks",
@@ -3924,7 +3924,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/zebbern/claude-code-guide/HEAD/skills/active-directory-attacks/SKILL.md",
     "installCmd": "npx skills add https://github.com/zebbern/claude-code-guide --skill active-directory-attacks",
-    "rankScore": 397.52
+    "rankScore": 397.51
   },
   {
     "id": "0xNyk--council",
@@ -3992,7 +3992,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/feitangyuan/onetake/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/feitangyuan/onetake --skill onetake",
-    "rankScore": 393.96
+    "rankScore": 393.95
   },
   {
     "id": "op7418--guizang-social-card-skill",
@@ -4001,7 +4001,7 @@
     "description": "Generate Guizang-style social card image sets, Live Photo motion cards, material-first Live Photo puzzle layouts, triple Live Photo collages, long-video-to-Live-Photo treatments, and WeChat official account cover pairs from articles, scripts, screenshots, product notes, subtitles, photos, or user-supplied videos. Use when the user asks for 小红书图文, Rednote/Xiaohongshu images, social cards, carousel images, 3:4 covers, Live Photo, 实况照片, 单视频实况拼图, 二宫格实况拼图, 三连实况拼图, 四宫格实况拼图, 微信公众号封面, WeChat 21:9 + 1:1 covers, Swiss Style, or magazine-style social images.",
     "domain": "Design",
     "tags": [],
-    "stars": 8467,
+    "stars": 8468,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-30T12:48:55Z",
     "license": "AGPL-3.0",
@@ -4026,7 +4026,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/oil-oil/oil-ui/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/oil-oil/oil-ui --skill oil-ui",
-    "rankScore": 392.78
+    "rankScore": 392.77
   },
   {
     "id": "oil-oil--oil-motion-effect",
@@ -4043,7 +4043,7 @@
     "compatibility": "Oil UI 的配套动效 Skill，开源版与 Pro 都可用；脚本需 Node.js 22+，动效检查另需本机 Chrome、Chromium 或 Edge；不需要 Key。",
     "rawUrl": "https://raw.githubusercontent.com/oil-oil/oil-ui/HEAD/skills/oil-motion-effect/SKILL.md",
     "installCmd": "npx skills add https://github.com/oil-oil/oil-ui --skill oil-motion-effect",
-    "rankScore": 392.78
+    "rankScore": 392.77
   },
   {
     "id": "Vincentwei1021--anything2explainer",
@@ -4077,7 +4077,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/jangviktor-web/nihaixia/HEAD/SKILL.md",
     "installCmd": "npx skills add https://github.com/jangviktor-web/nihaixia --skill nihaixia",
-    "rankScore": 388.68
+    "rankScore": 388.67
   },
   {
     "id": "Appllama--appllama-app-design-skill",
@@ -4128,7 +4128,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/rebelytics/one-skill-to-rule-them-all/HEAD/skills/task-observer/SKILL.md",
     "installCmd": "npx skills add https://github.com/rebelytics/one-skill-to-rule-them-all --skill task-observer",
-    "rankScore": 386.4
+    "rankScore": 386.39
   },
   {
     "id": "ljagiello--ctf-ai-ml",
@@ -4145,7 +4145,7 @@
     "compatibility": "Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.",
     "rawUrl": "https://raw.githubusercontent.com/ljagiello/ctf-skills/HEAD/ctf-ai-ml/SKILL.md",
     "installCmd": "npx skills add https://github.com/ljagiello/ctf-skills --skill ctf-ai-ml",
-    "rankScore": 384.39
+    "rankScore": 384.38
   },
   {
     "id": "ljagiello--ctf-crypto",
@@ -4162,7 +4162,7 @@
     "compatibility": "Requires filesystem-based agent (Claude Code or similar) with bash, Python 3, and internet access for tool installation.",
     "rawUrl": "https://raw.githubusercontent.com/ljagiello/ctf-skills/HEAD/ctf-crypto/SKILL.md",
     "installCmd": "npx skills add https://github.com/ljagiello/ctf-skills --skill ctf-crypto",
-    "rankScore": 384.39
+    "rankScore": 384.38
   },
   {
     "id": "alchaincyf--huashu-motion",

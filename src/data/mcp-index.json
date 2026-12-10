@@ -6,9 +6,9 @@
     "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
     "category": "Security",
     "tags": [],
-    "stars": 494854,
+    "stars": 494866,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T02:50:49Z",
+    "updatedAt": "2026-12-10T03:00:57Z",
     "license": "MIT",
     "url": "https://github.com/morluto/rea",
     "homepage": "https://rea.tools",
@@ -21,7 +21,7 @@
     "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
     "category": "Browser",
     "tags": [],
-    "stars": 108740,
+    "stars": 108742,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T12:34:31Z",
     "license": "BSD-3-Clause",
@@ -36,13 +36,13 @@
     "description": "Model Context Protocol Reference Servers",
     "category": "Dev",
     "tags": [],
-    "stars": 92700,
+    "stars": 92699,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T06:32:44Z",
     "license": "NOASSERTION",
     "url": "https://github.com/modelcontextprotocol/servers",
     "homepage": "https://modelcontextprotocol.io",
-    "rankScore": 524.86
+    "rankScore": 524.85
   },
   {
     "id": "upstash--context7",
@@ -51,13 +51,13 @@
     "description": "Context7 Platform -- Up-to-date docs for AI agents",
     "category": "Docs",
     "tags": [],
-    "stars": 66180,
+    "stars": 66182,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T15:42:10Z",
     "license": "MIT",
     "url": "https://github.com/upstash/context7",
     "homepage": "https://context7.com",
-    "rankScore": 511.61
+    "rankScore": 511.6
   },
   {
     "id": "ChromeDevTools--chrome-devtools-mcp",
@@ -66,7 +66,7 @@
     "description": "Chrome DevTools for coding agents",
     "category": "Browser",
     "tags": [],
-    "stars": 63029,
+    "stars": 63034,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T20:46:49Z",
     "license": "Apache-2.0",
@@ -96,13 +96,13 @@
     "description": "Playwright MCP server",
     "category": "Browser",
     "tags": [],
-    "stars": 40839,
+    "stars": 40837,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:29:03Z",
     "license": "Apache-2.0",
     "url": "https://github.com/microsoft/playwright-mcp",
     "homepage": "https://www.npmjs.com/package/@playwright/mcp",
-    "rankScore": 490.97
+    "rankScore": 490.96
   },
   {
     "id": "github--github-mcp-server",
@@ -126,7 +126,7 @@
     "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
     "category": "Dev",
     "tags": [],
-    "stars": 35441,
+    "stars": 35446,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T03:32:46Z",
     "license": "NOASSERTION",
@@ -162,7 +162,7 @@
     "license": "MIT",
     "url": "https://github.com/czlonkowski/n8n-mcp",
     "homepage": "https://www.n8n-mcp.com/",
-    "rankScore": 464.14
+    "rankScore": 464.13
   },
   {
     "id": "GLips--Figma-Context-MCP",
@@ -171,13 +171,13 @@
     "description": "MCP server to provide Figma layout information to AI coding agents like Cursor",
     "category": "Design",
     "tags": [],
-    "stars": 16420,
+    "stars": 16419,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-08T06:30:42Z",
     "license": "MIT",
     "url": "https://github.com/GLips/Figma-Context-MCP",
     "homepage": "https://www.framelink.ai/",
-    "rankScore": 449.69
+    "rankScore": 449.68
   },
   {
     "id": "awslabs--mcp",
@@ -192,7 +192,7 @@
     "license": "Apache-2.0",
     "url": "https://github.com/awslabs/mcp",
     "homepage": "https://awslabs.github.io/mcp/",
-    "rankScore": 430.06
+    "rankScore": 430.05
   },
   {
     "id": "mendableai--firecrawl-mcp-server",
@@ -207,7 +207,7 @@
     "license": "MIT",
     "url": "https://github.com/mendableai/firecrawl-mcp-server",
     "homepage": "https://firecrawl.dev",
-    "rankScore": 420.44
+    "rankScore": 420.43
   },
   {
     "id": "supabase-community--supabase-mcp",
@@ -222,7 +222,7 @@
     "license": "Apache-2.0",
     "url": "https://github.com/supabase-community/supabase-mcp",
     "homepage": "https://supabase.com/mcp",
-    "rankScore": 378.1
+    "rankScore": 378.09
   },
   {
     "id": "makenotion--notion-mcp-server",
