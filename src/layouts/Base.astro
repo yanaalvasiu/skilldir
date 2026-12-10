@@ -4,6 +4,7 @@ const { title = 'skilldir', description = 'Agent skills, ranked by what people a
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Search from '@lucide/astro/icons/search';
+import Plug from '@lucide/astro/icons/plug';
 import Plus from '@lucide/astro/icons/plus';
 import GitFork from '@lucide/astro/icons/git-fork';
 import Sun from '@lucide/astro/icons/sun';
@@ -31,6 +32,7 @@ import Code from '@lucide/astro/icons/code-xml';
         <a class="logo" href="/"><img src="/logo.png" alt="" width="24" height="24" />skilldir</a>
         <nav class="nav">
           <a class="icon-btn" href="/#browse" title="Search (/)" aria-label="Search"><Search size={16} /></a>
+          <a class="icon-btn" href="/mcp" title="MCP servers" aria-label="MCP servers"><Plug size={16} /></a>
           <a class="icon-btn" href="/submit" title="Submit a skill" aria-label="Submit a skill"><Plus size={16} /></a>
           <a class="icon-btn" href="https://github.com/yanaalvasiu/skilldir" title="Source" aria-label="Source"><GitFork size={16} /></a>
           <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">

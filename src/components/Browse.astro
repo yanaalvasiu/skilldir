@@ -1,0 +1,133 @@
+---
+// Shared searchable / sortable / paged list for skills and MCP servers.
+import ArrowUpDown from '@lucide/astro/icons/arrow-up-down';
+import List from '@lucide/astro/icons/list';
+import LayoutGrid from '@lucide/astro/icons/layout-grid';
+import Search from '@lucide/astro/icons/search';
+import Star from '@lucide/astro/icons/star';
+import Flame from '@lucide/astro/icons/flame';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+
+interface Item {
+  id: string; name: string; description: string; cat: string; tags: string[];
+  stars: number; delta: number; updatedAt: string; href: string;
+}
+interface Props {
+  items: Item[];
+  cats: Record<string, number>;
+  icons: Record<string, any>;
+  noun: string;          // "skills" | "servers"
+  views?: boolean;       // show "Most viewed" sort (skills only)
+  pageSize?: number;
+}
+const { items, cats, icons, noun, views = false, pageSize = 15 } = Astro.props;
+const sorted = [...items].sort((a, b) => b.stars - a.stars);
+const present = Object.keys(cats).filter((c) => items.some((i) => i.cat === c));
+const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
+const external = (h: string) => h.startsWith('http');
+---
+<main class="wrap" id="browse" data-views={views ? '1' : ''} data-page={pageSize}>
+  <div class="tools">
+    <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder={`Search ${noun}   ( / )`} autocomplete="off" /></div>
+    <label class="sel" title="Sort by">
+      <ArrowUpDown size={14} />
+      <select id="sort" aria-label="Sort by">
+        <option value="stars">Stars · all time</option>
+        <option value="trending">Trending · 7 days</option>
+        {views && <option value="views">Most viewed</option>}
+        <option value="recent">Recently updated</option>
+      </select>
+    </label>
+    <div class="view" role="group" aria-label="View">
+      <button id="v-list" aria-pressed="true" title="List view" aria-label="List view"><List size={16} /></button>
+      <button id="v-grid" aria-pressed="false" title="Grid view" aria-label="Grid view"><LayoutGrid size={16} /></button>
+    </div>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip" aria-pressed="true" data-d="">All</button>
+    {present.map((c) => <button class="chip dom" style={`--h:${cats[c]}`} aria-pressed="false" data-d={c}><span class="dot"></span>{c}</button>)}
+  </div>
+
+  <ul class="list" id="list">
+    {sorted.map((s) => {
+      const I = icons[s.cat];
+      return (
+        <li class:list={['row dom', { hot: s.delta > 0 }]} style={`--h:${cats[s.cat]}`} data-id={s.id} data-domain={s.cat}
+          data-stars={s.stars} data-delta={s.delta} data-updated={Date.parse(s.updatedAt)}
+          data-q={`${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase()}>
+          <I class="dico" size={15} />
+          <a class="name" href={s.href} {...(external(s.href) ? { target: '_blank', rel: 'noopener' } : {})}>{s.name}</a>
+          <span class="desc">{s.description}</span>
+          {s.delta > 0 && <Flame class="hotico" size={13} />}
+          <span class="stars"><Star size={12} />{fmt(s.stars)}</span>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="empty" id="empty" hidden>No {noun} match.</p>
+  <button class="more" id="more" hidden>View more <span id="left"></span><ArrowDown size={14} /></button>
+</main>
+
+<script is:inline>
+  const root = document.getElementById('browse');
+  const PAGE = +root.dataset.page;
+  const q = document.getElementById('q'), list = document.getElementById('list');
+  const rows = [...list.querySelectorAll('.row')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const more = document.getElementById('more');
+  let domain = '', limit = PAGE;
+
+  // filter -> keep first `limit` matches visible -> "View more" reveals the next page
+  const apply = () => {
+    const t = q.value.trim().toLowerCase();
+    let matched = 0, shown = 0;
+    list.querySelectorAll('.row').forEach((r) => {
+      const ok = (!domain || r.dataset.domain === domain) && (!t || r.dataset.q.includes(t));
+      if (ok) matched++;
+      const show = ok && matched <= limit;
+      r.hidden = !show;
+      if (show) shown++;
+    });
+    document.getElementById('empty').hidden = matched > 0;
+    more.hidden = matched <= shown;
+    document.getElementById('left').textContent = `(${matched - shown} more)`;
+  };
+  const reset = () => { limit = PAGE; apply(); };
+
+  q.oninput = reset;
+  chips.forEach((c) => (c.onclick = () => {
+    domain = c.dataset.d;
+    chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+    reset();
+  }));
+  more.onclick = () => { limit += PAGE; apply(); };
+
+  const by = {
+    stars: (a, b) => b.dataset.stars - a.dataset.stars,
+    trending: (a, b) => b.dataset.delta - a.dataset.delta || b.dataset.stars - a.dataset.stars,
+    views: (a, b) => (b.dataset.views || 0) - (a.dataset.views || 0) || b.dataset.stars - a.dataset.stars,
+    recent: (a, b) => b.dataset.updated - a.dataset.updated || b.dataset.stars - a.dataset.stars,
+  };
+  document.getElementById('sort').onchange = (e) => {
+    list.append(...[...rows].sort(by[e.target.value]));
+    reset();
+  };
+  if (root.dataset.views) {
+    fetch('/api/views').then((r) => r.json()).then((v) => {
+      rows.forEach((r) => (r.dataset.views = v[r.dataset.id] || 0));
+    }).catch(() => {});
+  }
+
+  const vl = document.getElementById('v-list'), vg = document.getElementById('v-grid');
+  const setView = (g) => {
+    list.classList.toggle('grid', g);
+    vl.setAttribute('aria-pressed', !g); vg.setAttribute('aria-pressed', g);
+    localStorage.setItem('view', g ? 'grid' : 'list');
+  };
+  vl.onclick = () => setView(false); vg.onclick = () => setView(true);
+  setView(localStorage.getItem('view') === 'grid');
+  addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  });
+  apply();
+</script>

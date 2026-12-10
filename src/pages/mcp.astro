@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Browse from '../components/Browse.astro';
+import servers from '../data/mcp-index.json';
+import { MCP_CATEGORIES } from '../data/domains';
+import { MCP_ICONS } from '../data/domain-icons';
+import Star from '@lucide/astro/icons/star';
+import Flame from '@lucide/astro/icons/flame';
+import Plug from '@lucide/astro/icons/plug';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+const items = servers.map((s) => ({
+  id: s.id, name: s.name, description: s.description, cat: s.category, tags: s.tags,
+  stars: s.stars, delta: s.starsDelta7d, updatedAt: s.updatedAt, href: s.url,
+}));
+const catCount = new Set(servers.map((s) => s.category)).size;
+---
+<Base title="MCP servers · skilldir" description="Top MCP servers, ranked by GitHub stars.">
+  <section class="hero">
+    <div class="wrap">
+      <h1>MCP servers, ranked. <span>Give your agent hands: browsers, repos, docs and clouds.</span></h1>
+      <div class="stats">
+        <span><Plug size={14} />{servers.length} servers</span>
+        <span><Star size={14} />{catCount} categories</span>
+        <span><Flame size={14} />updated daily</span>
+      </div>
+      <div class="links">
+        <a href="#browse">Browse <ArrowDown size={14} /></a>
+        <a href="/submit">Submit a server <ArrowUpRight size={14} /></a>
+      </div>
+    </div>
+  </section>
+  <Browse items={items} cats={MCP_CATEGORIES} icons={MCP_ICONS} noun="servers" />
+</Base>

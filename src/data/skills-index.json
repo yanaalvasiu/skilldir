@@ -1,12 +1,29 @@
 [
   {
+    "id": "morluto--reverse-engineer-anything",
+    "repo": "morluto/rea",
+    "name": "reverse-engineer-anything",
+    "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
+    "domain": "Research",
+    "tags": [],
+    "stars": 494774,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:22:19Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/morluto/rea/HEAD/.agents/skills/reverse-engineer-anything/SKILL.md",
+    "installCmd": "npx skills add https://github.com/morluto/rea --skill reverse-engineer-anything",
+    "rankScore": 599.44
+  },
+  {
     "id": "obra--brainstorming",
     "repo": "obra/superpowers",
     "name": "brainstorming",
     "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
     "domain": "Agents",
     "tags": [],
-    "stars": 335500,
+    "stars": 335503,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -14,7 +31,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/brainstorming/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill brainstorming",
-    "rankScore": 582.44
+    "rankScore": 582.42
   },
   {
     "id": "obra--systematic-debugging",
@@ -23,7 +40,7 @@
     "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
     "domain": "Agents",
     "tags": [],
-    "stars": 335500,
+    "stars": 335503,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -31,7 +48,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/systematic-debugging/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill systematic-debugging",
-    "rankScore": 582.44
+    "rankScore": 582.42
   },
   {
     "id": "obra--test-driven-development",
@@ -40,7 +57,7 @@
     "description": "Use when implementing any feature or bugfix, before writing implementation code",
     "domain": "Agents",
     "tags": [],
-    "stars": 335500,
+    "stars": 335503,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -48,7 +65,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/test-driven-development/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill test-driven-development",
-    "rankScore": 582.44
+    "rankScore": 582.42
   },
   {
     "id": "obra--writing-plans",
@@ -57,7 +74,7 @@
     "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
     "domain": "Agents",
     "tags": [],
-    "stars": 335500,
+    "stars": 335503,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T21:53:55Z",
     "license": "MIT",
@@ -65,7 +82,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obra/superpowers/HEAD/skills/writing-plans/SKILL.md",
     "installCmd": "npx skills add https://github.com/obra/superpowers --skill writing-plans",
-    "rankScore": 582.44
+    "rankScore": 582.42
   },
   {
     "id": "anthropics--frontend-design",
@@ -74,7 +91,7 @@
     "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
     "domain": "Design",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -82,7 +99,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/frontend-design/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill frontend-design",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--canvas-design",
@@ -91,7 +108,7 @@
     "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
     "domain": "Design",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -99,7 +116,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/canvas-design/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill canvas-design",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--skill-creator",
@@ -108,7 +125,7 @@
     "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
     "domain": "Agents",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -116,7 +133,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/skill-creator/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill skill-creator",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--mcp-builder",
@@ -125,7 +142,7 @@
     "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
     "domain": "Backend",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -133,7 +150,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/mcp-builder/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill mcp-builder",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--webapp-testing",
@@ -142,7 +159,7 @@
     "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -150,7 +167,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/webapp-testing/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill webapp-testing",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--pdf",
@@ -159,7 +176,7 @@
     "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -167,7 +184,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/pdf/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill pdf",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--docx",
@@ -176,7 +193,7 @@
     "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -184,7 +201,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/docx/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill docx",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--pptx",
@@ -193,7 +210,7 @@
     "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user mentions \"deck,\" \"slides,\" \"presentation,\" or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. If a .pptx or .potx file needs to be opened, created, or touched, use this skill.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -201,7 +218,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/pptx/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill pptx",
-    "rankScore": 556.15
+    "rankScore": 556.14
   },
   {
     "id": "anthropics--xlsx",
@@ -210,7 +227,7 @@
     "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
     "domain": "Documents",
     "tags": [],
-    "stars": 206386,
+    "stars": 206393,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T17:29:03Z",
     "license": null,
@@ -218,7 +235,75 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/anthropics/skills/HEAD/skills/xlsx/SKILL.md",
     "installCmd": "npx skills add https://github.com/anthropics/skills --skill xlsx",
-    "rankScore": 556.15
+    "rankScore": 556.14
+  },
+  {
+    "id": "garrytan--browse",
+    "repo": "garrytan/gstack",
+    "name": "browse",
+    "description": "Drive a real browser via Aside: open pages, click flows, take screenshots, check console. Use for: browse a page, open this url, take page screenshot. (gstack)",
+    "domain": "Automation",
+    "tags": [],
+    "stars": 143096,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:16:51Z",
+    "license": "MIT",
+    "hasScripts": true,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/garrytan/gstack/HEAD/browse/SKILL.md",
+    "installCmd": "npx skills add https://github.com/garrytan/gstack --skill browse",
+    "rankScore": 545.56
+  },
+  {
+    "id": "garrytan--autoplan",
+    "repo": "garrytan/gstack",
+    "name": "autoplan",
+    "description": "Auto-review pipeline: runs CEO, design, eng and DX reviews in order, auto-deciding. Use for: run all reviews, automatic review pipeline. (gstack)",
+    "domain": "Agents",
+    "tags": [],
+    "stars": 143096,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:16:51Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/garrytan/gstack/HEAD/autoplan/SKILL.md",
+    "installCmd": "npx skills add https://github.com/garrytan/gstack --skill autoplan",
+    "rankScore": 545.56
+  },
+  {
+    "id": "garrytan--canary",
+    "repo": "garrytan/gstack",
+    "name": "canary",
+    "description": "Post-deploy canary monitoring. Use for: monitor after deploy, canary check. (gstack)",
+    "domain": "DevOps",
+    "tags": [],
+    "stars": 143096,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:16:51Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/garrytan/gstack/HEAD/canary/SKILL.md",
+    "installCmd": "npx skills add https://github.com/garrytan/gstack --skill canary",
+    "rankScore": 545.56
+  },
+  {
+    "id": "garrytan--careful",
+    "repo": "garrytan/gstack",
+    "name": "careful",
+    "description": "Safety guardrails for destructive commands. Use for: be careful, warn before destructive, safety mode. (gstack)",
+    "domain": "Agents",
+    "tags": [],
+    "stars": 143096,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:16:51Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/garrytan/gstack/HEAD/careful/SKILL.md",
+    "installCmd": "npx skills add https://github.com/garrytan/gstack --skill careful",
+    "rankScore": 545.56
   },
   {
     "id": "DietrichGebert--ponytail",
@@ -227,7 +312,7 @@
     "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.\n",
     "domain": "Agents",
     "tags": [],
-    "stars": 207903,
+    "stars": 207910,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-22T02:31:58Z",
     "license": "MIT",
@@ -235,7 +320,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/skills/ponytail/SKILL.md",
     "installCmd": "npx skills add https://github.com/DietrichGebert/ponytail --skill ponytail",
-    "rankScore": 543.85
+    "rankScore": 543.84
   },
   {
     "id": "pbakaus--impeccable",
@@ -244,7 +329,7 @@
     "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
     "domain": "Design",
     "tags": [],
-    "stars": 124601,
+    "stars": 124604,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-10T00:53:34Z",
     "license": "Apache-2.0",
@@ -252,7 +337,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/pbakaus/impeccable/HEAD/plugin/skills/impeccable/SKILL.md",
     "installCmd": "npx skills add https://github.com/pbakaus/impeccable --skill impeccable",
-    "rankScore": 539.55
+    "rankScore": 539.53
   },
   {
     "id": "multica-ai--karpathy-guidelines",
@@ -261,7 +346,7 @@
     "description": "Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.",
     "domain": "Agents",
     "tags": [],
-    "stars": 239710,
+    "stars": 239714,
     "starsDelta7d": 0,
     "updatedAt": "2026-04-20T10:05:04Z",
     "license": null,
@@ -278,7 +363,7 @@
     "description": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
     "domain": "Design",
     "tags": [],
-    "stars": 127619,
+    "stars": 127622,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-04T13:41:16Z",
     "license": "MIT",
@@ -286,7 +371,58 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/HEAD/skills/taste-skill/SKILL.md",
     "installCmd": "npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend",
-    "rankScore": 535.12
+    "rankScore": 535.11
+  },
+  {
+    "id": "nexu-io--critique",
+    "repo": "nexu-io/open-design",
+    "name": "critique",
+    "description": "Run a 5-dimension expert design review on any HTML artifact in the\nproject — Philosophy / Visual hierarchy / Detail / Functionality /\nInnovation, each scored 0–10. Outputs a single self-contained HTML\nreport with a radar chart, evidence-backed scores, and three lists:\nKeep / Fix / Quick-wins. Use when the brief asks for a \"design\nreview\", \"design critique\", \"5 维度评审\", \"design audit\", or \"what's\nwrong with my design\".\n",
+    "domain": "Design",
+    "tags": [],
+    "stars": 111717,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:20:00Z",
+    "license": "Apache-2.0",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/nexu-io/open-design/HEAD/design-templates/critique/SKILL.md",
+    "installCmd": "npx skills add https://github.com/nexu-io/open-design --skill critique",
+    "rankScore": 534.81
+  },
+  {
+    "id": "nexu-io--dashboard",
+    "repo": "nexu-io/open-design",
+    "name": "dashboard",
+    "description": "Admin / analytics dashboard in a single HTML file. Fixed left sidebar,\ntop bar with user/search, main grid of KPI cards and one or two charts.\nUse when the brief asks for a \"dashboard\", \"admin\", \"analytics\", or\n\"control panel\" screen.\n",
+    "domain": "Design",
+    "tags": [],
+    "stars": 111717,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:20:00Z",
+    "license": "Apache-2.0",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/nexu-io/open-design/HEAD/design-templates/dashboard/SKILL.md",
+    "installCmd": "npx skills add https://github.com/nexu-io/open-design --skill dashboard",
+    "rankScore": 534.81
+  },
+  {
+    "id": "tt-a1i--archify",
+    "repo": "tt-a1i/archify",
+    "name": "archify",
+    "description": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accept requirements or Mermaid and trace repository evidence for code-backed diagrams. Use when visualizing systems, API calls, pipelines, schemas, histories, timings, or everyday steps and relationships. Investigate repository architecture, coupling and refactoring scope with Code Analysis. Add guided stories and video to native diagrams. For page or explainer requests (做成一页, 用页面讲), turn the answer into a one-page Explainer with the conclusion first, structured panels, native diagrams and charts. By default, briefly offer a page for a complex flow, diagnosis, comparison or test/review report and generate only on request. Set [archify explainer: on-demand] to silence offers or [archify explainer: proactive] to generate for eligible answers unasked. Not for dashboards.",
+    "domain": "Design",
+    "tags": [],
+    "stars": 106914,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-10T01:11:22Z",
+    "license": "Apache-2.0",
+    "hasScripts": true,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/archify/SKILL.md",
+    "installCmd": "npx skills add https://github.com/tt-a1i/archify --skill archify",
+    "rankScore": 532.9
   },
   {
     "id": "addyosmani--frontend-ui-engineering",
@@ -295,7 +431,7 @@
     "description": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-generated.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 123809,
+    "stars": 123811,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-03T05:46:19Z",
     "license": "MIT",
@@ -303,7 +439,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/frontend-ui-engineering/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill frontend-ui-engineering",
-    "rankScore": 532.47
+    "rankScore": 532.46
   },
   {
     "id": "addyosmani--accessibility-engineering",
@@ -312,7 +448,7 @@
     "description": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 123809,
+    "stars": 123811,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-03T05:46:19Z",
     "license": "MIT",
@@ -320,7 +456,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/accessibility-engineering/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill accessibility-engineering",
-    "rankScore": 532.47
+    "rankScore": 532.46
   },
   {
     "id": "addyosmani--performance-optimization",
@@ -329,7 +465,7 @@
     "description": "Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks. Use when asked why code is slow or how to make it fast, even when the code is pasted inline and the fix looks obvious.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 123809,
+    "stars": 123811,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-03T05:46:19Z",
     "license": "MIT",
@@ -337,7 +473,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/performance-optimization/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill performance-optimization",
-    "rankScore": 532.47
+    "rankScore": 532.46
   },
   {
     "id": "addyosmani--api-and-interface-design",
@@ -346,7 +482,7 @@
     "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.",
     "domain": "Backend",
     "tags": [],
-    "stars": 123809,
+    "stars": 123811,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-03T05:46:19Z",
     "license": "MIT",
@@ -354,7 +490,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/api-and-interface-design/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill api-and-interface-design",
-    "rankScore": 532.47
+    "rankScore": 532.46
   },
   {
     "id": "addyosmani--security-and-hardening",
@@ -363,7 +499,7 @@
     "description": "Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling user input, authentication, data storage, or external integrations, or when checking a login flow is safe against the OWASP Top Ten. Use when building any feature that accepts untrusted data, manages user sessions or session cookies, or interacts with third-party services. Use when auditing dependencies for known vulnerabilities, triaging package-manager audit findings, or assessing supply-chain risk in a new package. Use when personal data or privacy compliance (GDPR, CCPA) is involved.",
     "domain": "Backend",
     "tags": [],
-    "stars": 123809,
+    "stars": 123811,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-03T05:46:19Z",
     "license": "MIT",
@@ -371,7 +507,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/security-and-hardening/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill security-and-hardening",
-    "rankScore": 532.47
+    "rankScore": 532.46
   },
   {
     "id": "addyosmani--ci-cd-and-automation",
@@ -380,7 +516,7 @@
     "description": "Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.",
     "domain": "DevOps",
     "tags": [],
-    "stars": 123809,
+    "stars": 123811,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-03T05:46:19Z",
     "license": "MIT",
@@ -388,7 +524,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/skills/ci-cd-and-automation/SKILL.md",
     "installCmd": "npx skills add https://github.com/addyosmani/agent-skills --skill ci-cd-and-automation",
-    "rankScore": 532.47
+    "rankScore": 532.46
   },
   {
     "id": "heygen-com--hyperframes",
@@ -397,15 +533,32 @@
     "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
     "domain": "Design",
     "tags": [],
-    "stars": 97983,
+    "stars": 97995,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-10T00:59:17Z",
+    "updatedAt": "2026-12-10T01:19:14Z",
     "license": "Apache-2.0",
     "hasScripts": true,
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/heygen-com/hyperframes/HEAD/skills/hyperframes/SKILL.md",
     "installCmd": "npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes",
-    "rankScore": 529.11
+    "rankScore": 529.12
+  },
+  {
+    "id": "career-ops-hq--career-ops",
+    "repo": "career-ops-hq/career-ops",
+    "name": "career-ops",
+    "description": "Open-source AI job search agent -- evaluate offers, generate CVs, scan portals, track applications. Use when the user pastes a job URL or JD, asks to scan portals, generate a CV/PDF, track applications, prepare for interviews, draft outreach/emails, or run any career-ops mode.",
+    "domain": "Automation",
+    "tags": [],
+    "stars": 87658,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-08T14:33:04Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/career-ops-hq/career-ops/HEAD/claude-directory/skills/career-ops/SKILL.md",
+    "installCmd": "npx skills add https://github.com/career-ops-hq/career-ops --skill career-ops",
+    "rankScore": 522.83
   },
   {
     "id": "coreyhaines31--copywriting",
@@ -414,7 +567,7 @@
     "description": "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names the evidence that would unlock it. No AI tells like 'it's not X, it's Y' or 'no X, no Y, no Z'. For editing, see copy-editing. For emails, see emails. For the offer, see offers.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65436,
+    "stars": 65438,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -422,7 +575,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/copywriting/SKILL.md",
     "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill copywriting",
-    "rankScore": 511.53
+    "rankScore": 511.51
   },
   {
     "id": "coreyhaines31--seo-audit",
@@ -431,7 +584,7 @@
     "description": "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is bad. For pages at scale, see programmatic-seo. For structured data, see schema. For AI search, see ai-seo.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65436,
+    "stars": 65438,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -439,7 +592,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/seo-audit/SKILL.md",
     "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill seo-audit",
-    "rankScore": 511.53
+    "rankScore": 511.51
   },
   {
     "id": "coreyhaines31--cro",
@@ -448,7 +601,7 @@
     "description": "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65436,
+    "stars": 65438,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -456,7 +609,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/cro/SKILL.md",
     "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill cro",
-    "rankScore": 511.53
+    "rankScore": 511.51
   },
   {
     "id": "coreyhaines31--cold-email",
@@ -465,7 +618,7 @@
     "description": "When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences. Send from secondary domains, verify lists first, turn off open tracking, stop every channel when a prospect replies. No AI tells like 'it's not X, it's Y'. For the list, see prospecting. For lifecycle email, see emails. For call scripts, see sales-enablement.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65436,
+    "stars": 65438,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -473,7 +626,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/cold-email/SKILL.md",
     "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill cold-email",
-    "rankScore": 511.53
+    "rankScore": 511.51
   },
   {
     "id": "coreyhaines31--pricing",
@@ -482,7 +635,7 @@
     "description": "When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-seat vs usage, freemium and trials, willingness to pay, pricing pages. For in-app upgrade screens, see paywalls. For offers on services, courses, and high-ticket B2B, see offers.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65436,
+    "stars": 65438,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -490,7 +643,7 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/pricing/SKILL.md",
     "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill pricing",
-    "rankScore": 511.53
+    "rankScore": 511.51
   },
   {
     "id": "coreyhaines31--ads",
@@ -499,7 +652,7 @@
     "description": "When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign. End with facts, hypotheses, and missing data; label unavailable inputs MISSING instead of estimating. For ad copy, see ad-creative. For pixels and CAPI, see conversion-tracking. For landing pages, see cro.",
     "domain": "Marketing",
     "tags": [],
-    "stars": 65436,
+    "stars": 65438,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T23:43:30Z",
     "license": "MIT",
@@ -507,7 +660,75 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/ads/SKILL.md",
     "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill ads",
-    "rankScore": 511.53
+    "rankScore": 511.51
+  },
+  {
+    "id": "coreyhaines31--social",
+    "repo": "coreyhaines31/marketingskills",
+    "name": "social",
+    "description": "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X, it's Y' or broetry. For content strategy, see content-strategy. For paid ads, see ad-creative. For press, see public-relations.",
+    "domain": "Marketing",
+    "tags": [],
+    "stars": 65438,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-09T23:43:30Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/social/SKILL.md",
+    "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill social",
+    "rankScore": 511.51
+  },
+  {
+    "id": "coreyhaines31--emails",
+    "repo": "coreyhaines31/marketingskills",
+    "name": "emails",
+    "description": "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms.",
+    "domain": "Marketing",
+    "tags": [],
+    "stars": 65438,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-09T23:43:30Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/emails/SKILL.md",
+    "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill emails",
+    "rankScore": 511.51
+  },
+  {
+    "id": "coreyhaines31--launch",
+    "repo": "coreyhaines31/marketingskills",
+    "name": "launch",
+    "description": "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. For marketing after launch, see marketing-ideas. For the offer, see offers.",
+    "domain": "Marketing",
+    "tags": [],
+    "stars": 65438,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-09T23:43:30Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/launch/SKILL.md",
+    "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill launch",
+    "rankScore": 511.51
+  },
+  {
+    "id": "coreyhaines31--content-strategy",
+    "repo": "coreyhaines31/marketingskills",
+    "name": "content-strategy",
+    "description": "When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic clusters, editorial calendars, roadmaps tied to customers and search. For writing pieces, see copywriting. For SEO audits, see seo-audit. For social content, see social.",
+    "domain": "Marketing",
+    "tags": [],
+    "stars": 65438,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-09T23:43:30Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/coreyhaines31/marketingskills/HEAD/skills/content-strategy/SKILL.md",
+    "installCmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill content-strategy",
+    "rankScore": 511.51
   },
   {
     "id": "emilkowalski--apple-design",
@@ -516,7 +737,7 @@
     "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
     "domain": "Design",
     "tags": [],
-    "stars": 64137,
+    "stars": 64145,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -533,7 +754,7 @@
     "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
     "domain": "Design",
     "tags": [],
-    "stars": 64137,
+    "stars": 64145,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -550,7 +771,7 @@
     "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
     "domain": "Design",
     "tags": [],
-    "stars": 64137,
+    "stars": 64145,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -567,7 +788,7 @@
     "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
     "domain": "Frontend",
     "tags": [],
-    "stars": 64137,
+    "stars": 64145,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -584,7 +805,7 @@
     "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
     "domain": "Mobile",
     "tags": [],
-    "stars": 64137,
+    "stars": 64145,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -601,7 +822,7 @@
     "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
     "domain": "Mobile",
     "tags": [],
-    "stars": 64137,
+    "stars": 64145,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-09T22:41:41Z",
     "license": "MIT",
@@ -612,13 +833,64 @@
     "rankScore": 510.61
   },
   {
+    "id": "K-Dense-AI--biopython",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "name": "biopython",
+    "description": "Provides Biopython workflows for sequence manipulation, file parsing (FASTA/GenBank/PDB), phylogenetics, and programmatic NCBI/PubMed access (Bio.Entrez). Supports batch processing, custom molecular-biology pipelines, BLAST automation, structure analysis, and motif analysis.",
+    "domain": "Research",
+    "tags": [],
+    "stars": 60097,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-07T09:22:48Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": "Requires Python 3.10+, NumPy, and Biopython 1.88. Optional plotting requires Matplotlib or ReportLab. Entrez and web BLAST require network access and a contact email; local BLAST, MUSCLE 5, Clustal Omega, and DSSP require separate executables.",
+    "rawUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/HEAD/skills/biopython/SKILL.md",
+    "installCmd": "npx skills add https://github.com/K-Dense-AI/scientific-agent-skills --skill biopython",
+    "rankScore": 505.22
+  },
+  {
+    "id": "K-Dense-AI--astropy",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "name": "astropy",
+    "description": "Core Python library for astronomy and astrophysics workflows that need Astropy APIs, including units/quantities, coordinates, FITS I/O, tables, time systems, WCS, and cosmology. Use when implementing or debugging astronomical data analysis code with Astropy.",
+    "domain": "Research",
+    "tags": [],
+    "stars": 60097,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-07T09:22:48Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": "Requires Python 3.11+, Astropy 8.0.1 and NumPy 2+; SciPy for cosmology, matching and fitting (uv for installation). Some features (object name resolution, site lookups, remote FITS reads, IERS updates) need network access.",
+    "rawUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/HEAD/skills/astropy/SKILL.md",
+    "installCmd": "npx skills add https://github.com/K-Dense-AI/scientific-agent-skills --skill astropy",
+    "rankScore": 505.22
+  },
+  {
+    "id": "K-Dense-AI--anndata",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "name": "anndata",
+    "description": "Handles annotated matrices in single-cell analysis, .h5ad and Zarr files, and integration with the scverse ecosystem. This is the data format skill—for analysis workflows use scanpy; for probabilistic models use scvi-tools; for population-scale queries use cellxgene-census.",
+    "domain": "Data",
+    "tags": [],
+    "stars": 60097,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-07T09:22:48Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": "Requires Python 3.12+ and anndata; uv for installation. Optional dask/lazy extras for lazy I/O; openpyxl for Excel, loompy for legacy Loom, and provider-specific fsspec adapters for remote stores. Network required for installation and remote data only.",
+    "rawUrl": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/HEAD/skills/anndata/SKILL.md",
+    "installCmd": "npx skills add https://github.com/K-Dense-AI/scientific-agent-skills --skill anndata",
+    "rankScore": 505.22
+  },
+  {
     "id": "obsidianmd--obsidian-markdown",
     "repo": "obsidianmd/obsidian-skills",
     "name": "obsidian-markdown",
     "description": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
     "domain": "Documents",
     "tags": [],
-    "stars": 57669,
+    "stars": 57675,
     "starsDelta7d": 0,
     "updatedAt": "2026-11-26T17:50:16Z",
     "license": "MIT",
@@ -626,6 +898,74 @@
     "compatibility": null,
     "rawUrl": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/HEAD/plugins/obsidian/skills/obsidian-markdown/SKILL.md",
     "installCmd": "npx skills add https://github.com/obsidianmd/obsidian-skills --skill obsidian-markdown",
-    "rankScore": 492.8
+    "rankScore": 492.79
+  },
+  {
+    "id": "wshobson--api-design-principles",
+    "repo": "wshobson/agents",
+    "name": "api-design-principles",
+    "description": "Master REST and GraphQL API design principles to build intuitive, scalable, and maintainable APIs that delight developers. Use when designing new APIs, reviewing API specifications, or establishing API design standards.",
+    "domain": "Backend",
+    "tags": [],
+    "stars": 43387,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-08T16:59:10Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/backend-development/skills/api-design-principles/SKILL.md",
+    "installCmd": "npx skills add https://github.com/wshobson/agents --skill api-design-principles",
+    "rankScore": 492.39
+  },
+  {
+    "id": "wshobson--architecture-patterns",
+    "repo": "wshobson/agents",
+    "name": "architecture-patterns",
+    "description": "Implement proven backend architecture patterns including Clean Architecture, Hexagonal Architecture, and Domain-Driven Design. Use this skill when designing clean architecture for a new microservice, when refactoring a monolith to use bounded contexts, when implementing hexagonal or onion architecture patterns, or when debugging dependency cycles between application layers.",
+    "domain": "Backend",
+    "tags": [],
+    "stars": 43387,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-08T16:59:10Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/backend-development/skills/architecture-patterns/SKILL.md",
+    "installCmd": "npx skills add https://github.com/wshobson/agents --skill architecture-patterns",
+    "rankScore": 492.39
+  },
+  {
+    "id": "wshobson--fastapi-templates",
+    "repo": "wshobson/agents",
+    "name": "fastapi-templates",
+    "description": "Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications or setting up backend API projects.",
+    "domain": "Backend",
+    "tags": [],
+    "stars": 43387,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-08T16:59:10Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/api-scaffolding/skills/fastapi-templates/SKILL.md",
+    "installCmd": "npx skills add https://github.com/wshobson/agents --skill fastapi-templates",
+    "rankScore": 492.39
+  },
+  {
+    "id": "wshobson--wcag-audit-patterns",
+    "repo": "wshobson/agents",
+    "name": "wcag-audit-patterns",
+    "description": "Conduct WCAG 2.2 accessibility audits with automated testing, manual verification, and remediation guidance. Use when auditing websites for accessibility, fixing WCAG violations, or implementing accessible design patterns.",
+    "domain": "Frontend",
+    "tags": [],
+    "stars": 43387,
+    "starsDelta7d": 0,
+    "updatedAt": "2026-12-08T16:59:10Z",
+    "license": "MIT",
+    "hasScripts": false,
+    "compatibility": null,
+    "rawUrl": "https://raw.githubusercontent.com/wshobson/agents/HEAD/plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+    "installCmd": "npx skills add https://github.com/wshobson/agents --skill wcag-audit-patterns",
+    "rankScore": 492.39
   }
 ]

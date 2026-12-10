@@ -177,3 +177,9 @@ footer a:hover { color: var(--fg); }
 .sel svg { position: absolute; left: 10px; pointer-events: none; }
 .sel select { appearance: none; background: none; border: 0; color: var(--fg); font: inherit; font-size: 13px; padding: 0 12px 0 30px; height: 100%; cursor: pointer; outline: none; }
 @media (max-width: 520px) { .tools { flex-wrap: wrap; } .sbox { flex-basis: 100%; } .sel { height: 38px; } }
+
+.more { display: flex; align-items: center; gap: 6px; margin: 20px auto 0; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); font-size: 13px; transition: transform 0.15s, background 0.15s; }
+.more[hidden] { display: none; }
+.more:hover { background: var(--bg); }
+.more:active { transform: scale(0.97); }
+.more span { color: var(--muted); }

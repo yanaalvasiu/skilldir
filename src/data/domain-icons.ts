@@ -16,3 +16,15 @@ export const ICONS: Record<Domain, any> = {
   Design: Palette, Frontend: Monitor, Backend: Server, Mobile: Smartphone, DevOps: Cloud, Data: Database,
   Agents: Bot, Marketing: Megaphone, Documents: FileText, Research: FlaskConical, Automation: Zap, Other: Shapes,
 };
+
+import CodeXml from '@lucide/astro/icons/code-xml';
+import Globe from '@lucide/astro/icons/globe';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Search from '@lucide/astro/icons/search';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import type { McpCategory } from './domains';
+
+export const MCP_ICONS: Record<McpCategory, any> = {
+  Dev: CodeXml, Browser: Globe, Docs: BookOpen, Data: Database, Cloud: Cloud,
+  Design: Palette, Productivity: Zap, Search: Search, Security: ShieldCheck, Other: Shapes,
+};
