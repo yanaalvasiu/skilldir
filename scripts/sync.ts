@@ -90,7 +90,9 @@ for (const [i, e] of skillEntries.entries()) {
   const text = r?.md?.text;
   if (!r || !text) { console.warn(`skip ${e.repo}/${e.path}: no SKILL.md`); continue; }
   if (r.isArchived) { console.warn(`skip ${e.repo}: archived`); continue; }
-  const front = Front.safeParse(matter(text).data);
+  let data: unknown;
+  try { data = matter(text).data; } catch { console.warn(`skip ${e.repo}/${e.path}: unparsable frontmatter`); continue; }
+  const front = Front.safeParse(data);
   if (!front.success) { console.warn(`skip ${e.repo}/${e.path}: bad frontmatter`); continue; }
   const id = `${e.repo.split('/')[0]}--${front.data.name}`;
   if (seen.has(id)) { console.warn(`skip duplicate ${id}`); continue; }

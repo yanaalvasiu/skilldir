@@ -10,7 +10,7 @@ import ArrowDown from '@lucide/astro/icons/arrow-down';
 
 interface Item {
   id: string; name: string; description: string; cat: string; tags: string[];
-  stars: number; delta: number; updatedAt: string; href: string;
+  stars: number; delta: number; rank: number; updatedAt: string; href: string;
 }
 interface Props {
   items: Item[];
@@ -53,7 +53,7 @@ const external = (h: string) => h.startsWith('http');
       const I = icons[s.cat];
       return (
         <li class:list={['row dom', { hot: s.delta > 0 }]} style={`--h:${cats[s.cat]}`} data-id={s.id} data-domain={s.cat}
-          data-stars={s.stars} data-delta={s.delta} data-updated={Date.parse(s.updatedAt)}
+          data-stars={s.stars} data-delta={s.delta} data-rank={s.rank} data-updated={Date.parse(s.updatedAt)}
           data-q={`${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase()}>
           <I class="dico" size={15} />
           <a class="name" href={s.href} {...(external(s.href) ? { target: '_blank', rel: 'noopener' } : {})}>{s.name}</a>
@@ -107,9 +107,9 @@ const external = (h: string) => h.startsWith('http');
 
   const by = {
     stars: (a, b) => b.dataset.stars - a.dataset.stars,
-    trending: (a, b) => b.dataset.delta - a.dataset.delta || b.dataset.stars - a.dataset.stars,
-    views: (a, b) => (b.dataset.views || 0) - (a.dataset.views || 0) || b.dataset.stars - a.dataset.stars,
-    recent: (a, b) => b.dataset.updated - a.dataset.updated || b.dataset.stars - a.dataset.stars,
+    trending: (a, b) => b.dataset.delta - a.dataset.delta || b.dataset.rank - a.dataset.rank,
+    views: (a, b) => (b.dataset.views || 0) - (a.dataset.views || 0) || b.dataset.rank - a.dataset.rank,
+    recent: (a, b) => b.dataset.updated - a.dataset.updated || b.dataset.rank - a.dataset.rank,
   };
   document.getElementById('sort').onchange = (e) => {
     list.append(...[...rows].sort(by[e.target.value]));

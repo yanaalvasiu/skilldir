@@ -12,7 +12,7 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 const items = skills.map((s) => ({
   id: s.id, name: s.name, description: s.description, cat: s.domain, tags: s.tags,
-  stars: s.stars, delta: s.starsDelta7d, updatedAt: s.updatedAt, href: `/skills/${s.id}`,
+  stars: s.stars, delta: s.starsDelta7d, rank: s.rankScore, updatedAt: s.updatedAt, href: `/skills/${s.id}`,
 }));
 const domainCount = new Set(skills.map((s) => s.domain)).size;
 ---

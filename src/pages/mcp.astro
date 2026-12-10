@@ -12,7 +12,7 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 const items = servers.map((s) => ({
   id: s.id, name: s.name, description: s.description, cat: s.category, tags: s.tags,
-  stars: s.stars, delta: s.starsDelta7d, updatedAt: s.updatedAt, href: s.url,
+  stars: s.stars, delta: s.starsDelta7d, rank: s.rankScore, updatedAt: s.updatedAt, href: s.url,
 }));
 const catCount = new Set(servers.map((s) => s.category)).size;
 ---
