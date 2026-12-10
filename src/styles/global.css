@@ -240,3 +240,8 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .sel select { padding: 0 4px 0 0; font-size: 13px; color: var(--muted); height: auto; }
 .sel select:hover, .sel select:focus-visible { color: var(--fg); }
 @media (max-width: 520px) { .search, .sel select { font-size: 16px; } .sel, .sel select { font-size: 14px; } }
+
+.key { position: absolute; right: 10px; top: 50%; translate: 0 -50%; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 2px; background: var(--bg); color: var(--muted); font: 11px/1.5 var(--font); pointer-events: none; }
+.search:focus ~ .key, .search:not(:placeholder-shown) ~ .key { display: none; }
+@media (hover: none) { .key { display: none; } }
+.search { padding-right: 62px; }

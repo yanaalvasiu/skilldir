@@ -27,7 +27,7 @@ const external = (h: string) => h.startsWith('http');
 ---
 <main class="wrap" id="browse" data-page={pageSize}>
   <div class="tools">
-    <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder={`Search ${noun}   ( / )`} autocomplete="off" /></div>
+    <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder={`Search ${noun}`} autocomplete="off" /><kbd class="key" aria-hidden="true">Space</kbd></div>
     <label class="sel" title="Sort by">
       <ArrowUpDown size={14} />
       <select id="sort" aria-label="Sort by">
@@ -122,7 +122,9 @@ const external = (h: string) => h.startsWith('http');
   vl.onclick = () => setView(false); vg.onclick = () => setView(true);
   setView(localStorage.getItem('view') === 'grid');
   addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    // Space focuses search, but only when nothing else has focus (so buttons, links and fields keep their own Space)
+    const idle = document.activeElement === document.body || document.activeElement === document.documentElement;
+    if (e.key === ' ' && idle && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); q.focus(); }
   });
   apply();
 </script>
