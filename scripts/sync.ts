@@ -1,9 +1,10 @@
 // Reads skills.yml + mcp.yml, batch-fetches repo data via GitHub GraphQL, writes
 // src/data/skills-index.json and src/data/mcp-index.json, and appends a daily star
 // snapshot to src/data/star-history.json. Needs GITHUB_TOKEN.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import matter from 'gray-matter';
+import { zipSync, strToU8 } from 'fflate';
 import { z } from 'zod';
 import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
 
@@ -70,6 +71,8 @@ const rank = (stars: number, d: number, pushedAt: string) => {
 };
 
 // ---------- skills ----------
+const MAX_MD = 60_000;
+mkdirSync('src/data/skills', { recursive: true });
 const skillEntries = z.array(SkillEntry).parse(parse(readFileSync('skills.yml', 'utf8')));
 const skillRepos = await fetchRepos(
   skillEntries.map((e) => ({
@@ -84,6 +87,7 @@ const skillRepos = await fetchRepos(
 );
 
 const skills = [];
+const zipJobs: { id: string; name: string; repo: string; path: string; text: string }[] = [];
 const seen = new Set<string>();
 for (const [i, e] of skillEntries.entries()) {
   const r = skillRepos[i];
@@ -97,6 +101,9 @@ for (const [i, e] of skillEntries.entries()) {
   const id = `${e.repo.split('/')[0]}--${front.data.name}`;
   if (seen.has(id)) { console.warn(`skip duplicate ${id}`); continue; }
   seen.add(id);
+  // keep the full SKILL.md (capped) so skill pages can preview it before install
+  writeFileSync(`src/data/skills/${id}.md`, text.length > MAX_MD ? `${text.slice(0, MAX_MD)}\n\n… truncated, read the full file on GitHub` : text);
+  zipJobs.push({ id, name: front.data.name, repo: e.repo, path: e.path, text });
   const starsDelta7d = delta(id, r.stargazerCount);
   const p = e.path ? `${e.path}/` : '';
   skills.push({
@@ -110,6 +117,34 @@ for (const [i, e] of skillEntries.entries()) {
 }
 skills.sort((a, b) => b.rankScore - a.rankScore);
 writeFileSync('src/data/skills-index.json', JSON.stringify(skills, null, 2));
+
+// ---------- skill zips ----------
+// Folder zips are build artifacts: written to public/dl (gitignored), then shipped by the deploy.
+// Caps keep one skill small; anything over falls back to SKILL.md only.
+mkdirSync('public/dl', { recursive: true });
+const MAX_FILES = 150, MAX_FILE = 1_000_000, MAX_TOTAL = 3_000_000;
+const gh = { Authorization: `bearer ${token}`, Accept: 'application/vnd.github+json' };
+const trees = new Map<string, Promise<any[] | null>>();
+const tree = (repo: string) => {
+  if (!trees.has(repo))
+    trees.set(repo, fetch(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`, { headers: gh })
+      .then((r) => (r.ok ? r.json() : null)).then((j: any) => (j && !j.truncated ? j.tree : null)).catch(() => null));
+  return trees.get(repo)!;
+};
+async function buildZip(j: (typeof zipJobs)[number]) {
+  const prefix = j.path ? `${j.path}/` : '';
+  const files: Record<string, Uint8Array> = { [`${j.name}/SKILL.md`]: strToU8(j.text) };
+  const entries = ((await tree(j.repo)) ?? []).filter((t) => t.type === 'blob' && t.mode !== '120000' && t.path.startsWith(prefix) && t.path !== `${prefix}SKILL.md` && t.size <= MAX_FILE);
+  let total = j.text.length;
+  if (entries.length + 1 <= MAX_FILES && entries.reduce((n, t) => n + t.size, 0) + total <= MAX_TOTAL) {
+    await Promise.all(entries.map(async (t) => {
+      const res = await fetch(`https://raw.githubusercontent.com/${j.repo}/HEAD/${t.path.split('/').map(encodeURIComponent).join('/')}`);
+      if (res.ok) files[`${j.name}/${t.path.slice(prefix.length)}`] = new Uint8Array(await res.arrayBuffer());
+    }));
+  }
+  writeFileSync(`public/dl/${j.id}.zip`, zipSync(files, { level: 9 }));
+}
+for (let i = 0; i < zipJobs.length; i += 8) await Promise.all(zipJobs.slice(i, i + 8).map((j) => buildZip(j).catch((e) => console.warn(`zip ${j.id}: ${e.message}`))));
 
 // ---------- mcp ----------
 const mcpEntries = z.array(McpEntry).parse(parse(readFileSync('mcp.yml', 'utf8')));

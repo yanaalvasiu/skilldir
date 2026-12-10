@@ -2,19 +2,27 @@
 import Base from '../../layouts/Base.astro';
 import { DOMAINS } from '../../data/domains';
 import { ICONS } from '../../data/domain-icons';
+import { existsSync } from 'node:fs';
+import Download from '@lucide/astro/icons/download';
 import skills from '../../data/skills-index.json';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
-import FileText from '@lucide/astro/icons/file-text';
 import Copy from '@lucide/astro/icons/copy';
 import Star from '@lucide/astro/icons/star';
 import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
+import GitHub from '../../components/GitHub.astro';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+const bodies = import.meta.glob('../../data/skills/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export function getStaticPaths() {
   return skills.map((s) => ({ params: { id: s.id }, props: { s } }));
 }
 const { s } = Astro.props;
 const Icon = ICONS[s.domain];
+const dir = s.rawUrl.split('/HEAD/')[1].replace(/SKILL\.md$/, '').replace(/\/$/, '');
+const ghUrl = `https://github.com/${s.repo}${dir ? `/tree/HEAD/${dir}` : ''}`;
+const hasZip = existsSync(`public/dl/${s.id}.zip`);
+const md = bodies[`../../data/skills/${s.id}.md`] ?? '';
 const manual = `mkdir -p .claude/skills/${s.name} && curl -fsSL ${s.rawUrl} -o .claude/skills/${s.name}/SKILL.md`;
 const cmds = [
   { label: 'CLI', cmd: s.installCmd },
@@ -41,15 +49,25 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
         <div class="meta">
           <span class="tag"><Icon size={12} />{s.domain}</span>
           <span><Star size={12} />{s.stars.toLocaleString('en')}</span>
-          <a href={`https://github.com/${s.repo}`}>{s.repo}<ArrowUpRight size={12} /></a>
+          <a href={`https://github.com/${s.repo}`}><GitHub size={12} />{s.repo}</a>
           {s.license && <span>{s.license}</span>}
         </div>
       </div>
     </div>
 
     <p class="lead">{s.description}</p>
-    <a class="links-a" href={s.rawUrl}><FileText size={14} />Read full SKILL.md<ArrowUpRight size={12} /></a>
+    <a class="links-a" href={ghUrl} target="_blank" rel="noopener"><GitHub size={14} />View on GitHub<ArrowUpRight size={12} /></a>
     {s.hasScripts && <p class="callout"><TriangleExclamationPoint size={14} />Bundles executable scripts. Read before installing.</p>}
+
+    {md && (
+      <>
+        <div class="sechd">
+          <h2 class="sec">Preview SKILL.md</h2>
+          {hasZip && <a class="dl" href={`/dl/${s.id}.zip`} download={`${s.name}.zip`} title="Download skill folder (.zip)" aria-label={`Download ${s.name} as a zip`}><Download size={16} /></a>}
+        </div>
+        <pre class="preview" tabindex="0"><code>{md}</code></pre>
+      </>
+    )}
 
     <h2 class="sec">Install</h2>
     <ol class="steps">

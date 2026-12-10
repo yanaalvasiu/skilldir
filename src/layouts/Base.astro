@@ -8,6 +8,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Search from '@lucide/astro/icons/search';
 import Plug from '@lucide/astro/icons/plug';
+import GitHub from '../components/GitHub.astro';
 import Sun from '@lucide/astro/icons/sun';
 import Moon from '@lucide/astro/icons/moon';
 import { DOMAIN_NAMES } from '../data/domains';
@@ -52,6 +53,7 @@ const on = (h: string) => (path === h ? 'page' : undefined);
         <nav class="nav">
           <a class="icon-btn" href="/#browse" title="Search (/)" aria-label="Search"><Search size={16} /></a>
           <a class="icon-btn" href="/mcp" title="MCP servers" aria-label="MCP servers"><Plug size={16} /></a>
+          <a class="icon-btn" href="https://github.com/yanaalvasiu/skilldir" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><GitHub size={16} /></a>
           <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">
             <Sun class="sun" size={16} /><Moon class="moon" size={16} />
           </button>
@@ -69,6 +71,7 @@ const on = (h: string) => (path === h ? 'page' : undefined);
     <footer>
       <div class="wrap">
         <span class="copy">© {new Date().getFullYear()} skilldir</span>
+        <a href="https://github.com/yanaalvasiu/skilldir" target="_blank" rel="noopener"><GitHub size={13} />GitHub</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
       </div>
