@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import skills from '../data/skills-index.json';
 import { DOMAINS } from '../data/domains';
 import { ICONS } from '../data/domain-icons';
+import ArrowUpDown from '@lucide/astro/icons/arrow-up-down';
 import List from '@lucide/astro/icons/list';
 import LayoutGrid from '@lucide/astro/icons/layout-grid';
 import Search from '@lucide/astro/icons/search';
@@ -12,6 +13,7 @@ import Layers from '@lucide/astro/icons/layers';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
+const sorted = [...skills].sort((a, b) => b.stars - a.stars || b.rankScore - a.rankScore);
 const domains = Object.keys(DOMAINS).filter((d) => skills.some((s) => s.domain === d)) as (keyof typeof DOMAINS)[];
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
 ---
@@ -34,6 +36,14 @@ const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/,
   <main class="wrap" id="browse">
     <div class="tools">
       <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder="Search skills   ( / )" autocomplete="off" /></div>
+      <label class="sel" title="Sort by">
+        <ArrowUpDown size={14} />
+        <select id="sort" aria-label="Sort by">
+          <option value="stars">Stars · all time</option>
+          <option value="trending">Trending · 7 days</option>
+          <option value="recent">Recently updated</option>
+        </select>
+      </label>
       <div class="view" role="group" aria-label="View">
         <button id="v-list" aria-pressed="true" title="List view" aria-label="List view"><List size={16} /></button>
         <button id="v-grid" aria-pressed="false" title="Grid view" aria-label="Grid view"><LayoutGrid size={16} /></button>
@@ -45,8 +55,8 @@ const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/,
     </div>
 
     <ul class="list" id="list">
-      {skills.map((s) => (
-        <li class:list={['row dom', { hot: s.starsDelta7d > 0 }]} style={`--h:${DOMAINS[s.domain]}`} data-domain={s.domain} data-q={`${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase()}>
+      {sorted.map((s) => (
+        <li class:list={['row dom', { hot: s.starsDelta7d > 0 }]} style={`--h:${DOMAINS[s.domain]}`} data-domain={s.domain} data-stars={s.stars} data-delta={s.starsDelta7d} data-updated={Date.parse(s.updatedAt)} data-q={`${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase()}>
           {(() => { const I = ICONS[s.domain]; return <I class="dico" size={15} />; })()}
           <a class="name" href={`/skills/${s.id}`}>{s.name}</a>
           <span class="desc">{s.description}</span>
@@ -79,6 +89,14 @@ const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/,
       chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
       apply();
     }));
+    const by = {
+      stars: (a, b) => b.dataset.stars - a.dataset.stars,
+      trending: (a, b) => b.dataset.delta - a.dataset.delta || b.dataset.stars - a.dataset.stars,
+      recent: (a, b) => b.dataset.updated - a.dataset.updated || b.dataset.stars - a.dataset.stars,
+    };
+    document.getElementById('sort').onchange = (e) => {
+      document.getElementById('list').append(...[...rows].sort(by[e.target.value]));
+    };
     const list = document.getElementById('list'), vl = document.getElementById('v-list'), vg = document.getElementById('v-grid');
     const setView = (g) => {
       list.classList.toggle('grid', g);

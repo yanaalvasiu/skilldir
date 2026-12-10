@@ -172,3 +172,8 @@ footer a:hover { color: var(--fg); }
 .list.grid .name { flex: 1; }
 .list.grid .desc { order: 5; flex-basis: 100%; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 13px; }
 @media (max-width: 520px) { .list.grid { grid-template-columns: 1fr; } }
+
+.sel { position: relative; display: flex; align-items: center; background: var(--chip); border-radius: 10px; color: var(--muted); }
+.sel svg { position: absolute; left: 10px; pointer-events: none; }
+.sel select { appearance: none; background: none; border: 0; color: var(--fg); font: inherit; font-size: 13px; padding: 0 12px 0 30px; height: 100%; cursor: pointer; outline: none; }
+@media (max-width: 520px) { .tools { flex-wrap: wrap; } .sbox { flex-basis: 100%; } .sel { height: 38px; } }
