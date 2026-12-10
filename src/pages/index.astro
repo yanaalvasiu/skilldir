@@ -15,6 +15,15 @@ const items = skills.map((s) => ({
   stars: s.stars, delta: s.starsDelta7d, rank: s.rankScore, updatedAt: s.updatedAt, href: `/skills/${s.id}`,
 }));
 const domainCount = new Set(skills.map((s) => s.domain)).size;
+// Categories ordered by 7-day star growth (rebuilt on each daily sync); ties fall back to rank score.
+const score: Record<string, [number, number]> = {};
+for (const s of skills) {
+  const t = (score[s.domain] ??= [0, 0]);
+  t[0] += s.starsDelta7d; t[1] += s.rankScore;
+}
+const cats = Object.fromEntries(
+  Object.entries(DOMAINS).sort(([a], [b]) => (score[b]?.[0] ?? 0) - (score[a]?.[0] ?? 0) || (score[b]?.[1] ?? 0) - (score[a]?.[1] ?? 0)),
+);
 ---
 <Base>
   <section class="hero">
@@ -22,7 +31,7 @@ const domainCount = new Set(skills.map((s) => s.domain)).size;
       <h1>Agent skills, ranked. <span>The SKILL.md files people actually install.</span></h1>
       <div class="stats">
         <span><Layers size={14} />{skills.length} skills</span>
-        <span><Star size={14} />{domainCount} domains</span>
+        <span><Star size={14} />{domainCount} categories</span>
         <span><Flame size={14} />updated daily</span>
       </div>
       <div class="links">
@@ -31,5 +40,5 @@ const domainCount = new Set(skills.map((s) => s.domain)).size;
       </div>
     </div>
   </section>
-  <Browse items={items} cats={DOMAINS} icons={ICONS} noun="skills" views />
+  <Browse items={items} cats={cats} icons={ICONS} noun="skills" />
 </Base>

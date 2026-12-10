@@ -1,8 +1,3 @@
 name = "skilldir"
 pages_build_output_dir = "dist"
 compatibility_date = "2025-01-01"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "skilldir"
-database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"

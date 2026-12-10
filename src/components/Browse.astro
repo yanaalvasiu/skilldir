@@ -17,16 +17,15 @@ interface Props {
   cats: Record<string, number>;
   icons: Record<string, any>;
   noun: string;          // "skills" | "servers"
-  views?: boolean;       // show "Most viewed" sort (skills only)
   pageSize?: number;
 }
-const { items, cats, icons, noun, views = false, pageSize = 15 } = Astro.props;
+const { items, cats, icons, noun, pageSize = 15 } = Astro.props;
 const sorted = [...items].sort((a, b) => b.stars - a.stars);
 const present = Object.keys(cats).filter((c) => items.some((i) => i.cat === c));
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
 const external = (h: string) => h.startsWith('http');
 ---
-<main class="wrap" id="browse" data-views={views ? '1' : ''} data-page={pageSize}>
+<main class="wrap" id="browse" data-page={pageSize}>
   <div class="tools">
     <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder={`Search ${noun}   ( / )`} autocomplete="off" /></div>
     <label class="sel" title="Sort by">
@@ -34,7 +33,6 @@ const external = (h: string) => h.startsWith('http');
       <select id="sort" aria-label="Sort by">
         <option value="stars">Stars · all time</option>
         <option value="trending">Trending · 7 days</option>
-        {views && <option value="views">Most viewed</option>}
         <option value="recent">Recently updated</option>
       </select>
     </label>
@@ -108,18 +106,12 @@ const external = (h: string) => h.startsWith('http');
   const by = {
     stars: (a, b) => b.dataset.stars - a.dataset.stars,
     trending: (a, b) => b.dataset.delta - a.dataset.delta || b.dataset.rank - a.dataset.rank,
-    views: (a, b) => (b.dataset.views || 0) - (a.dataset.views || 0) || b.dataset.rank - a.dataset.rank,
     recent: (a, b) => b.dataset.updated - a.dataset.updated || b.dataset.rank - a.dataset.rank,
   };
   document.getElementById('sort').onchange = (e) => {
     list.append(...[...rows].sort(by[e.target.value]));
     reset();
   };
-  if (root.dataset.views) {
-    fetch('/api/views').then((r) => r.json()).then((v) => {
-      rows.forEach((r) => (r.dataset.views = v[r.dataset.id] || 0));
-    }).catch(() => {});
-  }
 
   const vl = document.getElementById('v-list'), vg = document.getElementById('v-grid');
   const setView = (g) => {

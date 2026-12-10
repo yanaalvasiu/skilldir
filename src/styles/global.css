@@ -39,6 +39,10 @@ svg { display: block; flex: none; }
 /* floating icon nav */
 header.top { position: sticky; top: 12px; z-index: 10; margin-top: 12px; transition: transform 0.25s ease, opacity 0.25s; }
 header.top.hide { transform: translateY(-90px); opacity: 0; pointer-events: none; }
+header.top::before { content: ''; position: absolute; inset: -12px 0 -14px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+header.top.stuck::before { opacity: 1; }
 header.top .wrap { display: flex; align-items: center; gap: 4px; height: 48px; }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: -0.02em; margin-right: auto; }
 .logo img { border-radius: 6px; }

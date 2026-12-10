@@ -67,8 +67,10 @@ import Code from '@lucide/astro/icons/code-xml';
     <script is:inline>
       const hdr = document.querySelector('header.top');
       let last = scrollY;
+      hdr.classList.toggle('stuck', scrollY > 8);
       addEventListener('scroll', () => {
         const y = scrollY;
+        hdr.classList.toggle('stuck', y > 8);
         if (Math.abs(y - last) < 6) return;
         hdr.classList.toggle('hide', y > last && y > 80);
         last = y;
