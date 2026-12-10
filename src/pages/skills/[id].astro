@@ -6,6 +6,7 @@ import skills from '../../data/skills-index.json';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import FileText from '@lucide/astro/icons/file-text';
 import Copy from '@lucide/astro/icons/copy';
+import Eye from '@lucide/astro/icons/eye';
 import Star from '@lucide/astro/icons/star';
 import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
@@ -33,6 +34,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
         <div class="meta">
           <span class="tag"><Icon size={12} />{s.domain}</span>
           <span><Star size={12} />{s.stars.toLocaleString('en')}</span>
+          <span id="views" hidden><Eye size={12} /><b></b></span>
           <a href={`https://github.com/${s.repo}`}>{s.repo}<ArrowUpRight size={12} /></a>
           {s.license && <span>{s.license}</span>}
         </div>
@@ -55,6 +57,19 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       <code id="cmd">{cmds[0].cmd}</code>
     </div>
   </main>
+  <script is:inline define:vars={{ id: s.id }}>
+    // count one view per skill per browser session
+    const key = 'seen:' + id;
+    fetch('/api/views?id=' + encodeURIComponent(id), { method: sessionStorage.getItem(key) ? 'GET' : 'POST' })
+      .then((r) => (sessionStorage.getItem(key) ? r.json().then((all) => all[id] ?? 0) : r.json().then((d) => d.n)))
+      .then((n) => {
+        sessionStorage.setItem(key, '1');
+        const v = document.getElementById('views');
+        v.querySelector('b').textContent = n.toLocaleString('en') + (n === 1 ? ' view' : ' views');
+        v.hidden = false;
+      })
+      .catch(() => {});
+  </script>
   <script is:inline>
     const code = document.getElementById('cmd'), tabs = [...document.querySelectorAll('.tab')];
     tabs.forEach((t) => (t.onclick = () => {
