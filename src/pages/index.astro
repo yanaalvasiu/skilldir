@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import skills from '../data/skills-index.json';
+import { DOMAINS } from '../data/domains';
+import { ICONS } from '../data/domain-icons';
+import List from '@lucide/astro/icons/list';
+import LayoutGrid from '@lucide/astro/icons/layout-grid';
+import Search from '@lucide/astro/icons/search';
+import Star from '@lucide/astro/icons/star';
+import Flame from '@lucide/astro/icons/flame';
+import Layers from '@lucide/astro/icons/layers';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+const domains = Object.keys(DOMAINS).filter((d) => skills.some((s) => s.domain === d)) as (keyof typeof DOMAINS)[];
+const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Agent skills, ranked. <span>The SKILL.md files people actually install.</span></h1>
+      <div class="stats">
+        <span><Layers size={14} />{skills.length} skills</span>
+        <span><Star size={14} />{domains.length} domains</span>
+        <span><Flame size={14} />updated daily</span>
+      </div>
+      <div class="links">
+        <a href="#browse">Browse <ArrowDown size={14} /></a>
+        <a href="/submit">Submit a skill <ArrowUpRight size={14} /></a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="browse">
+    <div class="tools">
+      <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder="Search skills   ( / )" autocomplete="off" /></div>
+      <div class="view" role="group" aria-label="View">
+        <button id="v-list" aria-pressed="true" title="List view" aria-label="List view"><List size={16} /></button>
+        <button id="v-grid" aria-pressed="false" title="Grid view" aria-label="Grid view"><LayoutGrid size={16} /></button>
+      </div>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip" aria-pressed="true" data-d="">All</button>
+      {domains.map((d) => <button class="chip dom" style={`--h:${DOMAINS[d]}`} aria-pressed="false" data-d={d}><span class="dot"></span>{d}</button>)}
+    </div>
+
+    <ul class="list" id="list">
+      {skills.map((s) => (
+        <li class:list={['row dom', { hot: s.starsDelta7d > 0 }]} style={`--h:${DOMAINS[s.domain]}`} data-domain={s.domain} data-q={`${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase()}>
+          {(() => { const I = ICONS[s.domain]; return <I class="dico" size={15} />; })()}
+          <a class="name" href={`/skills/${s.id}`}>{s.name}</a>
+          <span class="desc">{s.description}</span>
+          {s.starsDelta7d > 0 && <Flame class="hotico" size={13} />}
+          <span class="stars"><Star size={12} />{fmt(s.stars)}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="empty" id="empty" hidden>No skills match.</p>
+  </main>
+
+  <script is:inline>
+    const q = document.getElementById('q');
+    const rows = [...document.querySelectorAll('#list .row')];
+    const chips = [...document.querySelectorAll('.chip')];
+    let domain = '';
+    const apply = () => {
+      const t = q.value.trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((r) => {
+        const ok = (!domain || r.dataset.domain === domain) && (!t || r.dataset.q.includes(t));
+        r.hidden = !ok;
+        shown += ok;
+      });
+      document.getElementById('empty').hidden = shown > 0;
+    };
+    q.oninput = apply;
+    chips.forEach((c) => (c.onclick = () => {
+      domain = c.dataset.d;
+      chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+      apply();
+    }));
+    const list = document.getElementById('list'), vl = document.getElementById('v-list'), vg = document.getElementById('v-grid');
+    const setView = (g) => {
+      list.classList.toggle('grid', g);
+      vl.setAttribute('aria-pressed', !g); vg.setAttribute('aria-pressed', g);
+      localStorage.setItem('view', g ? 'grid' : 'list');
+    };
+    vl.onclick = () => setView(false); vg.onclick = () => setView(true);
+    setView(localStorage.getItem('view') === 'grid');
+    addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+  </script>
+</Base>

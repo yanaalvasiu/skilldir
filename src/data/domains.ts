@@ -1,0 +1,17 @@
+// Single source of truth for categories. `hue` drives each domain's color (oklch hue angle).
+export const DOMAINS = {
+  Design: 340,
+  Frontend: 250,
+  Backend: 160,
+  Mobile: 295,
+  DevOps: 205,
+  Data: 85,
+  Agents: 25,
+  Marketing: 50,
+  Documents: 120,
+  Research: 320,
+  Automation: 185,
+  Other: 270,
+} as const;
+export type Domain = keyof typeof DOMAINS;
+export const DOMAIN_NAMES = Object.keys(DOMAINS) as [Domain, ...Domain[]];

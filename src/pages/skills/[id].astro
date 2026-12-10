@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DOMAINS } from '../../data/domains';
+import { ICONS } from '../../data/domain-icons';
+import skills from '../../data/skills-index.json';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import FileText from '@lucide/astro/icons/file-text';
+import Copy from '@lucide/astro/icons/copy';
+import Star from '@lucide/astro/icons/star';
+import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+export function getStaticPaths() {
+  return skills.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const Icon = ICONS[s.domain];
+const manual = `mkdir -p .claude/skills/${s.name} && curl -fsSL ${s.rawUrl} -o .claude/skills/${s.name}/SKILL.md`;
+const cmds = [
+  { label: 'CLI', cmd: s.installCmd },
+  { label: 'Manual', cmd: manual },
+];
+const steps = ['Run a command in your project root', 'Restart your agent', 'Ask for it by name'];
+---
+<Base title={`${s.name} · skilldir`} description={s.description}>
+  <main class="wrap detail dom" style={`--h:${DOMAINS[s.domain]}`}>
+    <div class="glow"></div>
+    <a class="back" href="/#browse"><ArrowLeft size={14} />All skills</a>
+    <div class="hd">
+      <span class="tile"><Icon size={20} /></span>
+      <div>
+        <h1>{s.name}</h1>
+        <div class="meta">
+          <span class="tag"><Icon size={12} />{s.domain}</span>
+          <span><Star size={12} />{s.stars.toLocaleString('en')}</span>
+          <a href={`https://github.com/${s.repo}`}>{s.repo}<ArrowUpRight size={12} /></a>
+          {s.license && <span>{s.license}</span>}
+        </div>
+      </div>
+    </div>
+
+    <p class="lead">{s.description}</p>
+    <a class="links-a" href={s.rawUrl}><FileText size={14} />Read full SKILL.md<ArrowUpRight size={12} /></a>
+    {s.hasScripts && <p class="callout"><TriangleExclamationPoint size={14} />Bundles executable scripts. Read before installing.</p>}
+
+    <h2 class="sec">Install</h2>
+    <ol class="steps">
+      {steps.map((t, i) => <li><b>{i + 1}</b>{t}</li>)}
+    </ol>
+    <div class="card">
+      <div class="tabs">
+        {cmds.map((c, i) => <button class="tab" aria-pressed={i === 0} data-cmd={c.cmd}>{c.label}</button>)}
+        <button class="btn copy"><Copy size={13} /><span>Copy</span></button>
+      </div>
+      <code id="cmd">{cmds[0].cmd}</code>
+    </div>
+  </main>
+  <script is:inline>
+    const code = document.getElementById('cmd'), tabs = [...document.querySelectorAll('.tab')];
+    tabs.forEach((t) => (t.onclick = () => {
+      code.textContent = t.dataset.cmd;
+      tabs.forEach((x) => x.setAttribute('aria-pressed', x === t));
+    }));
+    const b = document.querySelector('.copy'), l = b.querySelector('span');
+    b.onclick = () => {
+      navigator.clipboard.writeText(code.textContent);
+      l.textContent = 'Copied';
+      setTimeout(() => (l.textContent = 'Copy'), 1200);
+    };
+  </script>
+</Base>

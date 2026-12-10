@@ -1,0 +1,69 @@
+---
+interface Props { title?: string; description?: string }
+const { title = 'skilldir', description = 'Agent skills, ranked by what people actually use.' } = Astro.props;
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Search from '@lucide/astro/icons/search';
+import Plus from '@lucide/astro/icons/plus';
+import GitFork from '@lucide/astro/icons/git-fork';
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+import Code from '@lucide/astro/icons/code-xml';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      const t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/"><img src="/logo.png" alt="" width="24" height="24" />skilldir</a>
+        <nav class="nav">
+          <a class="icon-btn" href="/#browse" title="Search (/)" aria-label="Search"><Search size={16} /></a>
+          <a class="icon-btn" href="/submit" title="Submit a skill" aria-label="Submit a skill"><Plus size={16} /></a>
+          <a class="icon-btn" href="https://github.com/yanaalvasiu/skilldir" title="Source" aria-label="Source"><GitFork size={16} /></a>
+          <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">
+            <Sun class="sun" size={16} /><Moon class="moon" size={16} />
+          </button>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <div class="wrap">
+        <span class="copy">© {new Date().getFullYear()} skilldir</span>
+        <a href="https://github.com/yanaalvasiu/skilldir"><Code size={13} />GitHub</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </footer>
+    <script is:inline>
+      const hdr = document.querySelector('header.top');
+      let last = scrollY;
+      addEventListener('scroll', () => {
+        const y = scrollY;
+        if (Math.abs(y - last) < 6) return;
+        hdr.classList.toggle('hide', y > last && y > 80);
+        last = y;
+      }, { passive: true });
+    </script>
+    <script is:inline>
+      document.getElementById('theme').onclick = () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      };
+    </script>
+  </body>
+</html>
