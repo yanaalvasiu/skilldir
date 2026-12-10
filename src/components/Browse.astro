@@ -45,7 +45,7 @@ const external = (h: string) => h.startsWith('http');
   </div>
   <div class="chips" id="chips">
     <button class="chip" aria-pressed="true" data-d="">All</button>
-    {present.map((c) => <button class="chip dom" style={`--h:${cats[c]}`} aria-pressed="false" data-d={c}><span class="dot"></span>{c}</button>)}
+    {present.map((c) => <button class="chip" aria-pressed="false" data-d={c}>{c}</button>)}
   </div>
 
   <ul class="list" id="list">
@@ -101,6 +101,9 @@ const external = (h: string) => h.startsWith('http');
     reset();
   }));
   more.onclick = () => { limit += PAGE; apply(); };
+
+  const d0 = new URLSearchParams(location.search).get('d');
+  chips.find((c) => c.dataset.d === d0)?.click();
 
   const by = {
     stars: (a, b) => b.dataset.stars - a.dataset.stars,

@@ -9,6 +9,9 @@ import Plus from '@lucide/astro/icons/plus';
 import GitFork from '@lucide/astro/icons/git-fork';
 import Sun from '@lucide/astro/icons/sun';
 import Moon from '@lucide/astro/icons/moon';
+import { DOMAIN_NAMES } from '../data/domains';
+const path = Astro.url.pathname;
+const on = (h: string) => (path === h ? 'page' : undefined);
 import Code from '@lucide/astro/icons/code-xml';
 ---
 <!doctype html>
@@ -41,6 +44,17 @@ import Code from '@lucide/astro/icons/code-xml';
         </nav>
       </div>
     </header>
+    <aside class="side">
+      <p class="sh">Browse</p>
+      <a href="/" aria-current={on('/')}>Skills</a>
+      <a href="/mcp" aria-current={on('/mcp')}>MCP servers</a>
+      <p class="sh">Categories</p>
+      {DOMAIN_NAMES.map((d) => <a href={`/?d=${d}#browse`}>{d}</a>)}
+      <p class="sh">Contribute</p>
+      <a href="/submit" aria-current={on('/submit')}>Submit</a>
+      <a href="https://github.com/yanaalvasiu/skilldir/issues/new?template=submit-skill.yml">Submit via GitHub</a>
+      <a href="https://github.com/yanaalvasiu/skilldir">Source</a>
+    </aside>
     <slot />
     <footer>
       <div class="wrap">
