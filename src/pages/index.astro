@@ -8,7 +8,6 @@ import Star from '@lucide/astro/icons/star';
 import Flame from '@lucide/astro/icons/flame';
 import Layers from '@lucide/astro/icons/layers';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 const items = skills.map((s) => ({
   id: s.id, name: s.name, description: s.description, cat: s.domain, tags: s.tags,
@@ -36,7 +35,6 @@ const cats = Object.fromEntries(
       </div>
       <div class="links">
         <a href="#browse">Browse <ArrowDown size={14} /></a>
-        <a href="/submit">Submit a skill <ArrowUpRight size={14} /></a>
       </div>
     </div>
   </section>

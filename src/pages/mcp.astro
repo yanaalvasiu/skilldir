@@ -8,7 +8,6 @@ import Star from '@lucide/astro/icons/star';
 import Flame from '@lucide/astro/icons/flame';
 import Plug from '@lucide/astro/icons/plug';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 const items = servers.map((s) => ({
   id: s.id, name: s.name, description: s.description, cat: s.category, tags: s.tags,
@@ -27,7 +26,6 @@ const catCount = new Set(servers.map((s) => s.category)).size;
       </div>
       <div class="links">
         <a href="#browse">Browse <ArrowDown size={14} /></a>
-        <a href="/submit">Submit a server <ArrowUpRight size={14} /></a>
       </div>
     </div>
   </section>

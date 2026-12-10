@@ -5,14 +5,11 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Search from '@lucide/astro/icons/search';
 import Plug from '@lucide/astro/icons/plug';
-import Plus from '@lucide/astro/icons/plus';
-import GitFork from '@lucide/astro/icons/git-fork';
 import Sun from '@lucide/astro/icons/sun';
 import Moon from '@lucide/astro/icons/moon';
 import { DOMAIN_NAMES } from '../data/domains';
 const path = Astro.url.pathname;
 const on = (h: string) => (path === h ? 'page' : undefined);
-import Code from '@lucide/astro/icons/code-xml';
 ---
 <!doctype html>
 <html lang="en">
@@ -35,8 +32,6 @@ import Code from '@lucide/astro/icons/code-xml';
         <nav class="nav">
           <a class="icon-btn" href="/#browse" title="Search (/)" aria-label="Search"><Search size={16} /></a>
           <a class="icon-btn" href="/mcp" title="MCP servers" aria-label="MCP servers"><Plug size={16} /></a>
-          <a class="icon-btn" href="/submit" title="Submit a skill" aria-label="Submit a skill"><Plus size={16} /></a>
-          <a class="icon-btn" href="https://github.com/yanaalvasiu/skilldir" title="Source" aria-label="Source"><GitFork size={16} /></a>
           <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">
             <Sun class="sun" size={16} /><Moon class="moon" size={16} />
           </button>
@@ -49,16 +44,11 @@ import Code from '@lucide/astro/icons/code-xml';
       <a href="/mcp" aria-current={on('/mcp')}>MCP servers</a>
       <p class="sh">Categories</p>
       {DOMAIN_NAMES.map((d) => <a href={`/?d=${d}#browse`}>{d}</a>)}
-      <p class="sh">Contribute</p>
-      <a href="/submit" aria-current={on('/submit')}>Submit</a>
-      <a href="https://github.com/yanaalvasiu/skilldir/issues/new?template=submit-skill.yml">Submit via GitHub</a>
-      <a href="https://github.com/yanaalvasiu/skilldir">Source</a>
     </aside>
     <slot />
     <footer>
       <div class="wrap">
         <span class="copy">© {new Date().getFullYear()} skilldir</span>
-        <a href="https://github.com/yanaalvasiu/skilldir"><Code size={13} />GitHub</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
       </div>
