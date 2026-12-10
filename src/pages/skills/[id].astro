@@ -20,9 +20,17 @@ const cmds = [
   { label: 'CLI', cmd: s.installCmd },
   { label: 'Manual', cmd: manual },
 ];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Skills', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: s.name, item: new URL(Astro.url.pathname, Astro.site).href },
+  ],
+};
 const steps = ['Run a command in your project root', 'Restart your agent', 'Ask for it by name'];
 ---
-<Base title={`${s.name} · skilldir`} description={s.description}>
+<Base title={`${s.name} agent skill · skilldir`} description={s.description} type="article" jsonLd={ld}>
   <main class="wrap detail dom" style={`--h:${DOMAINS[s.domain]}`}>
     <div class="glow"></div>
     <a class="back" href="/#browse"><ArrowLeft size={14} />All skills</a>

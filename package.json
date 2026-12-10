@@ -10,6 +10,7 @@
     "sync": "tsx scripts/sync.ts"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/inter": "^5.3.1",
     "@lucide/astro": "^1.89.0",
     "astro": "^5.0.0"

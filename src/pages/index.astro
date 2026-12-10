@@ -24,7 +24,7 @@ const cats = Object.fromEntries(
   Object.entries(DOMAINS).sort(([a], [b]) => (score[b]?.[0] ?? 0) - (score[a]?.[0] ?? 0) || (score[b]?.[1] ?? 0) - (score[a]?.[1] ?? 0)),
 );
 ---
-<Base>
+<Base jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'skilldir', url: Astro.site?.href, description: 'A ranked directory of agent skills and MCP servers.' }}>
   <section class="hero">
     <div class="wrap">
       <h1>Agent skills, ranked. <span>The SKILL.md files people actually install.</span></h1>
