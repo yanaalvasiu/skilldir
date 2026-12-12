@@ -1,6 +1,6 @@
 ---
 name: melonjs-3d
-description: "Use this skill for anything 3D or 2.5D in melonJS — Camera3d, Mesh, InstancedMesh, Sprite3d billboards, Light3d, ground shadows, glTF/GLB scenes, and depth sorting. Covers the Y-down/+Z-forward convention (OpenGL's inverse), the cameraClass opt-in, orthographic (isometric) projection, clip planes, and the Canvas fallback's limits. Triggers on: Camera3d, toon, cel shading, toonBands, outlineWidth, outlineMode, rimLight, orthographic, isometric, orthoHeight, orthoWidth, projection, Mesh, InstancedMesh, Sprite3d, Trail3d, Light3d, billboard, glTF, glb, 3D, 2.5D, depth, cameraClass, fov, setClipPlanes, setFog, fog, heightFalloff, transparent, transparency, blendMode, castGroundShadow, shadowGroundPoint, lit, emissive, specular, shininess, normalMap, alphaCutoff, depthTest, vertexColors, worldToScreen, screenToRay, screenToWorld, pick, pickable, Ray3d, intersectRay, hit3d, followOffset, setBasis, getBasis, lookAt, orbit, up vector, gimbal, slerp, turn a direction, physics, rapier3d, Capsule3d, TriangleMesh3d."
+description: "Use this skill for anything 3D or 2.5D in melonJS — Camera3d, Mesh, InstancedMesh, Sprite3d billboards, Light3d, ground shadows, glTF/GLB scenes, and depth sorting. Covers the Y-down/+Z-forward convention (OpenGL's inverse), the cameraClass opt-in, orthographic projection, clip planes, tiled or scrolling textures, and the Canvas fallback's limits. Triggers on: Camera3d, toon, cel shading, toonBands, outlineWidth, outlineMode, rimLight, isometric, orthoHeight, orthoWidth, projection, Trail3d, billboard, glTF, glb, 3D, 2.5D, depth, cameraClass, fov, setClipPlanes, setFog, fog, heightFalloff, transparent, transparency, blendMode, overlay, z-fighting, castGroundShadow, shadowGroundPoint, lit, emissive, specular, shininess, normalMap, alphaCutoff, uvScale, uvMapping, triplanar, depthTest, vertexColors, worldToScreen, screenToRay, screenToWorld, pick, pickable, intersectRay, followOffset, setBasis, getBasis, lookAt, orbit, up vector, gimbal, slerp, turn a direction, physics, rapier3d, Capsule3d, TriangleMesh3d."
 license: MIT
 ---
 
@@ -491,6 +491,10 @@ Honoured in the **transparent pass only**, on both GPU backends: a mesh drawn
 in the opaque pass ignores it, so pair it with `transparent: true` as above.
 The Canvas renderer has no depth buffer and ignores it.
 
+A mark that lies **on** a surface, such as a highlight on a floor tile, is the
+opposite case: `depthTest: false` would show it through the walls in front of
+it. It wants `overlay` (below), which keeps the depth test.
+
 Blending uses the renderable's existing `blendMode`, so a glow is one property.
 The advanced modes (`"overlay"`, `"difference"`, and the rest that need a
 compositing pass) fall back to `"normal"` here, on both backends:
@@ -511,6 +515,41 @@ const glow = new Mesh(0, 0, {
 
 Ground shadows ride the same pass — a blob is a decal, and decals are its first
 client rather than a feature of their own.
+
+### A mark laid on a surface: `overlay`
+
+A highlight on the selected floor tile, a road marking, a scorch mark, a
+painted sign: a flat mesh laid exactly on another is at the same depth as the
+surface under it. Left opaque, it shows only when it happens to be drawn after
+that surface, and where the two do not share their vertices it flickers as the
+camera moves (z-fighting). Say what it is instead:
+
+```js
+const highlight = new Mesh(x, 0, {
+    ...tileGeometry,          // the same quad as the tile, or a smaller one on it
+    texture: "highlight",
+    overlay: true,
+});
+selected.overlay = true;      // or on a mesh that already exists
+```
+
+An overlay is drawn in the transparent pass, after every opaque mesh, and
+depth tested as if slightly nearer the camera, so it shows on its surface at
+any distance and angle and is still hidden by what stands in front of it. It
+writes no depth, blends by its alpha (a texture that fades at its edges
+works), and `transparent` is ignored on it. It is lit and fogged like any
+mesh, but **not picked and casts no ground shadow** by default: a click on a
+highlighted tile picks the tile, and `pickable: true` or
+`castGroundShadow: true` say otherwise. `Sprite3d` takes it too, for a flat
+(non-billboard) sprite used as a mark, and drops its `alphaCutoff` to `1/255`
+as for `transparent`.
+
+Lay it **on** the surface: a lift to keep it visible is what this replaces,
+and one big enough to stop the flicker floats visibly up close. The nudge is
+a slope-scaled depth bias, so at a grazing angle a wall standing within a few
+units in front of an overlay can let one row of its pixels through at the
+wall's base. Like `transparent`, it needs a GPU backend and a `Camera3d`; the
+Canvas renderer draws it like any mesh.
 
 **`Trail3d`** is the transparent pass's other obvious client: a camera-facing
 ribbon for an exhaust streak, a speed trail or a tyre mark. It is a `Mesh`, so
@@ -598,9 +637,12 @@ uniform vec4 uFogHeight;  // height falloff: xyz = falloff x world-up axis,
                           // in VIEW space; w = pre-baked altitude term
 ```
 
-Your vertex stage computes the distance itself — `length((uViewMatrix *
-uModelMatrix * vec4(aVertex, 1.0)).xyz)`, radially so it does not swim as the
-camera turns — and the blend must scale the fog colour by the fragment's own
+Your shader measures the distance itself. Hand the fragment stage the
+view-space position, `(uViewMatrix * uModelMatrix * vec4(aVertex, 1.0)).xyz`,
+and take its `length` there, radially so the fog does not swim as the camera
+turns. Taking the length in the vertex stage instead fogs a large triangle as
+far as its corners, because a distance does not interpolate across a triangle
+and a position does. The blend must scale the fog colour by the fragment's own
 alpha, `mix(uFogColor * a, rgb, f)`, because `vColor` arrives premultiplied.
 Mixing toward the unscaled colour haloes every alpha-cutout edge.
 
@@ -647,6 +689,8 @@ ignores them.
 | `alphaCutoff` | discard texels below this alpha: foliage, fences | nothing |
 | `alphaMap` | per-texel opacity, multiplied in before the cutoff | a non-zero `alphaCutoff` |
 | `baseColorFactor` | a LINEAR colour, encoded into `tint` (see `melonjs-3d-assets`) | nothing |
+| `uvScale` / `uvOffset` / `uvRotation` / `uvPivot` | move the texture over the surface: tile, scroll, turn, play a flipbook (see the UV transform below) | nothing |
+| `uvMapping` + `uvBlendSharpness` | project the texture along the world's or the mesh's axes instead of its texture coordinates (see world mapping below) | a `Camera3d` |
 | `toonBands` | cel shading: the light cut into this many flat bands, a hard specular spot | `lit`, a `Light3d` |
 | `outlineWidth` + `outlineColor` | an ink line round the silhouette, in world units | a `Camera3d` |
 
@@ -710,6 +754,61 @@ crate.outlineWidth = 0;      // off
   `outlineColor`, `outlineMode`, `rimLight` and `rimColor` for every part at
   once.
 
+### Many copies of one model: plain meshes group by themselves
+
+Opaque meshes that share a model and a material are drawn as **one instanced
+draw** on WebGL 2 and WebGPU, without any change to the game. A hundred crates
+are still a hundred `Mesh` objects, each with its own position, rotation,
+scale, `tint`, depth sort, ground shadow, picking and `removeChild`; only the
+draw calls collapse.
+
+Meshes share a draw when, in the same frame and the same camera, they have:
+
+- **the same geometry by content**: the same vertices, UVs, normals and
+  indices. Every mesh built from one model qualifies, however it was built.
+- **the same texture image object** and the same material settings (`lit`,
+  `fog`, `alphaCutoff`, the UV transform, culling, the lighting terms).
+  `tint` and the transform may differ.
+- **the same transform above them**: meshes under two containers that are
+  placed differently draw apart.
+
+These meshes draw on their own, as before:
+
+- transparent meshes (they are sorted and blended one by one);
+- meshes with `depthTest: false`;
+- a mesh with a `ShaderEffect` or a custom shader;
+- a mesh whose geometry was edited (`needsUpdate`, `setVertexColor`), and so
+  an animated `Sprite3d`, whose frames edit its UVs;
+- a multi-material glTF primitive.
+
+A mesh with an outline (`outlineWidth`) still groups; its outline hull draws
+on its own.
+
+Turn it off for the whole game with `autoInstancing: false` in the
+`Application` settings, or for one mesh with `mesh.autoInstancing = false`
+(`true` turns it on for that mesh when the game has it off). Either way the
+picture is the same, with the one exception below.
+
+**Grouped meshes may draw in a different order.** Opaque meshes are drawn
+group by group, which the depth buffer makes invisible everywhere but one
+case: two opaque surfaces at **exactly** the same depth, where the one drawn
+last shows. An opaque highlight on the same quad as the tile under it is that
+case. Make the highlight an `overlay` (see "A mark laid on a surface" above),
+which also stops it flickering; `autoInstancing = false` on it keeps it in its
+place among the others, but does nothing for the flicker.
+
+**Mesh draws wait for the batcher to flush.** Code that reads pixels in
+the middle of a frame (a test, a screenshot tool) calls `renderer.flush()`
+first, as it already had to for sprites.
+
+**It saves the draw calls, not the cost of each object.** Every `Mesh` still
+has its own update and draw in the scene graph, and its own working arrays
+the size of its model (about 30 kB for a 500-vertex model). For thousands of
+objects the
+game addresses one by one (collectibles, enemies, pickable props), keep plain
+meshes. For tens of thousands of pieces of scenery, an `InstancedMesh` is one
+object for the whole set.
+
 ### InstancedMesh, and when it is the wrong tool
 
 **`InstancedMesh`** draws one mesh many times in a single draw call — the
@@ -751,9 +850,10 @@ individually"**:
   map and repair it on every removal. At small counts a pooled `Mesh` each is
   less code and no slower.
 
-Under a few hundred objects the draw-call saving is not what limits you
-anyway — reach for it when the count is in the thousands, or when the objects
-are pure scenery and it costs nothing to.
+Plain meshes of one model already share their draws (see above), so what
+`InstancedMesh` saves on top is the per-object cost: one scene-graph object
+instead of thousands. Reach for it when the count is in the tens of thousands,
+or when the objects are pure scenery and it costs nothing to.
 
 ## Normals are generated for you
 
@@ -833,6 +933,173 @@ Transparency above, which needs a `Camera3d` on a GPU backend. Without that pass
 (a 2D camera on a GPU backend, or `transparent: false`) the mesh path does not
 blend, and a faded mesh darkens instead of turning see-through.
 
+## Moving a texture over a mesh: the UV transform
+
+Four settings move a mesh's texture over its surface without touching the
+geometry. They are read at every draw, like `tint`, and applied by the
+shader, so changing them every frame costs nothing: scrolling a river never
+re-uploads it.
+
+| setting | default | what it does |
+|---|---|---|
+| `uvScale` | `(1, 1)` | how many times the texture repeats: `[4, 1]` tiles it four times along U; `[1/4, 1/4]` shows a quarter of it |
+| `uvOffset` | `(0, 0)` | shifts the texture, in texture units: 1 is its whole width (or height) |
+| `uvRotation` | `0` | turns it, in radians, about `uvPivot` |
+| `uvPivot` | `(0, 0)` | the point `uvRotation` turns about and `uvScale` scales from |
+
+Each texture coordinate is drawn as `R·S·(uv − pivot) + pivot + offset`:
+scaled first, turned next, both about the pivot, shifted last. With the pivot
+at `(0, 0)` that is glTF's `KHR_texture_transform`.
+
+`uvScale`, `uvOffset` and `uvPivot` are `Vector2d`s the mesh owns. Change them
+in place (`mesh.uvOffset.x += 0.01`), or assign one number for both axes,
+`[u, v]` or a `Vector2d`, which is copied: one settings object shared by many
+meshes does not tie their textures together. A value that is not a finite
+number throws, here and in `uvRotation` and `uvBlendSharpness`, set up front
+or later.
+
+```js
+// a 2048 × 2048 floor with a 64 px stone texture, one stone every 64 units,
+// with no subdivided plane to build
+const floor = new Mesh(0, 0, {
+    model: "plane", texture: "stone", width: 2048, height: 2048,
+    uvScale: 2048 / 64,
+});
+
+// water and a conveyor belt: change the offset every frame
+update(dt) {
+    this.belt.uvOffset.x = (this.belt.uvOffset.x + dt * 0.0005) % 1;
+    this.river.uvOffset.y = (this.river.uvOffset.y - dt * 0.0002) % 1;
+    return true;
+}
+
+// a flipbook: a 4 × 4 sheet of 16 frames on one quad, a frame every 80 ms
+screen.uvScale.set(1 / 4, 1 / 4);
+const frame = Math.floor(time / 80) % 16;
+screen.uvOffset.set((frame % 4) / 4, Math.floor(frame / 4) / 4);
+
+// a radar sweep turning about the middle of its texture, not its corner
+dial.uvPivot.set(0.5, 0.5);
+dial.uvRotation += dt * 0.001;
+```
+
+What to know before using it:
+
+- **Tiling needs a repeating texture, and gets one.** Coordinates past 1 tile
+  only when the texture repeats. A mesh whose transform is anything but the
+  identity samples with `"repeat"` unless `textureRepeat` says otherwise,
+  decided at each draw, so a texture scaled or scrolled after construction
+  tiles too. A `textureRepeat` you set always wins, so remove it (or set
+  `"repeat"`) if a tiled texture comes out stretched at its edges.
+- **A flipbook wants `textureRepeat: "no-repeat"`.** With repeat, frames along
+  the edges of the sheet blend in texels from the opposite edge.
+- **Wrap a scroll with `% 1` only when the texture is all that reads the
+  coordinates.** A `ShaderEffect` hosted on the mesh receives the same
+  shifted `uv`; one that computes a pattern from it (waves, a sine, noise)
+  repeats at its own period, not at 1, so every wrap moves the pattern at
+  once. Leave that offset unwrapped, or wrap it at a multiple of the
+  effect's period.
+- **Keep a scrolling offset small: wrap it with `% 1`.** It reaches the GPU as
+  a 32-bit float, so an offset that grows for an hour loses the precision a
+  smooth scroll needs and starts to step. Wrapping by a whole number of
+  repeats changes nothing on screen.
+- **Rotation and scale work about the pivot.** The default pivot is the
+  texture's top-left corner (glTF's convention); a dial, a vortex or a zoom
+  into the middle wants `uvPivot.set(0.5, 0.5)`. A positive `uvRotation`
+  turns the image clockwise as it is laid out in its file.
+- **Every texture of the mesh moves together**: the base texture, the
+  `alphaMap`, the `normalMap` (the lighting follows, since the tangent frame
+  comes from these same coordinates) and the coordinates a hosted
+  `ShaderEffect` receives.
+- **One transform per mesh.** A multi-material model moves all its materials
+  together. An `InstancedMesh` moves every instance together: a different
+  atlas frame or scroll phase per instance needs a custom shader reading
+  `instanceData`.
+- **On a glTF model it is set once.** `GLTFModel`, `level.load` and `GLTFScene`
+  take `uvScale`, `uvOffset`, `uvRotation`, `uvPivot`, `uvMapping` and
+  `uvBlendSharpness` and hand a copy to every part. To animate them afterwards, change each part, the model's
+  `Mesh` children.
+- **On a `Sprite3d`, only with a whole image.** Its settings take the four,
+  and `uvScale: 3` tiles a seamless sky three times each way across one quad.
+  A frame of a spritesheet or an atlas points inside a larger texture, so
+  there the transform moves the whole atlas under the frame.
+- **GPU backends only.** The Canvas renderer draws the coordinates as they
+  are.
+- **A custom mesh shader honours it only if it reads it.** In GLSL, declare
+  `uniform vec4 uUVTransform; uniform vec2 uUVOffset;` and use
+  `aRegion + vec2(dot(uUVTransform.xy, aRegion), dot(uUVTransform.zw, aRegion)) + uUVOffset`;
+  in WGSL, `uMesh.uvTransform` and `uMesh.uvOffset`, both `vec4f` (the offset
+  is its `.xy`), declared after `fogHeight` in `MeshUniforms` (see
+  `GLShader`). Reading `aRegion` as it is ignores the transform. On a mesh
+  with a `uvMapping` projection the same uniforms hold the projection's
+  values instead (`[scale x, scale y, cos, sin]`, and the shift after the
+  turn), so that expression does not apply there.
+
+### World mapping: a texture with no texture coordinates
+
+`uvMapping` projects the texture along three axes instead of reading the
+mesh's texture coordinates, and blends the three by the surface's normal
+(triplanar mapping):
+
+```js
+// a blockout level: every box tiles its planks at one plank per 64 units,
+// whatever its size, with no texture coordinates to compute
+const box = new Mesh(x, y, {
+    model: "cube", texture: "planks", width: w, height: h,
+    uvMapping: "world",
+    uvScale: 1 / 64,
+});
+```
+
+| `uvMapping` | the texture | for |
+|---|---|---|
+| `"uv"` (default) | follows the mesh's own texture coordinates | everything authored |
+| `"world"` | is projected along the world's axes: it stays put as the mesh moves, and every surface shows the same density whatever its size | blockouts made of scaled boxes, terrain whose coordinates stretch on steep slopes, generated geometry with none |
+| `"object"` | is projected along the mesh's own axes: it moves and turns with the mesh | a moving platform that carries its texture along |
+
+- **`uvScale` counts repeats per unit**: `x` along both horizontal axes (x and
+  z), `y` along the vertical, so `uvScale: 1 / 64` is one repeat every 64
+  units, and `[1 / 64, 1 / 32]` stretches the texture twice as tall on the
+  walls. `uvOffset` and `uvRotation` still apply after it; `uvPivot` is then
+  measured in repeats. The texture repeats unless `textureRepeat` says
+  otherwise.
+- **`uvBlendSharpness`** (default 1) sets how sharply the projections blend
+  where the surface turns: each weighs `|normal|` to that power. A box's faces
+  are flat, so it changes nothing there; on rounded terrain, 4 to 8 keeps the
+  cliffs and the ground apart with a harder seam, 0 blends all three evenly.
+- **An unknown `uvMapping`** (`"World"`, `"triplanar"`) draws with `"uv"`, set
+  up front or later, and the console names it once.
+- **Each face reads the right way round from outside.** Walls stand upright
+  (the image's top is up), and a floor reads with the image's top away from a
+  camera looking along +z.
+- **Needs a `Camera3d`.** Under a 2D camera the mesh's vertices are already on
+  the screen, so it uses its own coordinates there; when the app's camera is
+  2D the console says so once.
+- **"world" is the space the mesh is placed in**, its container's: for a mesh
+  in `app.world` that is the world. Inside a moved container the texture
+  follows the container.
+- **"object" measures in the geometry's own units.** A mesh fitted to its
+  `width` (the default for `vertices` and `model`) spans one unit, so
+  `uvScale` counts repeats across it; a glTF part (`normalize: false`) keeps
+  its authored units, usually metres.
+- **The base texture and the `alphaMap` are projected; a `normalMap` is not
+  applied** while a projection is on, since its detail follows the mesh's own
+  coordinates. The console says so once.
+- **It draws through the lit pipeline, lit or not**, because the blend needs
+  the surface's normals: an unlit mesh stays unlit there. A mesh without
+  normals gets them generated (12 more bytes per vertex, and one upload when
+  the mapping is switched on after construction).
+- **Three texture reads per pixel** instead of one, six with an `alphaMap`, on
+  the meshes that use it only.
+- **On an `InstancedMesh`**, `"world"` projects each instance where it stands;
+  `"object"` gives every instance the same placement of the texture.
+- **The normals decide the blend, so they must be right.** A box whose
+  vertices are shared between its faces has its normals averaged at the
+  corners, and its faces show a blurred mix of the projections: give each
+  face its own vertices, or raise `uvBlendSharpness`.
+- Canvas draws the mesh's own coordinates, and a custom mesh shader does its
+  own texturing.
+
 ## Moving a mesh in 3D
 
 `Mesh` and `Sprite3d` inherit the ordinary `Renderable` transform helpers, and
@@ -857,10 +1124,10 @@ not under the 3D one.
 This matters most for the case it is least obvious for: a horizontal plane.
 `Sprite3d` with `billboard: false` is a quad in the sprite plane — upright —
 and the way to lay one flat (water, a road, a shadow decal) is to rotate it a
-quarter turn about X, **not** to hand-build vertices. The one reason to build
-geometry instead is tiling: a `Sprite3d` bakes its UVs 0..1 from its atlas
-frame, so a surface that needs `textureRepeat` across many world units still
-wants an explicit `vertices`/`uvs` mesh.
+quarter turn about X, **not** to hand-build vertices. A `Sprite3d` bakes its
+UVs from its atlas frame, so it does not tile: a surface that repeats its
+texture across many world units is a `Mesh` with `uvScale` (see "Moving a
+texture over a mesh" below), which needs no geometry of its own either.
 
 ## The opaque pass does not blend
 
@@ -942,286 +1209,6 @@ default), `"ambient"`, `"point"` and `"spot"`.
 ```js
 world.addChild(new Light3d({ type: "directional", direction: [0.3, 1, 0.2] }));
 world.addChild(new Light3d({ type: "ambient", intensity: 0.3 }));
-// a Vector3d works too, wherever the game already has one
-world.addChild(new Light3d({ type: "spot", position: torch.pos, range: 400 }));
-```
-
-`direction` and `position` take an `[x, y, z]` array **or** a `Vector3d`, and
-`color` takes a `Color`, a CSS string or an `[r, g, b]` array in **0..1** (the
-glTF convention, not 0..255) — so a value the game already holds can go straight
-in. The vectors are read, not retained: move your vector afterwards and the
-light stays where it was. A `Color` is kept as given, so mutating it recolours
-the light.
-
-Three things still bite, all silently:
-
-- `new Light3d(0, 0, {…})` — the constructor takes **options alone**. JavaScript
-  drops the extra arguments, so `options` becomes the number `0` and every
-  setting in your literal is discarded. The light still appears, on pure
-  defaults: a `type: "ambient"` written this way is a second DIRECTIONAL light,
-  and the scene looks plausible enough that nobody checks. TypeScript stops
-  checking a literal once the argument count is wrong, so nothing inside it is
-  verified either.
-- **`direction` is where the light GOES, and this is a Y-down space** — so a sun
-  overhead travels *downward* and its Y is **positive**. Get the sign wrong and
-  the scene is lit from underneath: faces that should be in shade are bright,
-  the ground glows and the sky-facing surfaces go dark.
-
-  ```js
-  direction: [-0.35, 0.8, 0.45]   // sun overhead, late afternoon
-  direction: [-0.35, -0.8, 0.45]  // lit from below — almost never what you want
-  ```
-
-  `position` follows the same convention: a lamp above the floor has a
-  **smaller** y than the floor.
-- **`position` and `direction` are in world coordinates, wherever the light
-  sits in the tree.** A `Light3d` added under a container does not move or turn
-  with it, and its own `pos` is never read. To carry a lamp with a car or a
-  torch, write the object's world position into `light.position` each frame.
-
-Use **both halves**: with a key light but no ambient, the shadow side of a mesh
-goes black. With no `Light3d` in the world at all, a `lit: true` mesh falls back
-to a white ambient and renders fullbright — indistinguishable from unlit, which
-is why "I added `lit: true` and nothing changed" is the usual first report.
-
-Other defaults worth knowing: `intensity` 1, `color` white, `range` 1000 (point
-and spot, a stylised quadratic falloff, not inverse-square),
-`innerConeAngle` 0 and `outerConeAngle` π/4 (spot).
-
-Up to **32** directional, point and spot lights shade a mesh; ambient lights are
-summed into one fill and do not count. Lights past the 32nd are dropped without
-a warning.
-
-**`Light2d` is 2D-only** and produces visible artifacts under perspective
-projection. Do not combine it with `Camera3d`.
-
-**`lit: true` only does anything under a `Camera3d`.** Lighting a mesh needs
-world-space normals and a world-space fragment position, and the 2D-camera path
-has neither: its vertices are already the projected output, so there is no world
-space left to light in. Such a mesh degrades to unlit and warns once, naming the
-fix. If you want lit 3D props in an otherwise 2D game, set
-`cameraClass: Camera3d` on the application. (For 2D **sprites**, lighting is a
-separate system that works under a 2D camera as normal, see the lighting skill.)
-
-A `lit` mesh takes a **tangent-space normal map**, so relief comes from the
-material rather than from geometry — `settings.normalMap` (a loader key or any
-image-like source), or MTL `map_bump` / `bump` / `norm`, which the MTL loader
-fetches and applies per material. The tangent frame is derived per fragment, so
-the model needs no tangent attribute, and an unmapped mesh is unaffected. This
-is the 3D counterpart of the `Sprite` normal maps in the lighting skill; they
-are separate systems and a `Mesh` uses this one.
-
-### What the ground-shadow tier can and cannot do
-
-Check this table before claiming a setting is unsupported. Every one of these
-is read **every draw**, so all of them can be animated.
-
-| setting | `Mesh` / `Sprite3d` / `GLTFModel` part | `InstancedMesh` |
-|---|---|---|
-| `castGroundShadow` | yes | yes |
-| `shadowGroundY` | yes, the caster's own floor | yes, **one plane** through the SET's origin |
-| `shadowGroundPoint` | yes on a `Mesh` or `Sprite3d`; on a `GLTFModel` part only by setting it after the load, since it is neither a model nor a `level.load` option | **no**, warns and ignores |
-| `shadowGroundNormal` | yes | yes, one plane for the set |
-| `shadowOpacity` | yes | yes |
-| `shadowScale` | yes | yes |
-| `shadowOffset` | yes | yes, one throw for the set |
-| `shadowStretch` | yes | yes, one stretch for the set |
-| `shadowDirectionX` / `Z` | yes | yes |
-| `shadowLight` | yes | yes |
-| height fade as the caster rises | yes | **no** |
-| a different value per instance | n/a | **no**, and there is no plan for one |
-
-The last two "no"s are the same limitation seen twice: a set gets ONE shadow
-plane and ONE shared quad, so the instance's own height is dropped and nothing
-can vary between instances. Everything else is one value for the whole set,
-which is what a set means. A scatter over curved ground is therefore one set
-per flat facet, and a flying scatter wanting a height fade has to be
-per-object meshes.
-
-`shadowGroundPoint` (20.9) is the one genuinely per-object setting, and the
-reason is structural rather than missing work: the instanced tier builds its
-plane THROUGH the set's own origin so the translation's x and z drop out of
-the intercept, which is then `groundY + lift / nY`. An arbitrary point does
-not drop out, and that same `nY` divisor is why the 75 degree tilt ceiling
-cannot be lifted there either. `InstancedMesh` warns and ignores rather than
-storing it, so a game cannot think it took.
-
-Apart from that one, if a claim that a setting "does not work on an
-`InstancedMesh`" is in your head, it is out of date: `shadowOffset` and
-`shadowStretch` both reached the instanced tier in 20.8.
-
-Ground shadows are **on by default** (the `castGroundShadow` application
-setting), and need a GPU backend and a `Camera3d`. As a blanket default they
-skip geometry with no vertical extent — a ground plane. Per object,
-`castGroundShadow: true`/`false` overrides the app setting and is obeyed as
-given, safeguard included; `shadowGroundY` names the floor the blob lands on,
-`shadowOpacity` how dark it is and `shadowScale` how big it is.
-
-On ground that is not flat, name the floor with `shadowGroundPoint` instead:
-a point and `shadowGroundNormal` are a plane, and the blob leaves the caster's
-vertical column to land on it. `shadowGroundY` cannot express that, because
-the blob is always directly below the caster in world Y, which is only "below"
-on level ground. It is also what lifts the tilt ceiling, since that ceiling
-measures tilt from world up and so assumes a camera looking down the Y axis.
-
-The height fade follows whichever floor you named. With a point **and** a
-normal it is measured along that normal; with a point alone it is the
-straight-line distance to the point. So on a sphere the blob fades with
-ALTITUDE rather than with the vertical drop, which is the whole reason the
-point exists. Two consequences worth knowing, because they fail in opposite
-directions: a `shadowGroundNormal` facing inward makes the height negative, so
-the fade clamps to full strength and the blob never fades at all; and a point
-on the wrong side of the caster reads as a large height, so the blob
-disappears outright rather than thinning to a ring the way a backwards
-`shadowGroundY` does. It is also the one shadow setting that THROWS rather
-than clamping or hiding: a non-finite component is rejected on the spot. A
-two-component point (a `Vector2d`, a 2-element array) does not throw: its z
-silently becomes 0. The point is copied, so moving the vector you passed moves
-nothing; assign it again.
-
-The blob is an ellipse sized to the caster's own footprint and placed at the
-caster's x/z, or at `shadowGroundPoint` when one is set. So a tall or narrow object (a character, a tree, a pickup) shows
-its shadow clearly, while a wide, flat-bottomed one resting on the floor covers
-its own completely from a camera looking down at it. That is the shadow
-behaving correctly, not a bug.
-
-**Do not chase it by raising `shadowGroundY`.** Lifting the plane does not slide
-the blob out from under the object, it floats the blob *up* — and past a few
-units it projects over the top of the caster as a dark halo ringing it.
-
-The simplest fix is a bigger blob, so its edge shows past the object:
-
-```js
-mesh.shadowScale = 1.5;        // 1 is the default; 0 hides the shadow
-```
-
-`shadowScale` works everywhere, `InstancedMesh` included. Changing it on a
-set rewrites the shared quad's four corners in place rather than rebuilding
-it, as does a `shadowLight` that moves, so an animated sun costs no
-allocation.
-
-Or, for the look of a sun that is not overhead, use the shape controls:
-
-```js
-mesh.shadowOffset = 1.5;       // slide it out, in blob radii
-mesh.shadowDirectionX = 1;     // the ground direction it is cast along
-mesh.shadowDirectionZ = 0;
-mesh.shadowStretch = 2;        // and lengthen it along the same line
-```
-
-`shadowOffset` is measured in multiples of the blob's **own radius**, not in
-world units, so one value serves a boulder and a pebble and every part of a
-glTF model. About `stretch - 1` is what keeps the shadow attached to its
-caster. It is honoured **only when the floor has been named**, by
-`shadowGroundY` or by `shadowGroundPoint`, because the
-blob is a flat quad on one named plane: sliding it across a plane the game has
-not named puts it where there may be no floor. `shadowStretch` is clamped to 3
-and the blob fades as it pulls, so an extreme value degrades to nothing rather
-than to a smear.
-
-An `InstancedMesh` honours both, as **one** offset and **one** stretch for the
-whole set, which is all a shared set can carry. Both ride the quad the blobs
-share rather than the matrix that also places them: a stretch in the matrix
-would scale the instance positions too and smear the scatter instead of
-lengthening its blobs. So a scatter can sit next to loose props under the same
-sun without looking lit from somewhere else.
-
-`shadowLight` takes the direction from a `Light3d` you name, re-read every
-draw, so a moving sun carries the shadows with it. Nothing is inferred: the
-engine never picks a dominant light, because a scene with several has no
-non-arbitrary answer and one with none has no answer at all.
-
-### A floor that is not level
-
-`shadowGroundY` says where the floor is; `shadowGroundNormal` says which way
-it faces:
-
-```js
-prop.shadowGroundY = floorY;
-prop.shadowGroundNormal = [Math.sin(0.35), -Math.cos(0.35), 0];  // a 20 deg slope
-```
-
-World up is `(0, -1, 0)`, because render space is Y-down, and that is the
-default. The blob is **rotated** onto the plane rather than projected, so it
-keeps its size; it sits directly under the caster, since the normal turns it
-rather than moving it, unless `shadowGroundPoint` says where instead. It needs
-the floor named, by `shadowGroundY` or `shadowGroundPoint`, for the same
-reason the offset does: tilting the bounds fallback has no anchor to turn
-about.
-
-The tilt is clamped at 75 degrees alongside `shadowGroundY`, past which an
-edge-on blob has nothing left to show. That ceiling measures tilt from WORLD
-up, which stands in for "tilted away from the viewer" only while the camera
-looks down the Y axis, so it is lifted alongside `shadowGroundPoint`, where a
-point and a normal state the plane outright.
-
-On an `InstancedMesh` one plane serves the **whole set**: it passes through
-the set's origin at `shadowGroundY`, faces the normal, and every blob is
-projected onto it whatever height its own instance sits at, exactly as the
-level case puts every blob at one height. A scatter over curved ground is
-therefore one set per flat facet, each with the facet's own plane, not one
-set with an averaged normal.
-
-All three compose on a set: the stretch turns the shared quad, the offset
-slides the whole set along the light, and both are carried onto the tilted
-plane rather than applied flat, so a bank's planting lies along its slope
-instead of hovering across it.
-
-Give blobs to the plants that stand apart. Dense low ground cover is better
-left without: a thousand blobs each as wide as its own fern sum to a darkened
-hillside, not to a thousand shadows, and ground cover is the ground.
-
-These are **art direction, not a projection**. A stretched ellipse is not a
-silhouette and has no contact with terrain, so on ground that is not the plane
-you named it will not lie on it. Direction-correct shadows want a shadow map,
-which this tier does not do.
-
-### Get the sign right: the floor is a GREATER y
-
-Render space is **Y-down**, so the floor an object stands on is a *larger* y
-than the object itself. Nudging a shadow plane below a surface is therefore a
-**plus**:
-
-```js
-mesh.shadowGroundY = WATER_LEVEL + 8;   // just under the surface — correct
-mesh.shadowGroundY = mesh.pos.y - 8;    // eight units ABOVE its own base — wrong
-```
-
-Get it backwards and the blob becomes a horizontal quad slicing through the
-caster's own body. It is still drawn at full strength — the height fade sees a
-*negative* height and clamps to 1, so nothing warns you — but the depth test
-hides every part of it that falls inside the caster's silhouette. What survives
-is a thin ring, only as wide as the blob overhangs the object.
-
-The symptom is distinctive and easy to misread: **shadows appear to switch on as
-casters approach the camera.** That ring is a few pixels on the nearest object
-and sub-pixel further out, so a scene reads as "only nearby things have
-shadows" — which looks like culling, an LOD stage or a fog problem, none of
-which it is. Before chasing any of those, dump `shadowGroundY` against the
-caster's own y and check which one is larger.
-
-## Picking: what is under the pointer
-
-Under a perspective camera a pixel is a line of world points, so every
-"what did I click" question is a ray (20.16). Three levels, smallest first:
-
-```js
-// where a pixel meets a level floor (Y-down: the floor is a GREATER y)
-const p = camera.screenToWorld(pointer.gameScreenX, pointer.gameScreenY, FLOOR_Y);
-if (p !== null) hero.walkTo(p.x, p.z);          // null: that pixel sees sky
-
-// the nearest mesh under a pixel, no event registered on anything
-const hit = camera.pick(pointer.gameScreenX, pointer.gameScreenY, app.world);
-if (hit !== null) select(hit.renderable);
-
-// or let the mesh answer its own pointer events, as a 2D sprite does
-crate.isKinematic = false;
-input.registerPointerEvent("pointerdown", crate, (pointer) => {
-    burst(pointer.hit3d.point);
-    return false;
-});
-```
-
-All three
+// a Vector3d w
 
 … truncated, read the full file on GitHub
