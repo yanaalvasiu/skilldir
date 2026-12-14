@@ -67,7 +67,7 @@ const app = new Application(1024, 768, {
 await app.init();
 ```
 
-That flips the world's sort to `"depth"`, switches the broadphase to a 3D index,
+That flips the world's sort to `"depth"`, makes the broadphase's boxes span depth,
 and renders sprites and meshes with perspective projection. `Camera3d` extends
 `Camera2d`, so follow, fade, shake and post effects all still work (follow with
 a difference, see the camera traps).
@@ -1209,6 +1209,6 @@ default), `"ambient"`, `"point"` and `"spot"`.
 ```js
 world.addChild(new Light3d({ type: "directional", direction: [0.3, 1, 0.2] }));
 world.addChild(new Light3d({ type: "ambient", intensity: 0.3 }));
-// a Vector3d w
+// a Vector3d
 
 … truncated, read the full file on GitHub

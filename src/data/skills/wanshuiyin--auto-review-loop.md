@@ -305,6 +305,23 @@ older invocation.
 
 #### Phase A: Review
 
+For empirical work, include the following questions in **every reviewer
+prompt**, including fresh nightmare checks, follow-ups and finalizers. Provide
+the original goal, the current claim and the Stage 2 decision in `findings.md`
+when available, alongside the underlying evidence.
+
+> What decision would this result change? Why prefer this approach to the
+> strongest credible alternative on representative tasks under comparable
+> conditions? Knowing these results, would you still pursue the original idea?
+> Explain the contribution in your existing assessment. For a narrower or
+> diagnostic claim, state what failed, what would falsify the new claim and
+> which independent evidence supports it. Apply the same standard to both.
+> A valid negative finding can matter. If the only improvement is removing
+> counterexamples from scope, return `not ready`.
+
+Use the existing score and verdict. Preserve the reviewer's actual answer.
+Record the contribution assessment in reviewer memory for the next round.
+
 **Route by REVIEWER_BACKEND and REVIEWER_DIFFICULTY.**
 
 For `antigravity`, `grok`, or `claude-code`, use the calling convention above
@@ -914,7 +931,7 @@ For each action item (highest priority first):
 Prioritization rules:
 - Skip fixes requiring excessive compute (flag for manual follow-up)
 - Skip fixes requiring external data/models not available
-- Prefer reframing/analysis over new experiments when both address the concern
+- Correct overstated claims immediately. Reframing alone cannot supply missing evidence or establish significance.
 - Add a metric when it resolves a specific review concern that the existing results cannot settle. Use existing measurements when they already answer it.
 
 #### Phase D: Wait for Results
@@ -981,15 +998,6 @@ audit record of this round, not an input granting later acceptance. A provisiona
 stop must stay labeled provisional. The existing Copilot finalizer receipt below
 is separate and unchanged.
 
-**Backend labeling for the state file:** The `reviewer_backend` field in `REVIEW_STATE.json` controls the continuation mechanism for the NEXT round (used on resume), not the round just documented. During Phase E:
-- Use `round_backend` (snapshotted at round start, step 0) to label the CURRENT round in `AUTO_REVIEW.md` documentation (e.g., "Reviewer backend: copilot-native").
-- Use `round_requires_external_acquittal` to decide whether the CURRENT round was a Copilot-triggered finalizer. Write `requires_external_acquittal` in state as the forward-looking obligation for the NEXT round.
-- Write `reviewer_backend` in `REVIEW_STATE.json` to the value that should control the NEXT round — this is either (a) unchanged from the current round's backend if no escalation occurred, or (b) the escalation backend set during Phase B.5.1. Never substitute `round_backend` for this forward-looking field.
-- When no escalation happened, `round_backend == reviewer_backend` (trivially safe).
-- For a native round, persist `native_evidence_id`, `native_evidence_path`, both
-  host-event model IDs/sources, `family_relation: different`, and
-  `identity_assurance: host_event_verified`. Never copy these fields from prose.
-
-**If `round_backend ∈ {codex, man
+**Backend labeling for the state file:** The `reviewer_backend` field in `REVIEW_STATE.json` controls the continuation mechanism for the NEXT round (used on resume), not the round just documented. D
 
 … truncated, read the full file on GitHub
