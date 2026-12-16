@@ -10,6 +10,14 @@ Analyze the current codebase and produce a `knowledge-graph.json` file in the pr
 
 ## Options
 
+For focused questions about an existing published graph, read
+`$PLUGIN_ROOT/skills/graph-retrieval.md` after resolving `PLUGIN_ROOT` in Phase 0.
+Run `node "$PLUGIN_ROOT/scripts/query-graph.mjs" --project "$PROJECT_ROOT" --
+"<question>"` to retrieve ranked context from the published baseline, and repeat
+after successful publication for questions about the new graph. Carry its
+freshness and completeness warnings into answers. The analysis pipeline below
+continues to use its complete scan, batches, validation, and publication inputs.
+
 - `$ARGUMENTS` may contain:
   - `--full` — Force a full rebuild, ignoring any existing graph
   - `--auto-update` — Enable automatic graph updates on commit (writes `autoUpdate: true` to `$UA_DIR/config.json`)
@@ -222,7 +230,7 @@ Determine whether to run a full analysis or incremental update.
    - `$UA_DIR/intermediate/scan-result.json`
    - `$UA_DIR/intermediate/changed-files.json`
    - `$UA_DIR/intermediate/batch-existing.json` for partial/architecture updates
-   - `$UA_DIR/intermediate/incremental-symbol-baseline.json`, the previous node inventory for reanalyzed files, bound to the base/head commits
+   - `$UA_DIR/intermediate/incremental-symbol-baseline.json`, the previous node inventory for reanalyzed files and the previous edges into them from other files, bound to the base/head commits
 
    Read `incremental-plan.json` and store its `action`, `filesToReanalyze`, `deletedFiles`, `rerunArchitecture`, and `rerunTour` values. Follow this gate:
 
@@ -435,6 +443,8 @@ The merge combines `batch-existing.json` with any fresh batch output. Its import
 **Symbol-loss gate and one targeted retry:** Merge invokes `validate-incremental-symbols.mjs`. Read `incremental-symbol-report.json`: it reports per-file before/after counts and missing node IDs/names even when counts stay equal. Missing functions, classes, and methods (including `classes[].methods`) are classified against base/current source with the same strict parser. Only confirmed source deletions are allowed; still-present and unknown symbols block publication.
 
 Before dropping dangling endpoints, merge records normalized edge candidates from fresh batches in `incremental-edge-candidates.json`, bound to the base/head commits. Every successful validation reconciles their source and target IDs against accepted symbol replacements, including first-pass updates that need no retry. Retry also preserves these alongside surviving current edges, so an edge to the initially omitted symbol can be restored after repair. Edges from `batch-existing.json` are not collected as fresh evidence.
+
+No analyzer revisits a file that is not reanalyzed, so its previous edges into reanalyzed files (such as `calls` or `documents`) are kept as `inboundEdges` in `incremental-symbol-baseline.json` rather than in `batch-existing.json`. Every successful validation maps their targets through the accepted symbol replacements, never through an old ID the current analysis reused, adds them only where the candidate lacks the same edge, and drops those whose target no longer exists. `imports` edges are excluded because the refreshed `importMap` rebuilds them.
 
 Candidate endpoints use the current analysis's node and ownership descriptors before any baseline alias is applied: an ID reused by a different current symbol must keep its current meaning. During repair, incoming edges are deferred outside the ordinary retained batch until those original HEAD descriptors can be matched against replacement nodes, so temporary ID reuse cannot create a false edge during merge.
 
@@ -742,25 +752,6 @@ This helper validates/deduplicates nodes and edges, reconciles layers/tour, and 
 - If this run never attempted lessons — review-only `--review` reruns that skip Phase 5 and scratch cleanup, for example — leave `$UA_DIR/code-lessons.json` untouched, even when a staged document left behind by an earlier interrupted run is present; abandoned staged lessons must not be published beside a saved tour.
 - `PARTIAL_UPDATE` never attempts lessons (it keeps the existing file untouched — see the Code Lessons section above), so with no staged document the served sidecar stays as-is.
 
-- Without `--review` and with `rerunReview !== true`, report the incremental summary and **STOP**. Do not run Phase 6 or the full-save Phase 7; this is what prevents the ordinary local update from paying for whole-graph review.
-- With `--review` or `rerunReview === true`, copy the newly saved `$UA_DIR/knowledge-graph.json` to `$UA_DIR/intermediate/assembled-graph.json`, then continue to the full graph-reviewer path in Phase 6. Preserve its `analysis` report verbatim; the finalizer clears a pending review failure after successful review. Do not run the inline default reviewer. Lessons were already published by the save gate above (or handled per its rules), so Phase 7's lesson publication is a **no-op** on this path.
-
----
-
-## Phase 6 — REVIEW
-
-Report to the user: `[Phase 6/7] Validating knowledge graph...`
-
-For incremental `--review`, the save gate already copied the published KnowledgeGraph to `assembled-graph.json`. Keep that candidate and continue at step 3 using validation mode `published`. Full analysis assembles its candidate below and uses mode `full`.
-
-Assemble the full KnowledgeGraph JSON object:
-
-```json
-{
-  "version": "1.0.0",
-  "project": {
-    "name": "<projectName>",
-    "languages": ["<languages>"],
-    "frameworks": ["<fr
+- Without `--review` and with `rerunReview !== true`, report the incremental summary and **STOP**. Do not run Ph
 
 … truncated, read the full file on GitHub
