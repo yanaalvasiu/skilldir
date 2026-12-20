@@ -1,6 +1,6 @@
 ---
 name: melonjs-3d
-description: "Use this skill for anything 3D or 2.5D in melonJS — Camera3d, Mesh, InstancedMesh, Sprite3d billboards, Light3d, ground shadows, glTF/GLB scenes, and depth sorting. Covers the Y-down/+Z-forward convention (OpenGL's inverse), the cameraClass opt-in, orthographic projection, clip planes, tiled or scrolling textures, and the Canvas fallback's limits. Triggers on: Camera3d, toon, cel shading, toonBands, outlineWidth, outlineMode, rimLight, isometric, orthoHeight, orthoWidth, projection, Trail3d, billboard, glTF, glb, 3D, 2.5D, depth, cameraClass, fov, setClipPlanes, setFog, fog, heightFalloff, transparent, transparency, blendMode, overlay, z-fighting, castGroundShadow, shadowGroundPoint, lit, emissive, specular, shininess, normalMap, alphaCutoff, uvScale, uvMapping, triplanar, depthTest, vertexColors, worldToScreen, screenToRay, screenToWorld, pick, pickable, intersectRay, followOffset, setBasis, getBasis, lookAt, orbit, up vector, gimbal, slerp, turn a direction, physics, rapier3d, Capsule3d, TriangleMesh3d."
+description: "Use this skill for anything 3D or 2.5D in melonJS — Camera3d, Mesh, InstancedMesh, Sprite3d billboards, Light3d, ground shadows, glTF scenes, and depth sorting. Covers the Y-down/+Z-forward convention, the cameraClass opt-in, a sky and reflections, orthographic projection, clip planes, tiling or scrolling textures, and the Canvas fallback's limits. Triggers on: Camera3d, toon, cel shading, outlineWidth, outlineMode, rimLight, isometric, orthoHeight, projection, Trail3d, billboard, glTF, glb, 3D, 2.5D, depth, cameraClass, fov, setClipPlanes, setFog, fog, heightFalloff, transparent, blendMode, overlay, z-fighting, castGroundShadow, shadowGroundPoint, lit, emissive, specular, shininess, normalMap, setSky, metallic, roughness, alphaCutoff, uvScale, uvMapping, triplanar, depthTest, vertexColors, worldToScreen, screenToRay, screenToWorld, pick, pickable, intersectRay, followOffset, setBasis, getBasis, lookAt, orbit, up vector, slerp, physics, rapier3d, Capsule3d, TriangleMesh3d."
 license: MIT
 ---
 
@@ -164,10 +164,11 @@ class GameStage extends Stage {
 
 ## Camera traps
 
-- **There is no sky.** The frame clears to `renderer.backgroundColor` (opaque
-  black unless the renderer was created transparent), and `world.backgroundColor`
-  clears over it when you set one — both are flat colours. Anything more is a
-  backdrop renderable, screen-fixed or placed at a far depth.
+- **The background is a flat colour until you set a sky.** The frame clears to
+  `renderer.backgroundColor` (opaque black unless the renderer was created
+  transparent), and `world.backgroundColor` clears over it when you set one.
+  `camera.setSky({ panorama })` draws an image all round instead (see "A sky,
+  and what reflects it").
 - **Set the clip planes for your scene scale.** Defaults are near 0.1 / far 1000.
   Objects beyond the far plane clip or project with bad w-divides; a `near` that
   is too small wastes depth precision and distant props z-fight. Use
@@ -251,7 +252,10 @@ camera.orbit(model.pos, view.yaw, view.pitch, view.distance);
 ```
 
 Release the three pointer events (`input.releasePointerEvent`) and
-`event.off` the release when the stage ends. `orbit` places the camera once: a camera with a `follow()` target is put
+`event.off` the release when the stage ends. The camera is asked before
+anything drawn, UI widgets included, so with a `UIPanel` on screen a drag on
+its slider would turn the view too: return early from the `pointerdown` when
+`panel.getBounds().contains(ev.gameScreenX, ev.gameScreenY)`. `orbit` places the camera once: a camera with a `follow()` target is put
 back at the target on its next update, so orbit with no target set.
 
 ## Orthographic projection: the isometric look
@@ -656,6 +660,101 @@ The flip side is the reason fog costs nothing when unused: with no camera fog,
 the mesh programs are compiled without any of it, on both backends. It is not a
 branch that is skipped at runtime — the code is not there.
 
+## A sky, and what reflects it
+
+`camera.setSky({ panorama })` gives a `Camera3d` a sky: one equirectangular
+panorama (an image twice as wide as it is high, covering every direction) drawn
+behind everything, and reflected by the camera's `lit` meshes. It is the
+camera's background as well, so a 3D scene no longer needs a backdrop sprite.
+
+```js
+await loader.preload([{ name: "meadow", type: "image", src: "meadow.jpg" }]);
+camera.setSky({ panorama: "meadow" });            // intensity 1, rotation 0
+camera.setSky({ panorama: "meadow", intensity: 0.6, rotation: Math.PI / 2 });
+camera.setSky(null);                               // off again
+```
+
+The panorama's top row is straight up, its middle column straight ahead (+z),
+and it runs to the right toward +x; `rotation` (radians) turns it toward +x.
+Any equirectangular image works: a sky photograph, a painted gradient, or a
+tone-mapped HDRI saved as JPEG or PNG (CC0 ones at polyhaven.com). It takes a
+loader key, an image, a canvas, an `ImageBitmap`, a `Texture2d` or a
+`TextureAtlas`. Like fog, the sky is per camera: a minimap draws its own, or
+none, and it is not drawn on the Canvas renderer. A key that is not loaded draws
+no sky and says so once in the console.
+
+A plain gradient needs no picture file: paint it on a canvas. Lay it out by
+height, not by screen position: the top row is straight up, the middle row the
+horizon, the bottom row straight down. A camera looking down on a scene sees
+mostly the half below the horizon, so a scene floating in the sky (a diorama,
+an island) needs sky down there too.
+
+```js
+const sky = new CanvasRenderTarget(256, 128, { context: "2d" });
+const g = sky.context.createLinearGradient(0, 0, 0, 128);
+g.addColorStop(0, "#2f7fd6");     // straight up
+g.addColorStop(0.5, "#8ec7ff");   // the horizon
+g.addColorStop(1, "#e7f4ff");     // straight down
+sky.context.fillStyle = g;
+sky.context.fillRect(0, 0, 256, 128);
+camera.setSky({ panorama: sky.canvas });
+```
+
+How a surface reflects it is the surface's own business, in the two numbers
+glTF uses:
+
+| setting | from | to |
+|---|---|---|
+| `metallic` | 0, the default: paint, plastic, stone, wood (reflects only at grazing angles) | 1: a metal (reflects fully, tinted by its own colour, and keeps no diffuse colour) |
+| `roughness` | 0: a mirror (a sharp reflection) | 1, the default: fully matte (a blur of the sky's colours) |
+
+```js
+new Mesh(0, 0, { model: "ball", lit: true, metallic: 1, roughness: 0.1 }); // chrome
+gold.tint.parseCSS("#ffc94d"); gold.metallic = 1; gold.roughness = 0.3;     // worn gold
+```
+
+`metallicRoughnessMap` varies both across one model, laid out as glTF's
+`metallicRoughnessTexture`: roughness in GREEN, metallic in BLUE, each scaling
+the mesh's own value. The glTF loader fills all three from the material (the
+factors default to 1 when a material does not state them, as the glTF
+specification has it), and the OBJ loader takes `Pm` and `Pr` from the MTL.
+Normal maps bend the reflection as they bend the lighting.
+
+Indoors, `background: false` keeps the panorama for reflections only: it is
+not drawn behind the scene, which shows the room's own walls and its clear
+colour. Render the panorama from inside the room (in Blender, a Cycles camera
+set to panoramic, equirectangular, where the player stands) and the wet floor,
+the water and the metal reflect that room. `intensity` above 1 then brightens
+the reflections alone: the lamps in the picture were brighter than white.
+
+```js
+camera.setSky({ panorama: "hall", background: false, intensity: 2 });
+floor.metallic = 0; floor.roughness = 0.15;  // a puddle: faint head on, strong at a glance
+water.metallic = 0.75; water.roughness = 0.15;  // with a dark colour: a dark mirror
+foam.overlay = true;                            // foam laid on the water, blended by its alpha
+// scroll the ripples, and the foam at another speed: two layers read as
+// flowing. 1 is a whole texture, so each lap's jump back to 0 does not show,
+// and a tween pauses with the game
+new Tween(water.uvOffset).to({ y: 1 }, { duration: 10000 }).repeat(Infinity).start();
+new Tween(foam.uvOffset).to({ y: 1 }, { duration: 6500 }).repeat(Infinity).start();
+```
+
+Real water is not metallic and reflects about 4 % head on, which a screen
+that tops out at white barely shows; a dark colour with `metallic` around
+0.75 reads as water that shows the room. It reflects a picture, not the
+scene: a character walking by shows in no reflection, and a light that
+flickers shows through its highlight (`specular`), not through the panorama.
+That is what keeps it at one texture read per pixel, with no second drawing of
+the scene. Leave shafts of light, mist and other see-through effects out of
+the panorama's render: reflected from a picture taken at one point, they streak
+the water in rays at the wrong places. The Flooded Sewer example is all of this.
+
+Nothing changes without a sky: `metallic` and `roughness` only decide how the
+sky is reflected, and the lights' highlight keeps to `specular` and `shininess`.
+With a sky, the defaults (not metallic, fully rough) take on a faint 4 % of its
+colour, as real paint does. The sky costs one quad behind the scene and one
+texture read per lit pixel, and none of it when there is no sky.
+
 ## Meshes
 
 ```js
@@ -683,9 +782,13 @@ ignores them.
 
 | setting | what it does | needs |
 |---|---|---|
-| `emissive: [r, g, b]` | self-illumination added on top, 0..1 (above 1 for an HDR glow) | nothing, lit or unlit |
-| `specular: [r, g, b]` + `shininess` | a highlight; `shininess` 0, the default, turns it off however bright `specular` is | `lit`, a `Light3d`, normals |
-| `normalMap` | tangent-space relief, a loader key or image (see Lighting below) | `lit` and a `Camera3d` |
+| `emissive: [r, g, b]` | self-illumination added on top, 0..1 (above 1 for an HDR glow); weighted by the alpha, so a see-through texel or a faded mesh glows only as much as it shows | nothing, lit or unlit |
+| `specular: [r, g, b]` + `shininess` | a highlight; `shininess` 0, the default, turns it off however bright `specular` is; weighted by the alpha like `emissive` | `lit`, a `Light3d`, normals |
+| `normalMap` | tangent-space relief, a loader key or image, read OpenGL-style (see Lighting below) | `lit` and a `Camera3d` |
+| `normalMapInvertY` | read the `normalMap` DirectX-style, green toward the bottom of the image | a `normalMap` |
+| `metallic` | 0 (paint, stone) to 1 (a metal): how it reflects the camera's sky | `lit` and a `setSky` sky |
+| `roughness` | 0 (a mirror) to 1 (matte, the default): how blurred that reflection is | `lit` and a `setSky` sky |
+| `metallicRoughnessMap` | both per texel: roughness in green, metallic in blue (glTF's layout) | `lit` and a `setSky` sky |
 | `alphaCutoff` | discard texels below this alpha: foliage, fences | nothing |
 | `alphaMap` | per-texel opacity, multiplied in before the cutoff | a non-zero `alphaCutoff` |
 | `baseColorFactor` | a LINEAR colour, encoded into `tint` (see `melonjs-3d-assets`) | nothing |
@@ -1086,129 +1189,6 @@ const box = new Mesh(x, y, {
   applied** while a projection is on, since its detail follows the mesh's own
   coordinates. The console says so once.
 - **It draws through the lit pipeline, lit or not**, because the blend needs
-  the surface's normals: an unlit mesh stays unlit there. A mesh without
-  normals gets them generated (12 more bytes per vertex, and one upload when
-  the mapping is switched on after construction).
-- **Three texture reads per pixel** instead of one, six with an `alphaMap`, on
-  the meshes that use it only.
-- **On an `InstancedMesh`**, `"world"` projects each instance where it stands;
-  `"object"` gives every instance the same placement of the texture.
-- **The normals decide the blend, so they must be right.** A box whose
-  vertices are shared between its faces has its normals averaged at the
-  corners, and its faces show a blurred mix of the projections: give each
-  face its own vertices, or raise `uvBlendSharpness`.
-- Canvas draws the mesh's own coordinates, and a custom mesh shader does its
-  own texturing.
-
-## Moving a mesh in 3D
-
-`Mesh` and `Sprite3d` inherit the ordinary `Renderable` transform helpers, and
-both are already 3D:
-
-```js
-mesh.rotate(Math.PI / 2, new Vector3d(1, 0, 0));   // axis overload
-mesh.scale(2, 1, 0.5);                             // z is a real argument
-```
-
-`rotate(angle)` alone is the 2D case (about Z); pass a `Vector3d` and it
-rotates about that axis. Both write to `currentTransform`, a **`Matrix3d`**,
-which `Mesh` folds into its model matrix — so orienting a mesh costs a matrix
-update, not new geometry.
-
-Under a `Camera3d` on a GPU backend the geometry is uploaded once and redrawn
-from the GPU, so moving, turning, scaling or re-tinting needs no signal. Editing the geometry
-itself does: after writing into `originalVertices`, the UVs, normals or
-indices, set `mesh.needsUpdate = true`, or the change shows under a 2D camera and
-not under the 3D one.
-
-This matters most for the case it is least obvious for: a horizontal plane.
-`Sprite3d` with `billboard: false` is a quad in the sprite plane — upright —
-and the way to lay one flat (water, a road, a shadow decal) is to rotate it a
-quarter turn about X, **not** to hand-build vertices. A `Sprite3d` bakes its
-UVs from its atlas frame, so it does not tile: a surface that repeats its
-texture across many world units is a `Mesh` with `uvScale` (see "Moving a
-texture over a mesh" below), which needs no geometry of its own either.
-
-## The opaque pass does not blend
-
-Worth stating plainly, because the symptom does not look like a blending
-problem: **the opaque mesh pass disables blending**, and a draw goes there
-unless its alpha is fractional or it says `transparent: true`. A soft-edged
-texture — a glow, a sun, a halo, anything with a gradient alpha — drawn at full
-opacity composites as a hard-edged disc with a grey rim, which reads as a broken
-texture rather than as a missing feature.
-
-`transparent: true` routes it through the transparent pass, and `blendMode:
-"additive"` on top of that makes a light source add to the sky instead of
-sitting on it. This is the same feature a translucent water surface needs.
-
-## Textures under a perspective camera
-
-A tiling texture on a large ground plane is seen at a grazing angle, and that
-changes which detail survives:
-
-- **Nothing straight and parallel to the direction of travel.** Every such run
-  converges on the vanishing point, so a few current bands on a river become a
-  fan of rays radiating out of the horizon. Narrowing them and tiling more
-  often only multiplies the rays. Short, scattered, direction-free detail
-  minifies into an even shimmer instead.
-- **`textureFilter: "linear"`** for a floor — `"nearest"` opts out of mipmaps
-  and anisotropy, and detail aliases into a wash exactly where the camera looks
-  most.
-
-## Ground must outlast the props standing on it
-
-Scenery scattered up a slope is placed by its own rule, and terrain is built by
-another. When the planting reaches further than the mesh does, a low camera
-sees trees standing over open sky at the corners of the frame. Build the ground
-wider than the widest thing planted on it — past the profile's clamp it is a
-flat plateau, so the extra columns cost two triangles and no silhouette.
-
-Recycling has the same trap in Z: an endless runner that recycles tiles a fixed
-distance behind the *player* forgets that the camera trails further back still,
-and the bottom of the frame falls off the world.
-
-## Sprite3d and billboards
-
-`Sprite3d` is the 2.5D workhorse: a flat sprite living at a real depth, with
-`billboard` controlling how it faces the camera.
-
-| `billboard` | behaviour |
-|---|---|
-| `false` (default) / `"none"` | no rotation — a flat plane in the world |
-| `true` / `"cylindrical"` | yaws to face the camera, stays upright (characters, trees) |
-| `"spherical"` | always fully faces the camera (particles, impostors) |
-
-`"cylindrical"` is what you want for paper-thin characters in a 2.5D game.
-Billboarding needs a `Camera3d` drawing the frame; under a 2D camera the quad
-renders fixed-orientation. **Any other string falls through to the spherical
-branch**, so a guessed value like `"upright"` silently gives you spherical.
-
-A billboard takes its **orientation** from the camera, so `rotate()` has no
-effect on one: a card already turned to face the camera has no free rotation
-left to give. Everything that is not an orientation still applies, `scale()`
-and `meshScale` included, so animating the size of a shockwave or a pickup is
-the ordinary call and the cull bounds grow with it:
-
-```js
-const wave = new Sprite3d(x, y, { image: "ring", width: 64, height: 64,
-                                  billboard: "spherical", transparent: true });
-wave.scale(1 + 3 * t);          // grows; `scale` accumulates, so drive it
-                                 // from the authored size, not per frame
-```
-
-For an in-plane rotation, a bolt streak or an exhaust, use `billboard: false`
-and orient the quad yourself.
-
-## Lighting
-
-`Light3d` takes **one argument — the options object** (it has no `x, y, z`
-pair; a light carries its own `position`). Types are `"directional"` (the
-default), `"ambient"`, `"point"` and `"spot"`.
-
-```js
-world.addChild(new Light3d({ type: "directional", direction: [0.3, 1, 0.2] }));
-world.addChild(new Light3d({ type: "ambient", intensity: 0.3 }));
-// a Vector3d
+  the surface's normals: an unlit
 
 … truncated, read the full file on GitHub

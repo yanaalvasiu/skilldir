@@ -45,6 +45,21 @@ installed, ask the user to install it (`cargo install rust-anything`). When a st
 runtime is missing or out of date, run `rust-anything doctor`: it checks each one and prints the
 command that fixes it.
 
+## Which project, and is it worth it
+
+When the user has several projects and asks where Rust could help, look first, then measure:
+
+```sh
+rust-anything projects ~/work                                        # reads only, runs nothing
+rust-anything worth-it <repo> --json -- python3 bench.py > shop.json  # runs the project's code
+rust-anything projects ~/work --results shop.json
+```
+
+The `commands` that `projects` finds in a project are suggestions. Show the user the exact command
+and folder, and run it only after they agree. `recommended` means worth trying one port: the
+ceiling is the most that is possible, and a real port lands below it. Without a run the answer is
+`not-measured`: do not call such a project slow or a good candidate.
+
 ## Only the slow part: `go`
 
 When the user wants one slow command faster rather than a migration, `go` runs steps 0 to 5 for
@@ -82,7 +97,8 @@ rust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby
 ```
 
 It runs a real workload under the runtime's own profiler and lists hot functions with their
-callers and advice. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift
+callers and advice. Add the shares of two functions only when `nesting.status` in `--json` is
+`complete` and neither is in the other's `above`. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift
 are not supported: `profile` refuses them and names the profiler to use instead (`perf` for C).
 
 <!-- skillunit:start cli-profile-hotpath -->
@@ -108,7 +124,7 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
 - Present `start_here` in runtime order. Read `next[].plan` for dependencies, state, and reasons to defer.
 <!-- skillunit:start cli-verification -->
 - Run `rust-anything next <crate> --json` to get one suggested step. Inspect `argv` first and
-  stop for human review if `review_required` is true. At a repository root, `next` suggests `analyze`.
+  stop for human review if `review_required` is true. At a repository root, `next` names the most urgent unfinished port. With `settles: true`, run `argv` and ask again. With `argv: null`, stop and ask the user.
 - Use `rust-anything coverage <crate> --interval sampleCurve:0:0:1` to inspect a numeric
   domain. Replace `sampleCurve`, the zero-based argument index and the bounds with your own.
   Run `rust-anything confidence <crate> --json` to separate current evidence from stale results.
@@ -124,7 +140,8 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
 <!-- skillunit:end cli-verification -->
 - Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and
   their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate
-  silently: flag it.
+  silently: flag it. Read the note of a `good` row too: fit is a judgement, not a test, so record
+  inputs where the library and the crate could differ.
 - Before bridging any unit, ask the user its **end state**, which `bridge --end-state` records:
   - `replace`: the Rust replaces the original, which is deleted after cut-over.
   - `bindings`: callers keep importing the unit through the bindings for good, so the binding
@@ -146,6 +163,15 @@ rust-anything bridge <repo> <unit-id> --end-state <replace|bindings|scaffold>   
 rust-anything record <crate>                   # the original's behavior on edge-case inputs -> cases.jsonl
 rust-anything cases <crate>                    # what the recording holds: kinds per parameter, share that throws
 ```
+
+- Read `bridge`'s notes and tell the user which exports are not in the port: `kept` (functions and
+  classes that stay, with the reason), constants, and places it reports as unknown.
+- Read the lines `record` prints under "not reached by any recorded input" (TS/JS, Python): the port
+  is not compared there. If a caller can get there, add an input with `record --inputs`. If none can,
+  tell the user. An empty list does not mean the port is complete.
+- Use made-up values in `--inputs`, with addresses at `example.com`: recordings are committed. When
+  `record` or `app record` warns about personal data or a key, tell the user, replace the values and
+  record again.
 
 <!-- skillunit:start cli-record-options -->
 - Record test calls with `record <crate> --from-tests -- npx jest` (TS/JS), `-- pytest`
@@ -318,7 +344,12 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
 and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
 `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
 whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
-If `gate` says the recording is stale, the original changed: record again before porting further. After pulling upstream
+If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
+Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
+the port gives. Show the user the list and ask whether the port should follow. If yes, `record`,
+`diff`, port the difference, `gate`. If not, the package, runtime or file that changed has to go back.
+`unstable` means the original varies by itself: record with `--pin-clock`, or find the cause.
+If `gate` says the recording is stale, the original's files changed: record again before porting further. After pulling upstream
 changes, run `rust-anything map` (the `map` tool): every port marked changed needs `record`, then
 `diff`, and the new mismatches are what changed upstream.
 
@@ -378,21 +409,28 @@ refuses them and names what to do instead once `diff` passes (require or compile
 wrapper in place of the original; for PowerShell, `enable`).
 
 <!-- skillunit:start cli-enable-flags -->
-For TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a gated unit on
+For TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a unit on
 in place. One marked block rebinds the original functions to Rust for every caller.
 For TS/JS and Python, `--only <fn>` selects exports and `--partial` selects functions whose
 recorded cases all match. `--partial` conflicts with `--only` and `--force`. PowerShell
 refuses a subset because dot-sourcing rebinds every function in the file.
 <!-- skillunit:end cli-enable-flags -->
 
-`rust-anything disable <crate>` removes it byte for byte; `RUST_ANYTHING_UNIT_<NAME>=original`
-runs the original for one run. Ask the user before enabling: it edits their source files.
+`enable` refuses when the last `gate` of this port failed on its answers: fix the port, do not force
+it. `rust-anything disable <crate>` removes the block byte for byte, and refuses when somebody edited
+it: move their lines out of the block as the message says. `RUST_ANYTHING_UNIT_<NAME>=original` runs
+the original for one run. While a unit is on, edits to the original have no effect and a shadow has
+nothing to compare: `disable` first. Ask the user before enabling: it edits their source files.
 
 ## 5. Done means gate passes
 
 ```sh
 rust-anything gate <crate>
 ```
+
+After a pass, tell the user what the first line says was not shown. For an `error cases` warning,
+record an input that gets there; waiving it is the user's decision. For a `side effects` warning,
+check by hand that the port makes the same change, and say that the gate did not compare it.
 
 <!-- skillunit:start cli-contract -->
 Run `rust-anything contract <crate>` to validate the recording and print its SHA-256 digest.
