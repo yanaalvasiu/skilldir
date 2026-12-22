@@ -72,6 +72,11 @@ and renders sprites and meshes with perspective projection. `Camera3d` extends
 `Camera2d`, so follow, fade, shake and post effects all still work (follow with
 a difference, see the camera traps).
 
+A new game made with `npm create melonjs@latest my-game -- --3d` starts this
+way: the opt-in, the refusal of the Canvas fallback (see "Requires a GPU
+backend"), a sun and an ambient light, a floor, and a glTF cube turning over
+its ground shadow.
+
 ### Keep the camera, do not fish it back out
 
 `app.viewport` is the **active stage's** default camera, so it is typed
@@ -391,8 +396,9 @@ That second case is why a hand-rolled version is a liability rather than a
 shortcut: anything orbiting a planet reaches the antipode of where it started,
 every run.
 
-**`math.damp` for a scalar, `slerp` for a direction.** Same job, different
-space; what `damp` cannot do is keep a vector on the sphere.
+**`math.damp` for a scalar, `slerp` for a direction, `math.lerpAngle` for an
+angle** (20.23), which goes the shorter way round, as `slerp` does. A character
+on the ground is an angle: see "Making a model face something" below.
 
 ## Depth sorting
 
@@ -700,6 +706,10 @@ sky.context.fillRect(0, 0, 256, 128);
 camera.setSky({ panorama: sky.canvas });
 ```
 
+To change it later (a sunset), paint the canvas again and call `setSky` again:
+a canvas is sent to the GPU at each call, an image only once. So for a sky that
+turns or dims every frame, use an image, or keep the canvas small.
+
 How a surface reflects it is the surface's own business, in the two numbers
 glTF uses:
 
@@ -811,7 +821,7 @@ placement, cutout, lighting and fog. A few builtins are unavailable there, and a
 The cartoon look is a few settings (20.16), all off by default:
 
 ```js
-const hero = new GLTFModel(loader.getGLTF("hero"), {
+const hero = new GLTFModel("hero", {
     scale, lit: true,
     toonBands: 3,            // shadow, mid-tone, lit
     outlineWidth: 3,         // world units (pixels)
@@ -1181,14 +1191,6 @@ const box = new Mesh(x, y, {
 - **"world" is the space the mesh is placed in**, its container's: for a mesh
   in `app.world` that is the world. Inside a moved container the texture
   follows the container.
-- **"object" measures in the geometry's own units.** A mesh fitted to its
-  `width` (the default for `vertices` and `model`) spans one unit, so
-  `uvScale` counts repeats across it; a glTF part (`normalize: false`) keeps
-  its authored units, usually metres.
-- **The base texture and the `alphaMap` are projected; a `normalMap` is not
-  applied** while a projection is on, since its detail follows the mesh's own
-  coordinates. The console says so once.
-- **It draws through the lit pipeline, lit or not**, because the blend needs
-  the surface's normals: an unlit
+- **"object" me
 
 … truncated, read the full file on GitHub

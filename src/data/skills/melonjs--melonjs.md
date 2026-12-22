@@ -76,8 +76,9 @@ it: a project outside the first list is better served by something else.
 
 A request usually names a kind of game, not a subsystem. Start from the row
 that matches, read those skills and no others, and open the example before
-writing code: each is a complete game or scene. (`melonjs-20-migration` lists
-the few stale calls some examples still carry.)
+writing code: each is a complete game or scene, and the create-melonjs MCP
+server's `read_example` reads it at the game's version. (`melonjs-20-migration`
+lists the few stale calls some examples still carry.)
 
 | the game | read | start from |
 |---|---|---|
@@ -134,7 +135,7 @@ what it is called here:
 | a rigid body, a collider, a trigger | a `body` built from a `bodyDef`, on the built-in world or an adapter | `melonjs-physics` |
 | a tile map | a Tiled map, an LDtk project or a Sprite Fusion map, loaded with `level.load` | `melonjs-tilemaps` |
 | the camera | `app.viewport`, a `Camera2d` or a `Camera3d` | `melonjs-camera-and-drawing`, `melonjs-3d` |
-| input actions | `input.bindKey`, then `input.isKeyPressed` | `melonjs-input` |
+| input actions, an axis, just pressed | `input.bindKey`, then `isKeyPressed`, `getAxis` / `getVector`, `isKeyJustPressed` | `melonjs-input` |
 | a material, a shader, a post-process | a `ShaderEffect`, attached with `addPostEffect` | `melonjs-effects-and-shaders` |
 | a particle system | `ParticleEmitter` | `melonjs-particles-and-trails` |
 | a prefab, an object pool | a class, recycled with `createPool` | `melonjs-performance` |
@@ -241,7 +242,7 @@ Tiled inflate plugin are *required* for their use cases, not merely convenient.
 | [`@melonjs/gamepad-plugin`](https://www.npmjs.com/package/@melonjs/gamepad-plugin) | On-screen touch controls for phones and tablets: sticks and buttons reported as a gamepad, so the game's `bindGamepad` bindings drive it; fixed or floating under the thumb, hidden until touched, tap to act. Use it rather than writing virtual controls. |
 | [`@melonjs/pathfinding-plugin`](https://www.npmjs.com/package/@melonjs/pathfinding-plugin) | Enemies or units that find their way: A* on a grid (square or isometric) built from a Tiled layer or the level's collision shapes, with per-cell costs, diagonals without corner cutting, smoothing, a search cap and a debug overlay. Use it rather than writing A* or a flood fill. |
 | [`@melonjs/capacitor-plugin`](https://www.npmjs.com/package/@melonjs/capacitor-plugin) | Wrapping a game as a native iOS/Android app: it bridges Capacitor's lifecycle — pause/resume, the hardware back button, orientation lock, splash screen. |
-| [`create-melonjs`](https://www.npmjs.com/package/create-melonjs) | Scaffolding a new project — start here rather than assembling a build by hand. |
+| [`create-melonjs`](https://www.npmjs.com/package/create-melonjs) | Scaffolding a new project, 2D or 3D (`--3d`) — start here rather than assembling a build by hand. `add <plugin>` installs and registers the plugins above in a game, and `create-melonjs mcp` is an MCP server whose tools search and read these guides, read the examples and look up the API of the installed version, check a game for the mistakes listed in their symptom tables, deprecated calls included, and run the game with the inspector's tools to look at it. |
 
 Plugins are registered **after** `init()`, into a global registry:
 
@@ -326,6 +327,10 @@ check for:
 - **A character on a 3D level:** the built-in physics, a `Capsule3d` on a
   `TriangleMesh3d` made with `fromMesh`, and `isGrounded()`, rather than a
   hand-written ground check or a ray under the feet.
+- **Reading the controls and turning a model:** `input.getVector` and
+  `isKeyJustPressed` rather than subtracting two `isKeyPressed` or tracking the
+  last frame's keys, `bindGamepad("any", …)` rather than a loop over slots, and
+  `lookAt`, `yaw` and `math.lerpAngle` rather than an angle kept by hand.
 - **Physics and controls:** a rigid-body adapter (planck, matter or Rapier,
   switched at run time with `world.setAdapter()`, or Rapier 3D for a
   `Camera3d` game) rather than a hand-written solver, `@melonjs/gamepad-plugin` rather than hand-made touch sticks, and
