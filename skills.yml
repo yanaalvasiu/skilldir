@@ -2779,3 +2779,33 @@
 - repo: heshengtao/super-agent-party
   path: skills/officeCLI
   domain: Documents
+- repo: nikolai-vysotskyi/trace-mcp
+  path: integrations/bb/skills/trace-mcp
+  domain: Other
+- repo: nikolai-vysotskyi/trace-mcp
+  path: skills/trace-mcp-codemod
+  domain: Other
+- repo: nikolai-vysotskyi/trace-mcp
+  path: skills/trace-mcp-pre-commit
+  domain: Other
+- repo: nikolai-vysotskyi/trace-mcp
+  path: skills/trace-mcp-refactoring
+  domain: Other
+- repo: emilkowalski/skills
+  path: skills/choreograph
+  domain: Design
+- repo: emilkowalski/skills
+  path: skills/find-animation-opportunities
+  domain: Design
+- repo: emilkowalski/skills
+  path: skills/fix-layout-shift
+  domain: Design
+- repo: emilkowalski/skills
+  path: skills/gestures
+  domain: Design
+- repo: emilkowalski/skills
+  path: skills/improve-animations
+  domain: Design
+- repo: wshobson/agents
+  path: plugins/agent-teams/skills/team-composition-patterns
+  domain: Agents
