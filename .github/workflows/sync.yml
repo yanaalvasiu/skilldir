@@ -19,7 +19,7 @@ jobs:
         run: |
           git config user.name "sync-bot"
           git config user.email "sync-bot@users.noreply.github.com"
-          git add src/data
+          git add src/data skills.yml
           git diff --cached --quiet || (git commit -m "chore: sync skills" && git push)
       # Rebuild + deploy in the same run so the site (and category order) always
       # matches the data just synced, instead of relying on a push-triggered rebuild.
