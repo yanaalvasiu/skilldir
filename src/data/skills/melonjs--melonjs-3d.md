@@ -1,6 +1,6 @@
 ---
 name: melonjs-3d
-description: "Use this skill for anything 3D or 2.5D in melonJS — Camera3d, Mesh, InstancedMesh, Sprite3d billboards, Light3d, ground shadows, glTF scenes, and depth sorting. Covers the Y-down/+Z-forward convention, the cameraClass opt-in, a sky and reflections, orthographic projection, clip planes, tiling or scrolling textures, and the Canvas fallback's limits. Triggers on: Camera3d, toon, cel shading, outlineWidth, outlineMode, rimLight, isometric, orthoHeight, projection, Trail3d, billboard, glTF, glb, 3D, 2.5D, depth, cameraClass, fov, setClipPlanes, setFog, fog, heightFalloff, transparent, blendMode, overlay, z-fighting, castGroundShadow, shadowGroundPoint, lit, emissive, specular, shininess, normalMap, setSky, metallic, roughness, alphaCutoff, uvScale, uvMapping, triplanar, depthTest, vertexColors, worldToScreen, screenToRay, screenToWorld, pick, pickable, intersectRay, followOffset, setBasis, getBasis, lookAt, orbit, up vector, slerp, physics, rapier3d, Capsule3d, TriangleMesh3d."
+description: "Use this skill for anything 3D or 2.5D in melonJS — Camera3d, Mesh, InstancedMesh, Sprite3d billboards, Light3d, ground shadows, glTF scenes, and depth sorting. Covers the Y-down/+Z-forward convention, the cameraClass opt-in, a sky and reflections, orthographic projection, clip planes, tiling or scrolling textures, and the Canvas fallback's limits. Triggers on: Camera3d, toon, cel shading, outlineWidth, outlineMode, rimLight, isometric, orthoHeight, projection, Trail3d, billboard, glTF, glb, 3D, 2.5D, depth, cameraClass, fov, setClipPlanes, setFog, fog, heightFalloff, transparent, blendMode, overlay, z-fighting, castGroundShadow, shadowGroundPoint, lit, emissive, specular, shininess, normalMap, setSky, metallic, roughness, alphaCutoff, uvScale, uvMapping, triplanar, depthTest, vertexColors, worldToScreen, screenToRay, screenToWorld, pick, pickable, intersectRay, followOffset, followRotation, setBasis, getBasis, lookAt, orbit, up vector, slerp, physics, rapier3d, Box3d, box or floor without a model."
 license: MIT
 ---
 
@@ -203,12 +203,33 @@ class GameStage extends Stage {
   `camera.worldToScreen(point, out?)`: it takes a `Vector3d`, applies the
   projection and returns a `Vector2d` in the camera's pixels (y down), or
   `null` behind the camera. See `melonjs-camera-and-drawing`.
-- **`follow()` tracks exactly.** Under a `Camera3d` the camera sits at the
-  target's position plus `followOffset` (world space, set with
-  `camera.setFollowOffset(x, y, z)`) every frame. The 2D follow's axis,
-  deadzone and damping are not applied. For a damped chase camera, leave the
-  target unset and move the camera yourself (`math.damp`, or `slerp` below for
-  its facing).
+- **`follow()` keeps the camera at an offset.** Under a `Camera3d` the camera
+  sits at the target's position plus `followOffset`, in world space. Set the
+  offset first, then follow, with a damping under 1 to trail behind the target
+  (20.24; before that a `Camera3d` ignored it), and aim the camera once:
+
+  ```js
+  camera.setFollowOffset(0, -600, -400);
+  camera.follow(car, camera.AXIS.BOTH, 0.1);  // 0.1 soft, 0.5 snappy, 1 exact
+  camera.pitch = -0.98;
+  ```
+
+  The 2D follow's axis and deadzone are not applied.
+- **For a camera that stays behind its target, set `followRotation`** (20.24).
+  `followOffset` and the camera's `yaw` then turn with the target, on a circle
+  round it, so that left is left whichever way it drives:
+
+  ```js
+  camera.setFollowOffset(0, -300, -500);  // above it and behind it
+  camera.followRotation = true;           // before follow(), so it starts there
+  camera.rotationDamping = 0.08;          // 1 turns with it, 0 holds still
+  camera.follow(car, camera.AXIS.BOTH, 0.2);
+  camera.pitch = -0.6;                    // yours to set, as is the roll
+  ```
+
+  `lookAt` is no substitute: it aims the camera and leaves it where it is. It
+  goes behind the target's front as `yaw` has it; only its turn about the
+  vertical counts, so a car that tips over does not tip the view.
 
 ## Orbiting a point: `orbit`
 
@@ -930,10 +951,11 @@ difference between a hundred trees and a hundred thousand. glTF scenes using
 with a count:
 
 ```js
-const trees = new InstancedMesh(0, 0, { ...treeGeometry, instanceCount: 400 });
+const trees = new InstancedMesh(0, 0, { model: "tree", scale, lit: true, instanceCount: 400 });
 const at = new Matrix3d();               // one scratch, reused
 for (let i = 0; i < trees.instanceCount; i++) {
-    at.identity().translate(x, y, z);
+    // in the space of the model: its units, Y up, and a glTF's Z reversed
+    at.identity().translate(x / scale, -y / scale, -z / scale);
     trees.setInstance(i, at);
 }
 world.addChild(trees, 0);
@@ -967,6 +989,30 @@ Plain meshes of one model already share their draws (see above), so what
 `InstancedMesh` saves on top is the per-object cost: one scene-graph object
 instead of thousands. Reach for it when the count is in the tens of thousands,
 or when the objects are pure scenery and it costs nothing to.
+
+## A box, a ball or a floor without a model
+
+`shape` draws a `Box3d`, a `Sphere` or a `Capsule3d` (20.24), the shapes a body
+is made of, so a prop can be drawn as what it collides with:
+
+```js
+const box = new Box3d(0, 0, 0, 200, 40, 200); // centre, then width, height, depth
+const platform = new Mesh(x, y, { shape: box, texture: "planks", lit: true });
+platform.bodyDef = { type: "static", shapes: [box] };
+
+// a floor: a box of no height is one flat face, turned up
+const floor = new Mesh(0, 0, {
+    shape: new Box3d(0, 0, 0, 4000, 0, 4000),
+    texture: "checker", uvScale: 4000 / 64, lit: true,
+});
+
+const ball = new Mesh(x, y, { shape: new Sphere(0, 0, 0, 24), lit: true });
+```
+
+It is drawn at the shape's own size and place, in pixels, with normals and
+texture coordinates: once over each face of a box, once round a ball. `scale`
+is not needed, and `texture` is optional: without one it is white, for `tint`.
+A shape and a `model` together is an error.
 
 ## Normals are generated for you
 
@@ -1075,7 +1121,7 @@ or later.
 // a 2048 × 2048 floor with a 64 px stone texture, one stone every 64 units,
 // with no subdivided plane to build
 const floor = new Mesh(0, 0, {
-    model: "plane", texture: "stone", width: 2048, height: 2048,
+    shape: new Box3d(0, 0, 0, 2048, 0, 2048), texture: "stone",
     uvScale: 2048 / 64,
 });
 
@@ -1158,39 +1204,6 @@ mesh's texture coordinates, and blends the three by the surface's normal
 // a blockout level: every box tiles its planks at one plank per 64 units,
 // whatever its size, with no texture coordinates to compute
 const box = new Mesh(x, y, {
-    model: "cube", texture: "planks", width: w, height: h,
-    uvMapping: "world",
-    uvScale: 1 / 64,
-});
-```
-
-| `uvMapping` | the texture | for |
-|---|---|---|
-| `"uv"` (default) | follows the mesh's own texture coordinates | everything authored |
-| `"world"` | is projected along the world's axes: it stays put as the mesh moves, and every surface shows the same density whatever its size | blockouts made of scaled boxes, terrain whose coordinates stretch on steep slopes, generated geometry with none |
-| `"object"` | is projected along the mesh's own axes: it moves and turns with the mesh | a moving platform that carries its texture along |
-
-- **`uvScale` counts repeats per unit**: `x` along both horizontal axes (x and
-  z), `y` along the vertical, so `uvScale: 1 / 64` is one repeat every 64
-  units, and `[1 / 64, 1 / 32]` stretches the texture twice as tall on the
-  walls. `uvOffset` and `uvRotation` still apply after it; `uvPivot` is then
-  measured in repeats. The texture repeats unless `textureRepeat` says
-  otherwise.
-- **`uvBlendSharpness`** (default 1) sets how sharply the projections blend
-  where the surface turns: each weighs `|normal|` to that power. A box's faces
-  are flat, so it changes nothing there; on rounded terrain, 4 to 8 keeps the
-  cliffs and the ground apart with a harder seam, 0 blends all three evenly.
-- **An unknown `uvMapping`** (`"World"`, `"triplanar"`) draws with `"uv"`, set
-  up front or later, and the console names it once.
-- **Each face reads the right way round from outside.** Walls stand upright
-  (the image's top is up), and a floor reads with the image's top away from a
-  camera looking along +z.
-- **Needs a `Camera3d`.** Under a 2D camera the mesh's vertices are already on
-  the screen, so it uses its own coordinates there; when the app's camera is
-  2D the console says so once.
-- **"world" is the space the mesh is placed in**, its container's: for a mesh
-  in `app.world` that is the world. Inside a moved container the texture
-  follows the container.
-- **"object" me
+ 
 
 … truncated, read the full file on GitHub

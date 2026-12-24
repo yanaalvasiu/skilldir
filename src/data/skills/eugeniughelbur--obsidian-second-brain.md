@@ -223,7 +223,7 @@ The vault should never contain two pages that disagree without knowing they disa
 - Resolve them: rewrite the outdated page, preserve history
 - Document them: create an explicit conflict page marked as an open question
 
-Use `/obsidian-reconcile` for vault-wide truth maintenance.
+Use `/obsidian-reconcile` for vault-wide truth maintenance, or `/obsidian-reconcile --report-only` to list the contradictions without changing a note.
 
 ### Proactive save reminders
 Unsaved conversations are lost knowledge. Claude should proactively remind the user to save:
@@ -669,9 +669,11 @@ Steps: run the check, show a short summary, ask once. Take a vault checkpoint (`
 
 ---
 
-### `/obsidian-reconcile`
+### `/obsidian-reconcile [--report-only] [topic]`
 
 **Finds and resolves contradictions across the vault.**
+
+With `--report-only`, or when the user asks to only report, find and prove the contradictions, print them with both quotes and the fix a normal run would make, and write nothing to the vault: no rewrite, conflict note, index, log, daily note or checkpoint. Full rules in `commands/obsidian-reconcile.md`.
 
 Steps:
 1. Read `index.md` to understand the full vault landscape (when it is over about 20 KB, search first and read only the sections this step needs)
@@ -791,10 +793,6 @@ Directories use the same workflow in bounded sequential batches: `/obsidian-inge
 
 In the First-Brain variant, read the selected local source in place, preserve its bytes and path, and record its vault-relative `source_path` in the raw capture. Derived and ancillary writes follow the manual's routes; conflicts involving human originals are recorded in the derived layer. Sensitive-content rules and the current rewrite policy still apply.
 
-Word/OpenDocument text files (`.docx`, `.doc`, `.odt`) follow the same local-source rules as other files. Use `scripts/document_to_pdf.py` to convert the selected in-vault document to a temporary PDF, then use the existing PDF reading step. Requires Python 3.10+ and LibreOffice 26.2+ (`soffice` on PATH or `--soffice`). Comments and revision markup are excluded. The original remains the source under the existing provenance rules. See the command for invocation and cleanup.
-
-Steps:
-1. Accept a URL, file path, or pasted text as the source
-2. Classify the source type before full read: article, PDF
+Word/OpenDocument text files (`.docx`, `.doc`, `.odt`) follow the same local-source rules as other files. Use `scripts/document_to_pdf.py` to convert the selected in-vault documen
 
 … truncated, read the full file on GitHub
