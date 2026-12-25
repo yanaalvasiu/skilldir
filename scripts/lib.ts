@@ -15,7 +15,7 @@ const KEYWORDS: Partial<Record<Domain, string>> = {
   Data: 'data\\b|dataset|sql\\b|database|analytics|spreadsheet|etl|warehouse|parquet|excel',
   Marketing: 'marketing|seo\\b|linkedin|social media|campaign|ads?\\b|audience|backlink|keyword|pricing|outreach|competitor',
   Business: 'business|founder|startup|sales|financ|invoice|trading|trader|stock|budget|crm\\b|legal|contract review|meeting|hiring|investor|revenue|product manag|okrs?\\b',
-  Documents: 'document|docx?\\b|pdf|markdown|writing|write\\b|prose|article|blog|paper|novel|obsidian|wiki|notes?\\b',
+  Documents: 'document|docx?\\b|pdf|markdown|writing|write\\b|prose|article|blog|paper|novel|obsidian|wiki|notes?\\b|humaniz',
   Research: 'research|analysis|literature|scientific|clinical|protein|molecul|experiment|hypothes|investigat',
   Automation: 'automat|workflow|schedule|calendar|email|inbox|cron|pipeline',
   Agents: 'agents?\\b|subagent|skills?\\b|prompt|llm|memory|context|mcp|claude|codex',
