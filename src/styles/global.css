@@ -245,3 +245,9 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .search:focus ~ .key, .search:not(:placeholder-shown) ~ .key { display: none; }
 @media (hover: none) { .key { display: none; } }
 .search { padding-right: 62px; }
+
+/* 404 */
+.lost h1 span { color: var(--muted); }
+.lost .card code { white-space: pre-wrap; }
+.lost .card b { color: var(--accent); font-weight: 500; }
+.lost .btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; }

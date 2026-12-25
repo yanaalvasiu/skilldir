@@ -1,10 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import FileQuestion from '@lucide/astro/icons/file-question-mark';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 ---
 <Base title="Not found · skilldir">
-  <main class="wrap detail">
-    <h1>Not found</h1>
-    <p class="lead">This page does not exist. The skill may have been removed.</p>
-    <a class="links-a" href="/">All skills</a>
+  <main class="wrap detail dom lost" style="--h:40">
+    <div class="glow"></div>
+    <div class="hd">
+      <span class="tile"><FileQuestion size={20} /></span>
+      <div>
+        <h1>404. <span>Skill not found.</span></h1>
+        <div class="meta">This page moved, was removed, or never existed.</div>
+      </div>
+    </div>
+
+    <h2 class="sec">SKILL.md</h2>
+    <div class="card">
+      <code>---
+name: <b id="lost">page-not-found</b>
+description: Use when a link leads nowhere.
+---
+
+1. Don't panic.
+2. Go back to the list.
+3. Pick a skill that exists.</code>
+    </div>
+
+    <a class="btn" href="/#browse">Browse skills <ArrowRight size={14} /></a>
   </main>
+  <script is:inline>
+    const last = location.pathname.split('/').filter(Boolean).pop();
+    if (last) document.getElementById('lost').textContent = last;
+  </script>
 </Base>
