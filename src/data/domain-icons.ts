@@ -10,11 +10,15 @@ import FileText from '@lucide/astro/icons/file-text';
 import FlaskConical from '@lucide/astro/icons/flask-conical';
 import Zap from '@lucide/astro/icons/zap';
 import Shapes from '@lucide/astro/icons/shapes';
+import Code from '@lucide/astro/icons/code';
+import Clapperboard from '@lucide/astro/icons/clapperboard';
+import Lock from '@lucide/astro/icons/lock';
 import type { Domain } from './domains';
 
 export const ICONS: Record<Domain, any> = {
   Design: Palette, Frontend: Monitor, Backend: Server, Mobile: Smartphone, DevOps: Cloud, Data: Database,
   Agents: Bot, Marketing: Megaphone, Documents: FileText, Research: FlaskConical, Automation: Zap, Other: Shapes,
+  Coding: Code, Media: Clapperboard, Security: Lock,
 };
 
 import CodeXml from '@lucide/astro/icons/code-xml';

@@ -1,44 +1,58 @@
 # Hand-curated MCP servers. `category`: Dev, Browser, Docs, Data, Cloud, Design, Productivity, Search, Security, Other
-# Optional: `name`, `description` to override the GitHub values.
+# Optional: `name`, `description` to override the GitHub values. `config` is the install entry,
+# copied from the server's README (never guess it); without one the page links to the README.
 - repo: modelcontextprotocol/servers
   category: Dev
   name: reference-servers
 - repo: github/github-mcp-server
   category: Dev
+  config: { type: http, url: https://api.githubcopilot.com/mcp/ }
 - repo: oraios/serena
   category: Dev
 - repo: getsentry/sentry-mcp
   category: Dev
+  config: { type: http, url: https://mcp.sentry.dev/mcp }
 - repo: DeusData/codebase-memory-mcp
   category: Dev
+  config: { command: npx, args: [-y, codebase-memory-mcp] }
 - repo: mksglu/context-mode
   category: Dev
 - repo: microsoft/playwright-mcp
   category: Browser
+  config: { command: npx, args: ['@playwright/mcp@latest'] }
 - repo: ChromeDevTools/chrome-devtools-mcp
   category: Browser
+  config: { command: npx, args: [-y, chrome-devtools-mcp@latest] }
 - repo: D4Vinci/Scrapling
   category: Browser
 - repo: upstash/context7
   category: Docs
+  config: { type: http, url: https://mcp.context7.com/mcp, headers: { Authorization: Bearer YOUR_API_KEY } }
 - repo: supabase-community/supabase-mcp
   category: Data
+  config: { type: http, url: https://mcp.supabase.com/mcp }
 - repo: stripe/agent-toolkit
   category: Data
+  config: { type: http, url: https://mcp.stripe.com }
 - repo: cloudflare/mcp-server-cloudflare
   category: Cloud
+  config: { type: http, url: https://mcp.cloudflare.com/mcp }
 - repo: awslabs/mcp
   category: Cloud
 - repo: hashicorp/terraform-mcp-server
   category: Cloud
+  config: { command: docker, args: [run, -i, --rm, hashicorp/terraform-mcp-server:1.5.0] }
 - repo: GLips/Figma-Context-MCP
   category: Design
+  config: { command: npx, args: [-y, figma-developer-mcp, --stdio], env: { FIGMA_API_KEY: YOUR-KEY } }
 - repo: czlonkowski/n8n-mcp
   category: Productivity
 - repo: makenotion/notion-mcp-server
   category: Productivity
+  config: { command: npx, args: [-y, '@notionhq/notion-mcp-server'], env: { NOTION_TOKEN: ntn_YOUR_TOKEN } }
 - repo: mendableai/firecrawl-mcp-server
   category: Search
+  config: { command: npx, args: [-y, firecrawl-mcp@latest], env: { FIRECRAWL_API_KEY: fc-YOUR_API_KEY } }
 - repo: morluto/rea
   category: Security
   name: REA
