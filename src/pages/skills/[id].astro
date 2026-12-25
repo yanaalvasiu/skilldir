@@ -21,12 +21,15 @@ const { s } = Astro.props;
 const Icon = ICONS[s.domain];
 const dir = s.rawUrl.split('/HEAD/')[1].replace(/SKILL\.md$/, '').replace(/\/$/, '');
 const ghUrl = `https://github.com/${s.repo}${dir ? `/tree/HEAD/${dir}` : ''}`;
-const hasZip = existsSync(`public/dl/${s.id}.zip`);
+// 'partial' is written by the sync; an index without it is treated as partial
+const hasZip = (s as { partial?: boolean }).partial === false && existsSync(`public/dl/${s.id}.zip`);
 const md = bodies[`../../data/skills/${s.id}.md`] ?? '';
-const manual = `mkdir -p .claude/skills/${s.name} && curl -fsSL ${s.rawUrl} -o .claude/skills/${s.name}/SKILL.md`;
+const manual = hasZip
+  ? `mkdir -p .claude/skills && curl -fsSL ${new URL(`/dl/${s.id}.zip`, Astro.site)} -o .claude/skills/${s.id}.zip && unzip -o .claude/skills/${s.id}.zip -d .claude/skills && rm .claude/skills/${s.id}.zip`
+  : `mkdir -p .claude/skills/${s.name} && curl -fsSL ${s.rawUrl} -o .claude/skills/${s.name}/SKILL.md`;
 const cmds = [
   { label: 'CLI', cmd: s.installCmd },
-  { label: 'Manual', cmd: manual },
+  { label: hasZip ? 'Manual' : 'SKILL.md only', cmd: manual },
 ];
 const ld = {
   '@context': 'https://schema.org',

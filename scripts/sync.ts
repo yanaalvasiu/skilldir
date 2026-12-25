@@ -224,11 +224,13 @@ mkdirSync('public/dl', { recursive: true });
 const MAX_FILES = 150, MAX_FILE = 1_000_000, MAX_TOTAL = 3_000_000;
 const blocked = new Map<string, string>(); // skill id -> reason
 const incomplete = new Set<string>(); // ids we could not scan in full
+const linked = new Set<string>(); // zip leaves out symlinks and submodules
 const deps = new Map<string, Pkg[]>();
 async function buildZip(j: (typeof zipJobs)[number]) {
   const prefix = j.path ? `${j.path}/` : '';
   const files: Record<string, Uint8Array> = { [`${j.name}/SKILL.md`]: strToU8(j.text) };
   const all = await tree(j.repo);
+  if (all?.some((t) => (t.mode === '120000' || t.type === 'commit') && t.path.startsWith(prefix))) linked.add(j.id);
   const folder = (all ?? []).filter((t) => t.type === 'blob' && t.mode !== '120000' && t.path.startsWith(prefix) && t.path !== `${prefix}SKILL.md`);
   const entries = folder.filter((t) => t.size <= MAX_FILE);
   if (!all || !j.complete || entries.length < folder.length) incomplete.add(j.id);
@@ -285,7 +287,8 @@ if (noticedNow.length) appendFileSync(seenPath, noticedNow.join('\n') + '\n');
 console.log(`discovery: added ${added.length}, rejected ${found.length - added.length - held.size}`);
 
 skills.sort((a, b) => b.rankScore - a.rankScore);
-writeFileSync('src/data/skills-index.json', JSON.stringify(skills, null, 2));
+// partial = our zip lacks some of the skill's files, so the page must not offer it as the folder
+writeFileSync('src/data/skills-index.json', JSON.stringify(skills.map((x) => ({ ...x, partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
 
 // ---------- mcp ----------
 const mcpEntries = z.array(McpEntry).parse(parse(readFileSync('mcp.yml', 'utf8')));
