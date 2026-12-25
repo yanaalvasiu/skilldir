@@ -9,7 +9,7 @@ import { zipSync, strToU8 } from 'fflate';
 import { z } from 'zod';
 import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
 import { scanFile, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
-import { classify, isScript, pruneHistory } from './lib';
+import { adopt, classify, isScript, pruneHistory } from './lib';
 
 const repoRe = /^[\w.-]+\/[\w.-]+$/;
 // Paths come from third-party repos and end up in GraphQL queries and copy-paste shell commands.
@@ -201,6 +201,12 @@ const skillRepos = await fetchRepos(
   })),
 );
 
+// when each skill was first listed; "newly listed" is built from this
+const indexPath = 'src/data/skills-index.json';
+const listedAt = new Map<string, string>(
+  (existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : []).map((x: any) => [x.id, x.addedAt]),
+);
+
 const skills = [];
 const zipJobs: { id: string; name: string; repo: string; path: string; text: string; entry: z.infer<typeof SkillEntry>; complete: boolean }[] = [];
 const seen = new Set<string>();
@@ -223,11 +229,14 @@ for (const [i, e] of skillEntries.entries()) {
   // keep the full SKILL.md (capped) so skill pages can preview it before install
   writeFileSync(`src/data/skills/${id}.md`, text.length > MAX_MD ? `${text.slice(0, MAX_MD)}\n\n… truncated, read the full file on GitHub` : text);
   zipJobs.push({ id, name: front.data.name, repo: e.repo, path: e.path, text, entry: e, complete: !r.md.isTruncated });
-  const starsDelta7d = delta(id, r.stargazerCount);
+  // read before the old per-skill history is folded into the repo's
+  const addedAt = listedAt.get(id) ?? Object.keys(history[id] ?? {}).sort()[0] ?? today;
+  adopt(history, id, e.repo);
+  const starsDelta7d = delta(e.repo, r.stargazerCount);
   const p = e.path ? `${e.path}/` : '';
   skills.push({
     id, repo: e.repo, name: front.data.name, description: front.data.description,
-    path: e.path, sha: shas.get(e.repo) ?? null,
+    path: e.path, sha: shas.get(e.repo) ?? null, addedAt,
     domain: e.domain === 'Other' ? classify(front.data.name, front.data.description) : e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, hasScripts: !!r.sc, compatibility: front.data.compatibility ?? null,
     rawUrl: `https://raw.githubusercontent.com/${e.repo}/${ref(e.repo)}/${p}SKILL.md`,
@@ -309,7 +318,7 @@ console.log(`discovery: added ${added.length}, rejected ${found.length - added.l
 
 skills.sort((a, b) => b.rankScore - a.rankScore);
 // partial = our zip lacks some of the skill's files, so the page must not offer it as the folder
-writeFileSync('src/data/skills-index.json', JSON.stringify(skills.map((x) => ({ ...x, hasScripts: x.hasScripts || scripted.has(x.id), partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
+writeFileSync(indexPath, JSON.stringify(skills.map((x) => ({ ...x, hasScripts: x.hasScripts || scripted.has(x.id), partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
 
 // ---------- mcp ----------
 const mcpEntries = z.array(McpEntry).parse(parse(readFileSync('mcp.yml', 'utf8')));
@@ -346,7 +355,8 @@ for (const [i, e] of mcpEntries.entries()) {
   const why = scanFile(Buffer.from(r.readme?.text ?? '')) ?? (hit && `uses malicious package ${pkgKey(hit)}`);
   if (why) { console.log(`::warning::blocked MCP ${e.repo}: ${why}`); continue; }
   const id = e.repo.replace('/', '--');
-  const starsDelta7d = delta(`mcp:${id}`, r.stargazerCount);
+  adopt(history, `mcp:${id}`, e.repo);
+  const starsDelta7d = delta(e.repo, r.stargazerCount);
   mcp.push({
     id, repo: e.repo, name: e.name ?? r.name, description: e.description ?? r.description ?? '',
     category: e.category, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,

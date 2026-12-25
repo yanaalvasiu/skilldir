@@ -32,6 +32,13 @@ export function classify(name: string, description: string): Domain {
 export const isScript = (t: { path: string; mode: string }) =>
   t.mode === '100755' || /\.(sh|bash|zsh|py|rb|pl|js|mjs|cjs|ts|ps1|bat|cmd)$/i.test(t.path);
 
+/** Moves an old history key onto a repo key. Stars belong to the repo, so siblings share one history. */
+export function adopt(history: Record<string, Record<string, number>>, from: string, repo: string) {
+  if (!history[from]) return;
+  history[repo] = { ...history[from], ...history[repo] };
+  delete history[from];
+}
+
 /** Drops star snapshots older than `days`; the 7-day delta never needs more. */
 export function pruneHistory(history: Record<string, Record<string, number>>, today: string, days = 14) {
   const oldest = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);

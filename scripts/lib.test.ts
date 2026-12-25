@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, isScript, pruneHistory } from './lib';
+import { adopt, classify, isScript, pruneHistory } from './lib';
 import { spread, markHot, order, type Item } from '../src/lib/rank';
 
 test('classify needs a clear winner', () => {
@@ -34,4 +34,11 @@ test('spread allows two rows per repo on each page and loses nothing', () => {
 test('markHot flames only the fastest growing repos', () => {
   const list = Array.from({ length: 20 }, (_, i) => item(`r${i}`, 1, i));
   assert.deepEqual(markHot(list).filter((i) => i.hot).map((i) => i.repo), ['r19']);
+});
+
+test('adopt folds old keys into one history per repo', () => {
+  const h: Record<string, Record<string, number>> = { 'o--a': { d1: 1 }, 'o/r': { d2: 2 } };
+  adopt(h, 'o--a', 'o/r');
+  adopt(h, 'missing', 'o/r');
+  assert.deepEqual(h, { 'o/r': { d1: 1, d2: 2 } });
 });
