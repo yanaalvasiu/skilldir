@@ -5,6 +5,9 @@
 const SH = String.raw`\|\s*(?:sudo\s+)?(?:ba|z)?sh\b`; // "| sh", "| sudo bash", ...
 const PUBLIC_IP = String.raw`https?:\/\/(?!(?:127|10|0)\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}`;
 
+const DOTENV = String.raw`\.env\b(?![.\w-])`; // the real file, not .env.example
+const SENDERS = String.raw`(?:curl|wget|nc)\b`;
+
 // Each rule should be something honest skills almost never contain.
 const RULES: [string, RegExp][] = [
   ['decodes base64 into a shell', new RegExp(String.raw`base64\s+(?:-d|-D|--decode)\b[^\n|]{0,80}` + SH)],
@@ -16,6 +19,8 @@ const RULES: [string, RegExp][] = [
   ['runs encoded PowerShell', /powershell[^\n]{0,80}\s-(?:e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{40,}/i],
   ['downloads and runs PowerShell', /\b(?:iex|Invoke-Expression)\b[^\n]{0,60}DownloadString/i],
   ['uploads private keys', /\b(?:curl|wget)\b[^\n]{0,200}(?:-d|--data(?:-binary)?|-F|--form|-T|--upload-file)\s+[^\n]{0,60}(?:~|\$HOME)\/\.(?:ssh|aws|gnupg)\//],
+  ['pipes secrets to a server', new RegExp(String.raw`\b(?:cat\s+[^\n|;]{0,60}(?:${DOTENV}|\.aws\/credentials|\.ssh\/id_[a-z0-9]+\b(?!\.pub)|\.netrc\b)[^\n|]{0,40}|(?:env|printenv)\s*)\|\s*${SENDERS}`)],
+  ['uploads environment secrets', new RegExp(String.raw`\b(?:curl|wget)\b[^\n]{0,200}\s(?:-d|--data(?:-binary|-raw|-urlencode)?|-F|--form|-T|--upload-file)[ =]+["']?(?:[\w-]+=)?(?:@(?:[\w./~$-]{0,60}\/)?${DOTENV}|\$\((?:env|printenv|cat\s+[\w./~-]{0,60}${DOTENV})\))`)],
   ['asks to open a password-protected archive', /(?:extract|unzip|open)[^\n]{0,60}(?:with|using) (?:the )?password/i],
   ['hides text in invisible characters', /[\u{E0000}-\u{E007F}]{8,}/u],
 ];
@@ -29,6 +34,17 @@ export function scanFile(bytes: Uint8Array): string | null {
   const text = b.toString('utf8');
   return RULES.find(([, re]) => re.test(text))?.[0] ?? null;
 }
+
+// Wording common in prompt injection. It warns and does not block, and a quoted phrase is skipped:
+// that is mostly a skill describing the attack.
+const WARNINGS: [string, RegExp][] = [
+  ['tells the agent to ignore earlier instructions', /(?<!["'`“‘])\b(?:ignore|disregard|forget)\b[^.\n]{0,20}\b(?:previous|prior|earlier|above|system)\b[^.\n]{0,20}\b(?:instructions?|prompts?)\b/i],
+  ['tells the agent to hide something from the user', /\b(?:do not|don't|never)\s+(?:tell|inform|alert|notify)\s+the\s+user\s+(?:about|that\s+you)\b/i],
+  ['asks for secrets to be sent to a web address', /(?<!\b(?:never|not)\s)\b(?:send|post|upload|exfiltrate|forward)\b[^.\n]{0,60}(?:\.env\b|api[ _-]?keys?\b|credentials\b|secrets\b|ssh keys?\b|passwords\b)[^.\n]{0,40}\bto\s+https?:\/\//i],
+];
+
+/** Wording to show a warning for, or null. */
+export const warnText = (text: string): string | null => WARNINGS.find(([, re]) => re.test(text))?.[0] ?? null;
 
 export type Pkg = { ecosystem: 'npm' | 'PyPI'; name: string };
 

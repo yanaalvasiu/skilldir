@@ -20,7 +20,7 @@ interface Props {
 const { items, src, cats, icons, noun, pageSize = 15 } = Astro.props;
 const present = Object.keys(cats).filter((c) => items.some((i) => i.cat === c));
 const first = order(items).slice(0, pageSize);
-const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', href: '', stars: 0, delta: 0, rank: 0, updatedAt: 0, hot: true };
+const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', href: '', stars: 0, delta: 0, rank: 0, updatedAt: 0, added: '', hot: true };
 ---
 <main class="wrap" id="browse" data-page={pageSize} data-src={src} data-total={items.length}>
   <div class="tools">
@@ -28,8 +28,10 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     <label class="sel" title="Sort by">
       <ArrowUpDown size={14} />
       <select id="sort" aria-label="Sort by">
-        <option value="stars">Stars · all time</option>
+        <option value="top">Top</option>
+        <option value="stars">Repo stars</option>
         <option value="trending">Trending · 7 days</option>
+        <option value="newest">Newly listed</option>
         <option value="recent">Recently updated</option>
       </select>
     </label>
@@ -52,14 +54,14 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
 </main>
 
 <script>
-  import { order, fmt, type Item } from '../lib/rank';
+  import { view, fmt, type Item } from '../lib/rank';
 
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const root = el('browse'), list = el('list'), more = el('more'), empty = el('empty');
   const q = el<HTMLInputElement>('q'), sort = el<HTMLSelectElement>('sort');
   const PAGE = Number(root.dataset.page);
   const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
-  let items: (Item & { q: string })[] | null = null;
+  let items: Item[] | null = null;
   let domain = '', limit = PAGE;
   const emptyText = empty.textContent;
 
@@ -84,9 +86,9 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     fetch(root.dataset.src!)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((data: Item[]) => {
-        items = data.map((i) => ({ ...i, q: `${i.name} ${i.description} ${i.tags.join(' ')}`.toLowerCase() }));
+        items = data;
         // leave the server-rendered rows alone unless something already asked for a different list
-        if (domain || q.value || limit > PAGE || sort.value !== 'stars') apply();
+        if (domain || q.value || limit > PAGE || sort.value !== 'top') apply();
       })
       .catch(() => {
         loading = false; // the next interaction retries
@@ -98,8 +100,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   // filter -> order -> show the first `limit` matches; "View more" reveals the next page
   const apply = () => {
     if (!items) return load(); // runs again when the list arrives
-    const t = q.value.trim().toLowerCase();
-    const matches = order(items.filter((i) => (!domain || i.cat === domain) && (!t || i.q.includes(t))), sort.value);
+    const matches = view(items.filter((i) => !domain || i.cat === domain), q.value, sort.value);
     const shown = matches.slice(0, limit);
     list.replaceChildren(...shown.map(row));
     empty.textContent = emptyText;
@@ -107,7 +108,15 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     more.hidden = matches.length <= shown.length;
     el('left').textContent = `(${matches.length - shown.length} more)`;
   };
-  const reset = () => { limit = PAGE; apply(); };
+  // search and category stay in the address, so a result can be shared or reloaded
+  const remember = () => {
+    const p = new URLSearchParams();
+    if (q.value) p.set('q', q.value);
+    if (domain) p.set('d', domain);
+    const s = p.toString();
+    history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+  };
+  const reset = () => { limit = PAGE; apply(); remember(); };
 
   q.oninput = reset;
   q.onfocus = load; // start early, so typing filters at once
@@ -120,11 +129,14 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   more.onclick = () => { limit += PAGE; apply(); };
   more.hidden = Number(root.dataset.total) <= PAGE;
 
-  const d0 = new URLSearchParams(location.search).get('d');
-  chips.find((c) => c.dataset.d === d0)?.click();
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') ?? '';
+  const chip = chips.find((c) => c.dataset.d === params.get('d'));
+  if (chip) chip.click();
+  else if (q.value) apply();
 
   // back navigation can restore the search box or sort without firing an event
-  addEventListener('pageshow', () => { if (q.value || sort.value !== 'stars') apply(); });
+  addEventListener('pageshow', () => { if (q.value || sort.value !== 'top') apply(); });
 
   const vl = el('v-list'), vg = el('v-grid');
   const setView = (g: boolean) => {

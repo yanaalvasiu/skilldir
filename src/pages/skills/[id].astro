@@ -3,9 +3,14 @@ import Base from '../../layouts/Base.astro';
 import { DOMAINS } from '../../data/domains';
 import { ICONS } from '../../data/domain-icons';
 import { slug } from '../../lib/rank';
+import { isOpen, frontLicense } from '../../lib/license';
 import { existsSync } from 'node:fs';
 import Download from '@lucide/astro/icons/download';
 import skills from '../../data/skills-index.json';
+import Row from '../../components/Row.astro';
+import { skillItems } from '../../lib/items';
+import { relatedItems } from '../../lib/related';
+import { breadcrumbs } from '../../lib/ld';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Copy from '@lucide/astro/icons/copy';
 import Star from '@lucide/astro/icons/star';
@@ -16,17 +21,20 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 const bodies = import.meta.glob('../../data/skills/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export function getStaticPaths() {
-  return skills.map((s) => ({ params: { id: s.id }, props: { s } }));
+  const related = relatedItems(skillItems);
+  return skills.map((s) => ({ params: { id: s.id }, props: { s, related: related.get(`/skills/${s.id}/`) ?? [] } }));
 }
-const { s } = Astro.props;
+const { s, related } = Astro.props;
 const Icon = ICONS[s.domain];
 // path, sha and partial are written by the sync; an index from before them has none
-const { path, sha, partial } = s as { path?: string; sha?: string | null; partial?: boolean };
+const { path, sha, partial, warning } = s as { path?: string; sha?: string | null; partial?: boolean; warning?: string | null };
 const dir = path ?? s.rawUrl.split('/HEAD/')[1].replace(/SKILL\.md$/, '').replace(/\/$/, '');
 const ghUrl = `https://github.com/${s.repo}${dir || sha ? `/tree/${sha ?? 'HEAD'}/${dir}` : ''}`;
+const text = bodies[`../../data/skills/${s.id}.md`] ?? '';
+const open = (s as { open?: boolean }).open ?? isOpen(s.license, frontLicense(text), null);
+const md = open ? text : '';
 // an unknown 'partial' is treated as partial
-const hasZip = partial === false && existsSync(`public/dl/${s.id}.zip`);
-const md = bodies[`../../data/skills/${s.id}.md`] ?? '';
+const hasZip = open && partial === false && existsSync(`public/dl/${s.id}.zip`);
 const manual = hasZip
   ? `mkdir -p .claude/skills && curl -fsSL ${new URL(`/dl/${s.id}.zip`, Astro.site)} -o .claude/skills/${s.id}.zip && unzip -o .claude/skills/${s.id}.zip -d .claude/skills && rm .claude/skills/${s.id}.zip`
   : `mkdir -p .claude/skills/${s.name} && curl -fsSL ${s.rawUrl} -o .claude/skills/${s.name}/SKILL.md`;
@@ -34,17 +42,10 @@ const cmds = [
   { label: 'CLI', cmd: s.installCmd },
   { label: hasZip ? 'Manual' : 'SKILL.md only', cmd: manual },
 ];
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Skills', item: new URL('/', Astro.site).href },
-    { '@type': 'ListItem', position: 2, name: s.name, item: new URL(Astro.url.pathname, Astro.site).href },
-  ],
-};
+const ld = breadcrumbs(Astro.site, ['Skills', '/'], [s.domain, `/category/${slug(s.domain)}/`], [s.name, Astro.url.pathname]);
 const steps = ['Run a command in your project root', 'Restart your agent', 'Ask for it by name'];
 ---
-<Base title={`${s.name} agent skill · skilldir`} description={s.description} type="article" jsonLd={ld}>
+<Base title={`${s.name} agent skill by ${s.repo.split('/')[0]} · skilldir`} description={s.description} type="article" jsonLd={ld}>
   <main class="wrap detail dom" style={`--h:${DOMAINS[s.domain]}`}>
     <div class="glow"></div>
     <a class="back" href="/#browse"><ArrowLeft size={14} />All skills</a>
@@ -54,7 +55,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
         <h1>{s.name}</h1>
         <div class="meta">
           <a class="tag" href={`/category/${slug(s.domain)}/`}><Icon size={12} />{s.domain}</a>
-          <span><Star size={12} />{s.stars.toLocaleString('en')}</span>
+          <span><Star size={12} />{s.stars.toLocaleString('en')} repo stars</span>
           <a href={`https://github.com/${s.repo}`}><GitHub size={12} />{s.repo}</a>
           {s.license && <span>{s.license}</span>}
         </div>
@@ -64,7 +65,10 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
     <p class="lead">{s.description}</p>
     <a class="links-a" href={ghUrl} target="_blank" rel="noopener"><GitHub size={14} />View on GitHub<ArrowUpRight size={12} /></a>
     {s.hasScripts && <p class="callout"><TriangleExclamationPoint size={14} />Bundles executable scripts. Read before installing.</p>}
+    {warning && <p class="callout"><TriangleExclamationPoint size={14} />Our scan found wording that {warning}. It may be harmless, but read it first.</p>}
     {partial && <p class="callout"><TriangleExclamationPoint size={14} />Only part of this skill was scanned for malware. Read it before installing.</p>}
+
+    {!open && <p class="note">No license here clearly allows copying this skill, so read its SKILL.md on <a class="links-a" href={ghUrl} target="_blank" rel="noopener">GitHub</a>.</p>}
 
     {md && (
       <>
@@ -88,6 +92,13 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       <code id="cmd">{cmds[0].cmd}</code>
     </div>
     {sha && <p class="note">Pinned to commit <code>{sha.slice(0, 7)}</code>, the version listed here.</p>}
+
+    {related.length > 0 && (
+      <>
+        <h2 class="sec">Related skills</h2>
+        <ul class="list">{related.map((r) => <Row item={r} hue={DOMAINS[r.cat as keyof typeof DOMAINS]} icon={ICONS[r.cat as keyof typeof ICONS]} />)}</ul>
+      </>
+    )}
   </main>
   <script is:inline>
     const code = document.getElementById('cmd'), tabs = [...document.querySelectorAll('.tab')];

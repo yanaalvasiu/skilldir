@@ -13,13 +13,22 @@ const KEYWORDS: Partial<Record<Domain, string>> = {
   Mobile: 'ios\\b|android|swift|flutter|react native|mobile|app store|iphone',
   DevOps: 'devops|deploy|kubernetes|k8s|docker|terraform|ci\\/cd|infrastructure|aws\\b|azure|cloud|monitoring|incident',
   Data: 'data\\b|dataset|sql\\b|database|analytics|spreadsheet|etl|warehouse|parquet|excel',
-  Marketing: 'marketing|seo\\b|linkedin|social media|campaign|ads?\\b|audience|backlink|keyword|sales|pricing|outreach|competitor',
-  Documents: 'document|docx?\\b|pdf|markdown|writing|write\\b|prose|article|blog|paper|novel|obsidian|wiki|notes?\\b',
+  Marketing: 'marketing|seo\\b|linkedin|social media|campaign|ads?\\b|audience|backlink|keyword|pricing|outreach|competitor',
+  Business: 'business|founder|startup|sales|financ|invoice|trading|trader|stock|budget|crm\\b|legal|contract review|meeting|hiring|investor|revenue|product manag|okrs?\\b',
+  Documents: 'document|docx?\\b|pdf|markdown|writing|write\\b|prose|article|blog|paper|novel|obsidian|wiki|notes?\\b|humaniz',
   Research: 'research|analysis|literature|scientific|clinical|protein|molecul|experiment|hypothes|investigat',
   Automation: 'automat|workflow|schedule|calendar|email|inbox|cron|pipeline',
   Agents: 'agents?\\b|subagent|skills?\\b|prompt|llm|memory|context|mcp|claude|codex',
 };
-const RULES = Object.entries(KEYWORDS).map(([d, k]) => [d as Domain, new RegExp(`\\b(?:${k})`, 'gi')] as const);
+// Chinese has no word boundaries, so these are matched anywhere
+const CHINESE: Partial<Record<Domain, string>> = {
+  Coding: '代码|编程|调试', Media: '视频|短剧|漫剧|图像|图片|动画|音频|配音', Documents: '小说|文章|写作|文档|网文|论文',
+  Business: '商业|股票|交易|创业', Research: '研究|调研', Design: '设计|排版|封面',
+};
+const RULES = Object.entries(KEYWORDS).map(([d, k]) => {
+  const chinese = CHINESE[d as Domain];
+  return [d as Domain, new RegExp(`\\b(?:${k})${chinese ? `|${chinese}` : ''}`, 'gi')] as const;
+});
 
 export function classify(name: string, description: string): Domain {
   const hits = (re: RegExp, s: string) => new Set([...s.matchAll(re)].map((m) => m[0].toLowerCase())).size;
@@ -31,6 +40,13 @@ export function classify(name: string, description: string): Domain {
 /** Does this git tree entry look like something that runs? */
 export const isScript = (t: { path: string; mode: string }) =>
   t.mode === '100755' || /\.(sh|bash|zsh|py|rb|pl|js|mjs|cjs|ts|ps1|bat|cmd)$/i.test(t.path);
+
+/** Moves an old history key onto a repo key. Stars belong to the repo, so siblings share one history. */
+export function adopt(history: Record<string, Record<string, number>>, from: string, repo: string) {
+  if (!history[from]) return;
+  history[repo] = { ...history[from], ...history[repo] };
+  delete history[from];
+}
 
 /** Drops star snapshots older than `days`; the 7-day delta never needs more. */
 export function pruneHistory(history: Record<string, Record<string, number>>, today: string, days = 14) {

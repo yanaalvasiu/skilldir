@@ -1,12 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, isScript, pruneHistory } from './lib';
-import { spread, markHot, order, type Item } from '../src/lib/rank';
+import { adopt, classify, isScript, pruneHistory } from './lib';
+import { spread, markHot, order, topScore, BY, type Item } from '../src/lib/rank';
 
 test('classify needs a clear winner', () => {
   assert.equal(classify('code-review', 'Review a pull request'), 'Coding');
   assert.equal(classify('blender-clothing', 'Make clothing follow a character'), 'Media');
   assert.equal(classify('ctf-pwn', 'Binary exploitation techniques'), 'Security');
+  assert.equal(classify('trader-budget', 'Sizes every position to your budget'), 'Business');
+  assert.equal(classify('story-cover', '小说封面生成与写作'), 'Documents');
   assert.equal(classify('discernment-nudge', 'Offers a gentle nudge'), 'Other');
 });
 
@@ -23,7 +25,7 @@ test('pruneHistory keeps what the 7-day delta needs', () => {
 });
 
 const item = (repo: string, stars: number, delta = 0): Item =>
-  ({ name: `${repo}${stars}`, description: '', cat: 'Other', tags: [], repo, href: '', stars, delta, rank: 0, updatedAt: 0 });
+  ({ name: `${repo}${stars}`, description: '', cat: 'Other', tags: [], repo, href: '', stars, delta, rank: stars, updatedAt: 0, added: '' });
 
 test('spread allows two rows per repo on each page and loses nothing', () => {
   const list = [...[9, 8, 7, 6, 5].map((n) => item('big', n)), item('a', 4), item('b', 3)];
@@ -34,4 +36,17 @@ test('spread allows two rows per repo on each page and loses nothing', () => {
 test('markHot flames only the fastest growing repos', () => {
   const list = Array.from({ length: 20 }, (_, i) => item(`r${i}`, 1, i));
   assert.deepEqual(markHot(list).filter((i) => i.hot).map((i) => i.repo), ['r19']);
+});
+
+test('adopt folds old keys into one history per repo', () => {
+  const h: Record<string, Record<string, number>> = { 'o--a': { d1: 1 }, 'o/r': { d2: 2 } };
+  adopt(h, 'o--a', 'o/r');
+  adopt(h, 'missing', 'o/r');
+  assert.deepEqual(h, { 'o/r': { d1: 1, d2: 2 } });
+});
+
+test('total stars outweigh one busy week, and trending is relative to size', () => {
+  assert.ok(topScore(500_000, 100, 1) > topScore(2_000, 1_000, 1));
+  assert.ok(topScore(10_000, 0, 1, 1) > topScore(10_000, 0, 1, 20));
+  assert.deepEqual([item('giant', 500_000, 900), item('rising', 500, 300)].sort(BY.trending).map((i) => i.repo), ['rising', 'giant']);
 });

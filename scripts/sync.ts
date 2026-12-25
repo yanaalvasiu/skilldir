@@ -1,15 +1,17 @@
 // Finds new skills, reads skills.yml + mcp.yml, batch-fetches repo data via GitHub GraphQL, writes
 // src/data/skills-index.json and src/data/mcp-index.json, and appends a daily star
 // snapshot to src/data/star-history.json. Needs GITHUB_TOKEN.
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { parse, stringify } from 'yaml';
 import matter from 'gray-matter';
 import { createHash } from 'node:crypto';
 import { zipSync, strToU8 } from 'fflate';
 import { z } from 'zod';
 import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
-import { scanFile, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
-import { classify, isScript, pruneHistory } from './lib';
+import { scanFile, warnText, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
+import { adopt, classify, isScript, pruneHistory } from './lib';
+import { isOpen, frontLicense } from '../src/lib/license';
+import { topScore } from '../src/lib/rank';
 
 const repoRe = /^[\w.-]+\/[\w.-]+$/;
 // Paths come from third-party repos and end up in GraphQL queries and copy-paste shell commands.
@@ -86,10 +88,7 @@ function delta(id: string, stars: number) {
   const base = Object.keys(h).filter((d) => d <= cutoff).sort().pop() ?? Object.keys(h).sort()[0];
   return stars - h[base];
 }
-const rank = (stars: number, d: number, pushedAt: string) => {
-  const days = (Date.now() - Date.parse(pushedAt)) / 864e5;
-  return Math.round((Math.log10(stars + 1) * 100 + d * 2 + Math.max(0, 30 - days)) * 100) / 100;
-};
+const rank = (stars: number, d: number, pushedAt: string) => topScore(stars, d, (Date.now() - Date.parse(pushedAt)) / 864e5);
 
 const gh = { Authorization: `bearer ${token}`, Accept: 'application/vnd.github+json' };
 const trees = new Map<string, Promise<any[] | null>>();
@@ -201,8 +200,14 @@ const skillRepos = await fetchRepos(
   })),
 );
 
+// when each skill was first listed; "newly listed" is built from this
+const indexPath = 'src/data/skills-index.json';
+const listedAt = new Map<string, string>(
+  (existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : []).map((x: any) => [x.id, x.addedAt]),
+);
+
 const skills = [];
-const zipJobs: { id: string; name: string; repo: string; path: string; text: string; entry: z.infer<typeof SkillEntry>; complete: boolean }[] = [];
+const zipJobs: { id: string; name: string; repo: string; path: string; text: string; entry: z.infer<typeof SkillEntry>; complete: boolean; license: string | null }[] = [];
 const seen = new Set<string>();
 const accepted = new Set<z.infer<typeof SkillEntry>>();
 const held = new Set<z.infer<typeof SkillEntry>>();
@@ -216,19 +221,25 @@ for (const [i, e] of skillEntries.entries()) {
   try { data = matter(text).data; } catch { console.warn(`skip ${e.repo}/${e.path}: unparsable frontmatter`); continue; }
   const front = Front.safeParse(data);
   if (!front.success) { console.warn(`skip ${e.repo}/${e.path}: bad frontmatter`); continue; }
+  const guess = classify(front.data.name, front.data.description);
+  // for a new skill the text decides; the repo's usual category is the fallback. Listed ones keep theirs
+  if (guess !== 'Other' && (e.domain === 'Other' || (found.includes(e) && guess !== 'Agents'))) e.domain = guess;
   const id = `${e.repo.split('/')[0]}--${front.data.name}`;
   if (seen.has(id)) { console.warn(`skip duplicate ${id}`); continue; }
   seen.add(id);
   accepted.add(e);
   // keep the full SKILL.md (capped) so skill pages can preview it before install
   writeFileSync(`src/data/skills/${id}.md`, text.length > MAX_MD ? `${text.slice(0, MAX_MD)}\n\n… truncated, read the full file on GitHub` : text);
-  zipJobs.push({ id, name: front.data.name, repo: e.repo, path: e.path, text, entry: e, complete: !r.md.isTruncated });
-  const starsDelta7d = delta(id, r.stargazerCount);
+  zipJobs.push({ id, name: front.data.name, repo: e.repo, path: e.path, text, entry: e, complete: !r.md.isTruncated, license: r.licenseInfo?.spdxId ?? null });
+  // read before the old per-skill history is folded into the repo's
+  const addedAt = listedAt.get(id) ?? Object.keys(history[id] ?? {}).sort()[0] ?? today;
+  adopt(history, id, e.repo);
+  const starsDelta7d = delta(e.repo, r.stargazerCount);
   const p = e.path ? `${e.path}/` : '';
   skills.push({
     id, repo: e.repo, name: front.data.name, description: front.data.description,
-    path: e.path, sha: shas.get(e.repo) ?? null,
-    domain: e.domain === 'Other' ? classify(front.data.name, front.data.description) : e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
+    path: e.path, sha: shas.get(e.repo) ?? null, addedAt,
+    domain: e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, hasScripts: !!r.sc, compatibility: front.data.compatibility ?? null,
     rawUrl: `https://raw.githubusercontent.com/${e.repo}/${ref(e.repo)}/${p}SKILL.md`,
     installCmd: `npx skills add https://github.com/${e.repo}${shas.has(e.repo) ? `/tree/${shas.get(e.repo)}` : ''} --skill ${front.data.name}`,
@@ -245,6 +256,14 @@ const blocked = new Map<string, string>(); // skill id -> reason
 const incomplete = new Set<string>(); // ids we could not scan in full
 const linked = new Set<string>(); // zip leaves out symlinks and submodules
 const scripted = new Set<string>(); // ids with runnable files anywhere in their folder
+const open = new Set<string>(); // ids whose license lets us copy them
+const warned = new Map<string, string>(); // skill id -> suspicious wording, shown on its page
+
+const LICENSE_FILE = /^(LICEN[CS]E|COPYING|NOTICE)([.-][\w.-]+)?$/i;
+const raw = async (repo: string, path: string) => {
+  const res = await fetch(`https://raw.githubusercontent.com/${repo}/${ref(repo)}/${path.split('/').map(encodeURIComponent).join('/')}`);
+  return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+};
 const deps = new Map<string, Pkg[]>();
 async function buildZip(j: (typeof zipJobs)[number]) {
   const prefix = j.path ? `${j.path}/` : '';
@@ -258,17 +277,30 @@ async function buildZip(j: (typeof zipJobs)[number]) {
   let total = j.text.length;
   if (entries.length + 1 <= MAX_FILES && entries.reduce((n, t) => n + t.size, 0) + total <= MAX_TOTAL) {
     await Promise.all(entries.map(async (t) => {
-      const res = await fetch(`https://raw.githubusercontent.com/${j.repo}/${ref(j.repo)}/${t.path.split('/').map(encodeURIComponent).join('/')}`);
-      if (res.ok) files[`${j.name}/${t.path.slice(prefix.length)}`] = new Uint8Array(await res.arrayBuffer());
+      const bytes = await raw(j.repo, t.path);
+      if (bytes) files[`${j.name}/${t.path.slice(prefix.length)}`] = bytes;
       else incomplete.add(j.id);
     }));
   } else incomplete.add(j.id);
   for (const [path, bytes] of Object.entries(files)) {
     const why = scanFile(bytes);
     if (why) { blocked.set(j.id, `${path}: ${why}`); return; }
+    const warning = /\.md$/i.test(path) ? warnText(Buffer.from(bytes).toString('utf8')) : null;
+    if (warning) warned.set(j.id, warning);
     if (/\.(md|txt|json|sh|py|js|ts)$/i.test(path))
       deps.set(j.id, [...(deps.get(j.id) ?? []), ...packagesIn(path, Buffer.from(bytes).toString('utf8'))]);
   }
+  // may it be copied at all? The folder's own license file decides before anything else
+  const own = folder.find((t) => !t.path.slice(prefix.length).includes('/') && /^(LICEN[CS]E|COPYING)/i.test(t.path.slice(prefix.length)));
+  const ownText = own ? Buffer.from((await raw(j.repo, own.path)) ?? []).toString('utf8') : null;
+  if (!isOpen(j.license, frontLicense(j.text), ownText)) return;
+  // the license notice has to travel with a copy
+  for (const t of (all ?? []).filter((t) => t.type === 'blob' && t.mode !== '120000' && LICENSE_FILE.test(t.path) && t.size <= MAX_FILE)) {
+    const name = `${j.name}/${t.path}`;
+    const bytes = files[name] ? null : await raw(j.repo, t.path);
+    if (bytes) files[name] = bytes;
+  }
+  open.add(j.id);
   writeFileSync(`public/dl/${j.id}.zip`, zipSync(files, { level: 9 }));
 }
 for (let i = 0; i < zipJobs.length; i += 8) await Promise.all(zipJobs.slice(i, i + 8).map((j) => buildZip(j).catch((e) => { incomplete.add(j.id); console.warn(`zip ${j.id}: ${e.message}`); })));
@@ -295,7 +327,8 @@ for (const j of zipJobs) {
   accepted.delete(j.entry);
   skills.splice(skills.findIndex((x) => x.id === j.id), 1);
 }
-console.log(`safety: blocked ${blocked.size}, held back ${held.size} unscannable, ${incomplete.size} scanned only in part`);
+for (const [id, why] of warned) if (!blocked.has(id)) console.log(`warned ${id}: ${why}`);
+console.log(`safety: warned ${warned.size}, blocked ${blocked.size}, held back ${held.size} unscannable, ${incomplete.size} scanned only in part`);
 
 const added = found.filter((e) => accepted.has(e));
 if (added.length) appendFileSync('skills.yml', stringify(added.map(({ repo, path, domain }) => ({ repo, path, domain }))));
@@ -309,7 +342,13 @@ console.log(`discovery: added ${added.length}, rejected ${found.length - added.l
 
 skills.sort((a, b) => b.rankScore - a.rankScore);
 // partial = our zip lacks some of the skill's files, so the page must not offer it as the folder
-writeFileSync('src/data/skills-index.json', JSON.stringify(skills.map((x) => ({ ...x, hasScripts: x.hasScripts || scripted.has(x.id), partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
+writeFileSync(indexPath, JSON.stringify(skills.map((x) => ({ ...x, hasScripts: x.hasScripts || scripted.has(x.id), open: open.has(x.id), warning: warned.get(x.id) ?? null, partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
+
+// the repo is public, so keep only the copies we may publish, and drop stale ones
+const publishable = new Set(skills.filter((x) => open.has(x.id)).map((x) => x.id));
+for (const [dir, ext] of [['src/data/skills', '.md'], ['public/dl', '.zip']])
+  for (const f of readdirSync(dir)) if (!publishable.has(f.slice(0, -ext.length))) rmSync(`${dir}/${f}`);
+console.log(`licenses: ${publishable.size} copied, ${skills.length - publishable.size} linked only`);
 
 // ---------- mcp ----------
 const mcpEntries = z.array(McpEntry).parse(parse(readFileSync('mcp.yml', 'utf8')));
@@ -346,7 +385,8 @@ for (const [i, e] of mcpEntries.entries()) {
   const why = scanFile(Buffer.from(r.readme?.text ?? '')) ?? (hit && `uses malicious package ${pkgKey(hit)}`);
   if (why) { console.log(`::warning::blocked MCP ${e.repo}: ${why}`); continue; }
   const id = e.repo.replace('/', '--');
-  const starsDelta7d = delta(`mcp:${id}`, r.stargazerCount);
+  adopt(history, `mcp:${id}`, e.repo);
+  const starsDelta7d = delta(e.repo, r.stargazerCount);
   mcp.push({
     id, repo: e.repo, name: e.name ?? r.name, description: e.description ?? r.description ?? '',
     category: e.category, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,

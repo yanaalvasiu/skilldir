@@ -255,7 +255,7 @@
   domain: DevOps
 - repo: zhayujie/CowAgent
   path: skills/image-generation
-  domain: Agents
+  domain: Media
 - repo: LibreChat-AI/LibreChat
   path: .claude/skills/codebase-design
   domain: Design
@@ -1039,7 +1039,7 @@
   domain: Data
 - repo: shanraisshan/claude-code-best-practice
   path: .claude/skills/weather-svg-creator
-  domain: Agents
+  domain: Design
 - repo: coreyhaines31/marketingskills
   path: skills/ai-seo
   domain: Data
@@ -2433,7 +2433,7 @@
   domain: Frontend
 - repo: NVIDIA/skills
   path: plugins/nvidia-bionemo/skills/boltz2-nim
-  domain: Other
+  domain: Research
 - repo: NVIDIA/skills
   path: plugins/nvidia-bionemo/skills/codonfm-embed
   domain: Other
@@ -2711,7 +2711,7 @@
   domain: Data
 - repo: himself65/finance-skills
   path: plugins/data-providers/skills/hormuz-strait
-  domain: Other
+  domain: Research
 - repo: himself65/finance-skills
   path: plugins/data-providers/skills/hyperliquid-reader
   domain: Other
@@ -2817,19 +2817,19 @@
   domain: Agents
 - repo: github/awesome-copilot
   path: skills/ios-accessibility-localization
-  domain: Design
+  domain: Mobile
 - repo: github/awesome-copilot
   path: skills/ios-app-architecture
-  domain: Design
+  domain: Mobile
 - repo: github/awesome-copilot
   path: skills/ios-platform-features
-  domain: Design
+  domain: Mobile
 - repo: github/awesome-copilot
   path: skills/ios-testing-debugging
-  domain: Design
+  domain: Mobile
 - repo: github/awesome-copilot
   path: skills/ios-version-upgrades
-  domain: Design
+  domain: Mobile
 - repo: nexu-io/opentv
   path: skills/spanish-drama-adaptation
   domain: Other
@@ -2904,25 +2904,25 @@
   domain: Other
 - repo: topoteretes/cognee
   path: .agents/skills/cognee-release-deps
-  domain: Agents
+  domain: Coding
 - repo: davepoon/buildwithclaude
   path: plugins/all-skills/skills/bornthen
   domain: Agents
 - repo: davepoon/buildwithclaude
   path: plugins/all-skills/skills/lumiying
-  domain: Agents
+  domain: Media
 - repo: davepoon/buildwithclaude
   path: plugins/all-skills/skills/searchapi-web-search
-  domain: Agents
+  domain: Research
 - repo: davepoon/buildwithclaude
   path: plugins/all-skills/skills/wechat-official-account-ops
-  domain: Agents
+  domain: Marketing
 - repo: davepoon/buildwithclaude
   path: plugins/slf-guardian/skills/slf-guardian-pre-action
-  domain: Agents
+  domain: Security
 - repo: EL4CTEO/fast-anything
   path: skills/fast-resources
-  domain: Mobile
+  domain: Coding
 - repo: mintdotgg/mint-threejs-skills
   path: plugins/mint-threejs/skills/free-3d-models
   domain: Other
@@ -2937,7 +2937,7 @@
   domain: Other
 - repo: wshobson/agents
   path: plugins/quantitative-trading/skills/forecast-audit
-  domain: Agents
+  domain: Data
 - repo: rohitg00/pro-workflow
   path: skills/principles-docs
   domain: Other
@@ -2946,16 +2946,16 @@
   domain: Other
 - repo: github/awesome-copilot
   path: skills/swift-concurrency
-  domain: Design
+  domain: Mobile
 - repo: github/awesome-copilot
   path: skills/swift-language
-  domain: Design
+  domain: Mobile
 - repo: github/awesome-copilot
   path: skills/swiftdata
-  domain: Design
+  domain: Mobile
 - repo: github/awesome-copilot
   path: skills/swiftui
-  domain: Design
+  domain: Mobile
 - repo: EverMind-AI/EverOS
   path: skills/everos-memory
   domain: Agents

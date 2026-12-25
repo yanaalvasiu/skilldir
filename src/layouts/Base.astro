@@ -1,6 +1,6 @@
 ---
-interface Props { title?: string; description?: string; type?: 'website' | 'article'; jsonLd?: object }
-const { title = 'skilldir · Agent skills and MCP servers, ranked', description = 'A ranked directory of agent skills (SKILL.md) and MCP servers, refreshed daily by stars and 7-day growth.', type = 'website', jsonLd } = Astro.props;
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; jsonLd?: object; noindex?: boolean }
+const { title = 'skilldir · Agent skills and MCP servers, ranked', description = 'A ranked directory of agent skills (SKILL.md) and MCP servers, refreshed daily by stars and 7-day growth.', type = 'website', jsonLd, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const desc = description.length > 160 ? description.slice(0, 157).trimEnd() + '…' : description;
@@ -23,8 +23,8 @@ const on = (h: string) => (path === h ? 'page' : undefined);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#fcfcfc" />
     <meta property="og:site_name" content="skilldir" />
     <meta property="og:type" content={type} />
@@ -39,6 +39,7 @@ const on = (h: string) => (path === h ? 'page' : undefined);
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="skilldir: new skills" href="/feed.xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -65,6 +66,7 @@ const on = (h: string) => (path === h ? 'page' : undefined);
       <p class="sh">Browse</p>
       <a href="/" aria-current={on('/')}>Skills</a>
       <a href="/mcp/" aria-current={on('/mcp/')}>MCP servers</a>
+      <a href="/new/" aria-current={path.startsWith('/new/') ? 'page' : undefined}>New this week</a>
       <p class="sh">Categories</p>
       {DOMAIN_NAMES.map((d) => <a href={`/category/${slug(d)}/`} aria-current={path.startsWith(`/category/${slug(d)}/`) ? 'page' : undefined}>{d}</a>)}
     </aside>
@@ -73,8 +75,9 @@ const on = (h: string) => (path === h ? 'page' : undefined);
       <div class="wrap">
         <span class="copy">© {new Date().getFullYear()} skilldir</span>
         <a href="https://github.com/yanaalvasiu/skilldir" target="_blank" rel="noopener"><GitHub size={13} />GitHub</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
+        <a href="/new/">New</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
       </div>
     </footer>
     <script is:inline>
