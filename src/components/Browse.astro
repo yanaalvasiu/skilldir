@@ -113,9 +113,10 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     const p = new URLSearchParams();
     if (q.value) p.set('q', q.value);
     if (domain) p.set('d', domain);
-    history.replaceState(null, '', `${location.pathname}${p.size ? `?${p}` : ''}${location.hash}`);
+    const s = p.toString();
+    history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
   };
-  const reset = () => { limit = PAGE; remember(); apply(); };
+  const reset = () => { limit = PAGE; apply(); remember(); };
 
   q.oninput = reset;
   q.onfocus = load; // start early, so typing filters at once
