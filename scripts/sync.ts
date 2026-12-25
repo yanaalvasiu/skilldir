@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { zipSync, strToU8 } from 'fflate';
 import { z } from 'zod';
 import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
-import { scanFile, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
+import { scanFile, warnText, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
 import { adopt, classify, isScript, pruneHistory } from './lib';
 import { isOpen, frontLicense } from '../src/lib/license';
 
@@ -256,6 +256,7 @@ const incomplete = new Set<string>(); // ids we could not scan in full
 const linked = new Set<string>(); // zip leaves out symlinks and submodules
 const scripted = new Set<string>(); // ids with runnable files anywhere in their folder
 const open = new Set<string>(); // ids whose license lets us copy them
+const warned = new Map<string, string>(); // skill id -> suspicious wording, shown on its page
 
 const LICENSE_FILE = /^(LICEN[CS]E|COPYING|NOTICE)([.-][\w.-]+)?$/i;
 const raw = async (repo: string, path: string) => {
@@ -283,6 +284,8 @@ async function buildZip(j: (typeof zipJobs)[number]) {
   for (const [path, bytes] of Object.entries(files)) {
     const why = scanFile(bytes);
     if (why) { blocked.set(j.id, `${path}: ${why}`); return; }
+    const warning = /\.md$/i.test(path) ? warnText(Buffer.from(bytes).toString('utf8')) : null;
+    if (warning) warned.set(j.id, warning);
     if (/\.(md|txt|json|sh|py|js|ts)$/i.test(path))
       deps.set(j.id, [...(deps.get(j.id) ?? []), ...packagesIn(path, Buffer.from(bytes).toString('utf8'))]);
   }
@@ -323,7 +326,8 @@ for (const j of zipJobs) {
   accepted.delete(j.entry);
   skills.splice(skills.findIndex((x) => x.id === j.id), 1);
 }
-console.log(`safety: blocked ${blocked.size}, held back ${held.size} unscannable, ${incomplete.size} scanned only in part`);
+for (const [id, why] of warned) if (!blocked.has(id)) console.log(`warned ${id}: ${why}`);
+console.log(`safety: warned ${warned.size}, blocked ${blocked.size}, held back ${held.size} unscannable, ${incomplete.size} scanned only in part`);
 
 const added = found.filter((e) => accepted.has(e));
 if (added.length) appendFileSync('skills.yml', stringify(added.map(({ repo, path, domain }) => ({ repo, path, domain }))));
@@ -337,7 +341,7 @@ console.log(`discovery: added ${added.length}, rejected ${found.length - added.l
 
 skills.sort((a, b) => b.rankScore - a.rankScore);
 // partial = our zip lacks some of the skill's files, so the page must not offer it as the folder
-writeFileSync(indexPath, JSON.stringify(skills.map((x) => ({ ...x, hasScripts: x.hasScripts || scripted.has(x.id), open: open.has(x.id), partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
+writeFileSync(indexPath, JSON.stringify(skills.map((x) => ({ ...x, hasScripts: x.hasScripts || scripted.has(x.id), open: open.has(x.id), warning: warned.get(x.id) ?? null, partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
 
 // the repo is public, so keep only the copies we may publish, and drop stale ones
 const publishable = new Set(skills.filter((x) => open.has(x.id)).map((x) => x.id));
