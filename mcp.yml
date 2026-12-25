@@ -56,3 +56,89 @@
 - repo: morluto/rea
   category: Security
   name: REA
+- repo: apify/apify-mcp-server
+  category: Search
+  config: { type: http, url: 'https://mcp.apify.com' }
+- repo: exa-labs/exa-mcp-server
+  category: Search
+  config: { type: http, url: 'https://mcp.exa.ai/mcp' }
+- repo: tavily-ai/tavily-mcp
+  category: Search
+  config: { command: npx, args: ['mcp-remote', 'https://mcp.tavily.com/mcp'] }
+- repo: brave/brave-search-mcp-server
+  category: Search
+  config: { command: npx, args: ['-y', '@brave/brave-search-mcp-server', '--transport', 'stdio'], env: { BRAVE_API_KEY: 'YOUR_API_KEY' } }
+- repo: perplexityai/modelcontextprotocol
+  category: Search
+  name: perplexity
+  config: { command: npx, args: ['-y', '@perplexity-ai/mcp-server'], env: { PERPLEXITY_API_KEY: 'YOUR_API_KEY' } }
+- repo: blazickjp/arxiv-mcp-server
+  category: Search
+  config: { command: uvx, args: ['arxiv-mcp-server'] }
+- repo: MicrosoftDocs/mcp
+  category: Docs
+  name: microsoft-learn
+  config: { type: http, url: 'https://learn.microsoft.com/api/mcp' }
+- repo: idosal/git-mcp
+  category: Docs
+  config: { type: http, url: 'https://gitmcp.io/OWNER/REPO' }
+- repo: googleapis/mcp-toolbox
+  category: Data
+  config: { command: npx, args: ['-y', '@toolbox-sdk/server', '--prebuilt=postgres', '--stdio'] }
+- repo: mongodb-js/mongodb-mcp-server
+  category: Data
+  config: { command: npx, args: ['-y', 'mongodb-mcp-server@latest', '--readOnly'], env: { MDB_MCP_CONNECTION_STRING: 'mongodb://localhost:27017/myDatabase' } }
+- repo: crystaldba/postgres-mcp
+  category: Data
+  config: { command: uvx, args: ['postgres-mcp', '--access-mode=restricted'], env: { DATABASE_URI: 'postgresql://username:password@localhost:5432/dbname' } }
+- repo: redis/mcp-redis
+  category: Data
+  config: { command: uvx, args: ['--from', 'redis-mcp-server@latest', 'redis-mcp-server', '--url', 'redis://localhost:6379/0'] }
+- repo: qdrant/mcp-server-qdrant
+  category: Data
+  config: { command: uvx, args: ['mcp-server-qdrant'], env: { QDRANT_URL: 'YOUR_QDRANT_URL', QDRANT_API_KEY: 'YOUR_API_KEY', COLLECTION_NAME: 'YOUR_COLLECTION' } }
+- repo: ClickHouse/mcp-clickhouse
+  category: Data
+- repo: neondatabase/mcp-server-neon
+  category: Data
+  config: { type: http, url: 'https://mcp.neon.tech/mcp' }
+- repo: grafana/mcp-grafana
+  category: Cloud
+  config: { command: uvx, args: ['mcp-grafana'], env: { GRAFANA_URL: 'http://localhost:3000', GRAFANA_SERVICE_ACCOUNT_TOKEN: 'YOUR_TOKEN' } }
+- repo: Flux159/mcp-server-kubernetes
+  category: Cloud
+  config: { command: npx, args: ['mcp-server-kubernetes'] }
+- repo: CoplayDev/unity-mcp
+  category: Dev
+- repo: zilliztech/claude-context
+  category: Dev
+  config: { command: npx, args: ['@zilliz/claude-context-mcp@latest'], env: { OPENAI_API_KEY: 'YOUR_API_KEY', MILVUS_TOKEN: 'YOUR_TOKEN' } }
+- repo: vercel/next-devtools-mcp
+  category: Dev
+  config: { command: npx, args: ['-y', 'next-devtools-mcp@latest'] }
+- repo: BrowserMCP/mcp
+  category: Browser
+  name: browser-mcp
+- repo: ahujasid/mcp-for-blender
+  category: Design
+  config: { command: uvx, args: ['mcp-for-blender'] }
+- repo: LaurieWired/GhidraMCP
+  category: Security
+  config: { command: uvx, args: ['--from', 'git+https://github.com/LaurieWired/GhidraMCP', 'ghidra-mcp', '--ghidra-server', 'http://127.0.0.1:8080/'] }
+- repo: wonderwhy-er/DesktopCommanderMCP
+  category: Productivity
+  config: { command: npx, args: ['-y', '@wonderwhy-er/desktop-commander@latest'] }
+- repo: sooperset/mcp-atlassian
+  category: Productivity
+  config: { command: uvx, args: ['mcp-atlassian'], env: { JIRA_URL: 'https://your-company.atlassian.net', JIRA_USERNAME: 'your.email@company.com', JIRA_API_TOKEN: 'YOUR_TOKEN' } }
+- repo: atlassian/atlassian-mcp-server
+  category: Productivity
+  name: atlassian-rovo
+  config: { type: http, url: 'https://mcp.atlassian.com/v2/mcp' }
+- repo: MarkusPfundstein/mcp-obsidian
+  category: Productivity
+  config: { command: uvx, args: ['mcp-obsidian'], env: { OBSIDIAN_API_KEY: 'YOUR_API_KEY' } }
+- repo: taylorwilsdon/google_workspace_mcp
+  category: Productivity
+- repo: korotovsky/slack-mcp-server
+  category: Productivity
