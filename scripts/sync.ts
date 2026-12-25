@@ -9,6 +9,7 @@ import { zipSync, strToU8 } from 'fflate';
 import { z } from 'zod';
 import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
 import { scanFile, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
+import { classify, isScript, pruneHistory } from './lib';
 
 const repoRe = /^[\w.-]+\/[\w.-]+$/;
 // Paths come from third-party repos and end up in GraphQL queries and copy-paste shell commands.
@@ -20,12 +21,18 @@ const SkillEntry = z.object({
   tags: z.array(z.string()).default([]),
   hide: z.boolean().optional(),
 });
+// Written by hand from each server's README. Packages named here go through the malware check.
+const McpConfig = z.union([
+  z.strictObject({ command: z.enum(['npx', 'uvx', 'docker']), args: z.array(z.string()), env: z.record(z.string(), z.string()).optional() }),
+  z.strictObject({ type: z.literal('http'), url: z.string().startsWith('https://'), headers: z.record(z.string(), z.string()).optional() }),
+]);
 const McpEntry = z.object({
   repo: z.string().regex(repoRe),
   category: z.enum(MCP_CATEGORY_NAMES).default('Other'),
   name: z.string().optional(),
   description: z.string().optional(),
   tags: z.array(z.string()).default([]),
+  config: McpConfig.optional(),
 });
 const Front = z.object({
   name: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
@@ -57,6 +64,15 @@ async function fetchRepos(items: { repo: string; body: (i: number) => string }[]
   return out;
 }
 
+// Each repo is pinned to one commit, so what is scanned is what the pages install.
+const shas = new Map<string, string>();
+const ref = (repo: string) => shas.get(repo) ?? 'HEAD';
+async function pin(repos: string[]) {
+  const todo = [...new Set(repos)].filter((r) => !shas.has(r));
+  const res = await fetchRepos(todo.map((repo) => ({ repo, body: () => 'defaultBranchRef { target { oid } }' })));
+  todo.forEach((repo, i) => { const oid = res[i]?.defaultBranchRef?.target?.oid; if (oid) shas.set(repo, oid); });
+}
+
 const today = new Date().toISOString().slice(0, 10);
 const histPath = 'src/data/star-history.json';
 const history: Record<string, Record<string, number>> = existsSync(histPath)
@@ -79,7 +95,7 @@ const gh = { Authorization: `bearer ${token}`, Accept: 'application/vnd.github+j
 const trees = new Map<string, Promise<any[] | null>>();
 const tree = (repo: string) => {
   if (!trees.has(repo))
-    trees.set(repo, fetch(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`, { headers: gh })
+    trees.set(repo, fetch(`https://api.github.com/repos/${repo}/git/trees/${ref(repo)}?recursive=1`, { headers: gh })
       .then((r) => (r.ok ? r.json() : null)).then((j: any) => (j && !j.truncated ? j.tree : null)).catch(() => null));
   return trees.get(repo)!;
 };
@@ -116,6 +132,7 @@ async function discover(listed: z.infer<typeof SkillEntry>[], skip: Set<string>)
   for (const repo of [...listed.map((e) => e.repo), ...(await searchRepos())])
     if (!repos.has(repo.toLowerCase())) repos.set(repo.toLowerCase(), repo);
   const all = [...repos.values()].sort(() => Math.random() - 0.5); // no repo always goes first
+  await pin(all);
   for (let i = 0; i < all.length; i += 8) await Promise.all(all.slice(i, i + 8).map(tree));
 
   const noticed = new Set(existsSync(seenPath) ? readFileSync(seenPath, 'utf8').split('\n') : []);
@@ -169,6 +186,7 @@ mkdirSync('src/data/skills', { recursive: true });
 const listed = z.array(SkillEntry).parse(parse(readFileSync('skills.yml', 'utf8')));
 const skipPath = 'src/data/discovery-skip.json';
 const skip = new Set<string>(existsSync(skipPath) ? JSON.parse(readFileSync(skipPath, 'utf8')) : []);
+await pin(listed.map((e) => e.repo));
 const found = await discover(listed, skip).catch((e) => { console.warn(`discovery: ${e.message}`); return []; });
 const skillEntries = [...listed, ...found];
 const skillRepos = await fetchRepos(
@@ -177,8 +195,8 @@ const skillRepos = await fetchRepos(
     body: () => {
       const p = e.path ? `${e.path}/` : '';
       return `stargazerCount pushedAt isArchived licenseInfo { spdxId }
-        md: object(expression:"HEAD:${p}SKILL.md") { ... on Blob { text isTruncated } }
-        sc: object(expression:"HEAD:${p}scripts") { __typename }`;
+        md: object(expression:"${ref(e.repo)}:${p}SKILL.md") { ... on Blob { text isTruncated } }
+        sc: object(expression:"${ref(e.repo)}:${p}scripts") { __typename }`;
     },
   })),
 );
@@ -209,10 +227,11 @@ for (const [i, e] of skillEntries.entries()) {
   const p = e.path ? `${e.path}/` : '';
   skills.push({
     id, repo: e.repo, name: front.data.name, description: front.data.description,
-    domain: e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
+    path: e.path, sha: shas.get(e.repo) ?? null,
+    domain: e.domain === 'Other' ? classify(front.data.name, front.data.description) : e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, hasScripts: !!r.sc, compatibility: front.data.compatibility ?? null,
-    rawUrl: `https://raw.githubusercontent.com/${e.repo}/HEAD/${p}SKILL.md`,
-    installCmd: `npx skills add https://github.com/${e.repo} --skill ${front.data.name}`,
+    rawUrl: `https://raw.githubusercontent.com/${e.repo}/${ref(e.repo)}/${p}SKILL.md`,
+    installCmd: `npx skills add https://github.com/${e.repo}${shas.has(e.repo) ? `/tree/${shas.get(e.repo)}` : ''} --skill ${front.data.name}`,
     rankScore: rank(r.stargazerCount, starsDelta7d, r.pushedAt),
   });
 }
@@ -225,6 +244,7 @@ const MAX_FILES = 150, MAX_FILE = 1_000_000, MAX_TOTAL = 3_000_000;
 const blocked = new Map<string, string>(); // skill id -> reason
 const incomplete = new Set<string>(); // ids we could not scan in full
 const linked = new Set<string>(); // zip leaves out symlinks and submodules
+const scripted = new Set<string>(); // ids with runnable files anywhere in their folder
 const deps = new Map<string, Pkg[]>();
 async function buildZip(j: (typeof zipJobs)[number]) {
   const prefix = j.path ? `${j.path}/` : '';
@@ -232,12 +252,13 @@ async function buildZip(j: (typeof zipJobs)[number]) {
   const all = await tree(j.repo);
   if (all?.some((t) => (t.mode === '120000' || t.type === 'commit') && t.path.startsWith(prefix))) linked.add(j.id);
   const folder = (all ?? []).filter((t) => t.type === 'blob' && t.mode !== '120000' && t.path.startsWith(prefix) && t.path !== `${prefix}SKILL.md`);
+  if (folder.some(isScript)) scripted.add(j.id);
   const entries = folder.filter((t) => t.size <= MAX_FILE);
   if (!all || !j.complete || entries.length < folder.length) incomplete.add(j.id);
   let total = j.text.length;
   if (entries.length + 1 <= MAX_FILES && entries.reduce((n, t) => n + t.size, 0) + total <= MAX_TOTAL) {
     await Promise.all(entries.map(async (t) => {
-      const res = await fetch(`https://raw.githubusercontent.com/${j.repo}/HEAD/${t.path.split('/').map(encodeURIComponent).join('/')}`);
+      const res = await fetch(`https://raw.githubusercontent.com/${j.repo}/${ref(j.repo)}/${t.path.split('/').map(encodeURIComponent).join('/')}`);
       if (res.ok) files[`${j.name}/${t.path.slice(prefix.length)}`] = new Uint8Array(await res.arrayBuffer());
       else incomplete.add(j.id);
     }));
@@ -288,7 +309,7 @@ console.log(`discovery: added ${added.length}, rejected ${found.length - added.l
 
 skills.sort((a, b) => b.rankScore - a.rankScore);
 // partial = our zip lacks some of the skill's files, so the page must not offer it as the folder
-writeFileSync('src/data/skills-index.json', JSON.stringify(skills.map((x) => ({ ...x, partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
+writeFileSync('src/data/skills-index.json', JSON.stringify(skills.map((x) => ({ ...x, hasScripts: x.hasScripts || scripted.has(x.id), partial: incomplete.has(x.id) || linked.has(x.id) })), null, 2));
 
 // ---------- mcp ----------
 const mcpEntries = z.array(McpEntry).parse(parse(readFileSync('mcp.yml', 'utf8')));
@@ -311,6 +332,9 @@ const mcpDeps = mcpRepos.map((r): Pkg[] => {
     ...(py ? [{ ecosystem: 'PyPI' as const, name: pypiName(py) }] : []),
   ];
 });
+mcpEntries.forEach((e, i) => {
+  if (e.config && 'command' in e.config) mcpDeps[i].push(...packagesIn('config.sh', `${e.config.command} ${e.config.args.join(' ')}`));
+});
 const badMcp = await osv(mcpDeps.flat());
 
 const mcp = [];
@@ -326,12 +350,14 @@ for (const [i, e] of mcpEntries.entries()) {
   mcp.push({
     id, repo: e.repo, name: e.name ?? r.name, description: e.description ?? r.description ?? '',
     category: e.category, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
-    license: r.licenseInfo?.spdxId ?? null, url: `https://github.com/${e.repo}`, homepage: r.homepageUrl || null,
+    license: r.licenseInfo?.spdxId ?? null, url: `https://github.com/${e.repo}`, config: e.config ?? null,
+    homepage: /^https?:\/\//.test(r.homepageUrl ?? '') ? r.homepageUrl : null,
     rankScore: rank(r.stargazerCount, starsDelta7d, r.pushedAt),
   });
 }
 mcp.sort((a, b) => b.rankScore - a.rankScore);
 writeFileSync('src/data/mcp-index.json', JSON.stringify(mcp, null, 2));
 
+pruneHistory(history, today);
 writeFileSync(histPath, JSON.stringify(history));
 console.log(`wrote ${skills.length}/${skillEntries.length} skills, ${mcp.length}/${mcpEntries.length} mcp`);

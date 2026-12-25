@@ -4,7 +4,8 @@ A ranked directory of agent skills (`SKILL.md`) and MCP servers, refreshed daily
 
 - **Stack:** Astro (static output), hosted on Cloudflare Pages.
 - **Data:** `skills.yml` and `mcp.yml` list the repos. Each sync also adds new skills to `skills.yml` on its own: new `SKILL.md` files in listed repos, plus repos with a skills topic and 100+ stars. Newly published ones are added first (up to 50 a day), the older backlog trickles in at 10 a day. Set `hide: true` on an entry to remove a skill. `scripts/sync.ts` fetches stars, last-push dates and `SKILL.md` frontmatter from the GitHub API and writes `src/data/*.json`.
-- **Ranking:** all-time stars, 7-day star growth, or recently updated. Category tabs are ordered by 7-day growth.
+- **Ranking:** all-time stars, 7-day star growth, or recently updated, with at most two skills per repo in each page of 15. Category tabs are ordered by 7-day growth.
+- **Pinning:** each sync pins every repo to one commit. That commit is what gets scanned, zipped and installed.
 - **Daily update:** `.github/workflows/sync.yml` runs at 05:00 UTC. It syncs the data, commits it, builds the site and deploys it to Cloudflare Pages.
 
 ## Develop
@@ -12,6 +13,7 @@ A ranked directory of agent skills (`SKILL.md`) and MCP servers, refreshed daily
 ```bash
 npm ci
 npm run dev        # local site
+npm test           # scanner and ranking tests
 GITHUB_TOKEN=... npm run sync   # refresh data
 npm run build      # static output in dist/
 ```
@@ -23,7 +25,7 @@ The workflow needs two GitHub Actions secrets: `CLOUDFLARE_API_TOKEN` (Pages edi
 ## Security notes
 
 - The site is fully static: no server code, database or user input.
-- Repo names and skill names from third-party data are validated by regex and schema before use, and all text is escaped by Astro.
+- Repo names and skill names from third-party data are validated by regex and schema before use, and all text is escaped by Astro at build time and set with `textContent` in the browser.
 - Security headers and a strict CSP are set in `public/_headers`.
 - Auto-added skills are not reviewed by a person. Every sync runs a free malware check (`scripts/scan.ts`): block rules over each skill's files (download-and-run tricks, reverse shells, key theft, compiled programs, hidden text) and OSV's malicious-package list for skills and MCP servers. Blocked entries are delisted and show as warnings on the workflow run. It catches known patterns only, so it is not proof of safety.
 - Skills run with your agent's permissions. Review a skill before installing it.

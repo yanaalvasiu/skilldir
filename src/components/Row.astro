@@ -1,0 +1,14 @@
+---
+import Star from '@lucide/astro/icons/star';
+import Flame from '@lucide/astro/icons/flame';
+import { fmt, type Item } from '../lib/rank';
+interface Props { item: Item; hue: number; icon: any }
+const { item, hue, icon: Icon } = Astro.props;
+---
+<li class:list={['row dom', { hot: item.hot }]} style={`--h:${hue}`}>
+  <Icon class="dico" size={15} />
+  <a class="name" href={item.href}>{item.name}</a>
+  <span class="desc">{item.description}</span>
+  {item.hot && <Flame class="hotico" size={13} />}
+  <span class="stars"><Star size={12} /><span>{fmt(item.stars)}</span></span>
+</li>

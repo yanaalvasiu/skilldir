@@ -1,0 +1,42 @@
+// Pure helpers for the sync, kept apart so they can be tested without running it.
+import type { Domain } from '../src/data/domains';
+
+// Stems, matched at the start of a word. A skill needs two points (one in its name counts double)
+// and one clear winner, so a weak guess stays in Other.
+const KEYWORDS: Partial<Record<Domain, string>> = {
+  Security: 'secur|vulnerab|exploit|offensive|attack|pentest|malware|threat|ctf|owasp|xss|forensic|smart contract',
+  Coding: 'code\\b|coding|refactor|debug|bug|test|lint|commit|pull request|prs?\\b|repositor|git\\b|github|gitlab|codebase|compiler|typescript|python',
+  Media: 'video|audio|music|animat|film|podcast|subtitle|render|game|blender|3d\\b|sprite|image|photo|short drama',
+  Design: 'design|typograph|logo|brand|figma|ui\\b|ux\\b|visual|layout|illustrat|slides?\\b|presentation',
+  Frontend: 'frontend|front-end|react|vue\\b|svelte|css|tailwind|html|browser|web ?page|landing page|accessibility',
+  Backend: 'backend|back-end|api\\b|apis\\b|server|graphql|webhook|microservice|authentication',
+  Mobile: 'ios\\b|android|swift|flutter|react native|mobile|app store|iphone',
+  DevOps: 'devops|deploy|kubernetes|k8s|docker|terraform|ci\\/cd|infrastructure|aws\\b|azure|cloud|monitoring|incident',
+  Data: 'data\\b|dataset|sql\\b|database|analytics|spreadsheet|etl|warehouse|parquet|excel',
+  Marketing: 'marketing|seo\\b|linkedin|social media|campaign|ads?\\b|audience|backlink|keyword|sales|pricing|outreach|competitor',
+  Documents: 'document|docx?\\b|pdf|markdown|writing|write\\b|prose|article|blog|paper|novel|obsidian|wiki|notes?\\b',
+  Research: 'research|analysis|literature|scientific|clinical|protein|molecul|experiment|hypothes|investigat',
+  Automation: 'automat|workflow|schedule|calendar|email|inbox|cron|pipeline',
+  Agents: 'agents?\\b|subagent|skills?\\b|prompt|llm|memory|context|mcp|claude|codex',
+};
+const RULES = Object.entries(KEYWORDS).map(([d, k]) => [d as Domain, new RegExp(`\\b(?:${k})`, 'gi')] as const);
+
+export function classify(name: string, description: string): Domain {
+  const hits = (re: RegExp, s: string) => new Set([...s.matchAll(re)].map((m) => m[0].toLowerCase())).size;
+  const scores = RULES.map(([d, re]) => [d, hits(re, name) * 2 + hits(re, description)] as const).sort((a, b) => b[1] - a[1]);
+  const [best, second] = scores;
+  return best[1] >= 2 && best[1] > second[1] ? best[0] : 'Other';
+}
+
+/** Does this git tree entry look like something that runs? */
+export const isScript = (t: { path: string; mode: string }) =>
+  t.mode === '100755' || /\.(sh|bash|zsh|py|rb|pl|js|mjs|cjs|ts|ps1|bat|cmd)$/i.test(t.path);
+
+/** Drops star snapshots older than `days`; the 7-day delta never needs more. */
+export function pruneHistory(history: Record<string, Record<string, number>>, today: string, days = 14) {
+  const oldest = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
+  for (const [id, h] of Object.entries(history)) {
+    for (const d in h) if (d < oldest) delete h[d];
+    if (!Object.keys(h).length) delete history[id];
+  }
+}

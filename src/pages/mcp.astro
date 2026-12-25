@@ -4,15 +4,12 @@ import Browse from '../components/Browse.astro';
 import servers from '../data/mcp-index.json';
 import { MCP_CATEGORIES } from '../data/domains';
 import { MCP_ICONS } from '../data/domain-icons';
+import { mcpItems } from '../lib/items';
 import Star from '@lucide/astro/icons/star';
 import Flame from '@lucide/astro/icons/flame';
 import Plug from '@lucide/astro/icons/plug';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
 
-const items = servers.map((s) => ({
-  id: s.id, name: s.name, description: s.description, cat: s.category, tags: s.tags,
-  stars: s.stars, delta: s.starsDelta7d, rank: s.rankScore, updatedAt: s.updatedAt, href: s.url,
-}));
 const catCount = new Set(servers.map((s) => s.category)).size;
 ---
 <Base title="MCP servers · skilldir" description="Top MCP servers, ranked by GitHub stars.">
@@ -29,5 +26,5 @@ const catCount = new Set(servers.map((s) => s.category)).size;
       </div>
     </div>
   </section>
-  <Browse items={items} cats={MCP_CATEGORIES} icons={MCP_ICONS} noun="servers" />
+  <Browse items={mcpItems} src="/mcp.json" cats={MCP_CATEGORIES} icons={MCP_ICONS} noun="servers" pageSize={mcpItems.length} />
 </Base>

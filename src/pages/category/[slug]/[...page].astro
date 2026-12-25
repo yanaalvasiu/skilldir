@@ -1,0 +1,37 @@
+---
+// Plain, crawlable lists: the homepage only links the first skills, so these link all of them.
+import Base from '../../../layouts/Base.astro';
+import Row from '../../../components/Row.astro';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import { DOMAINS, DOMAIN_NAMES, type Domain } from '../../../data/domains';
+import { ICONS } from '../../../data/domain-icons';
+import { skillItems } from '../../../lib/items';
+import { order, slug } from '../../../lib/rank';
+
+export function getStaticPaths({ paginate }: { paginate: any }) {
+  return DOMAIN_NAMES.flatMap((d) =>
+    paginate(order(skillItems.filter((i) => i.cat === d)), { params: { slug: slug(d) }, props: { d }, pageSize: 45 }),
+  );
+}
+const { page, d } = Astro.props as { page: any; d: Domain };
+const to = (n: number) => `/category/${slug(d)}/${n > 1 ? `${n}/` : ''}`;
+const title = `${d}${page.currentPage > 1 ? `, page ${page.currentPage}` : ''} · Agent skills · skilldir`;
+---
+<Base title={title} description={`${page.total} ${d} agent skills (SKILL.md), ranked by GitHub stars and refreshed daily.`}>
+  <main class="wrap detail">
+    <a class="back" href="/#browse"><ArrowLeft size={14} />Search all skills</a>
+    <h1>{d}</h1>
+    <p class="meta">{page.total} skills</p>
+    <ul class="list">
+      {page.data.map((i: any) => <Row item={i} hue={DOMAINS[d]} icon={ICONS[d]} />)}
+    </ul>
+    {page.total === 0 && <p class="empty">No skills here yet.</p>}
+    {page.lastPage > 1 && (
+      <nav class="pager" aria-label="Pages">
+        <span>{page.currentPage > 1 && <a href={to(page.currentPage - 1)} rel="prev">Previous</a>}</span>
+        <span>Page {page.currentPage} of {page.lastPage}</span>
+        <span>{page.currentPage < page.lastPage && <a href={to(page.currentPage + 1)} rel="next">Next</a>}</span>
+      </nav>
+    )}
+  </main>
+</Base>
