@@ -29,6 +29,7 @@
   category: Docs
   config: { type: http, url: https://mcp.context7.com/mcp, headers: { Authorization: Bearer YOUR_API_KEY } }
 - repo: supabase-community/supabase-mcp
+  name: supabase
   category: Data
   config: { type: http, url: https://mcp.supabase.com/mcp }
 - repo: stripe/agent-toolkit
@@ -38,6 +39,7 @@
   category: Cloud
   config: { type: http, url: https://mcp.cloudflare.com/mcp }
 - repo: awslabs/mcp
+  name: aws
   category: Cloud
 - repo: hashicorp/terraform-mcp-server
   category: Cloud
@@ -125,9 +127,6 @@
 - repo: LaurieWired/GhidraMCP
   category: Security
   config: { command: uvx, args: ['--from', 'git+https://github.com/LaurieWired/GhidraMCP', 'ghidra-mcp', '--ghidra-server', 'http://127.0.0.1:8080/'] }
-- repo: wonderwhy-er/DesktopCommanderMCP
-  category: Productivity
-  config: { command: npx, args: ['-y', '@wonderwhy-er/desktop-commander@latest'] }
 - repo: sooperset/mcp-atlassian
   category: Productivity
   config: { command: uvx, args: ['mcp-atlassian'], env: { JIRA_URL: 'https://your-company.atlassian.net', JIRA_USERNAME: 'your.email@company.com', JIRA_API_TOKEN: 'YOUR_TOKEN' } }
