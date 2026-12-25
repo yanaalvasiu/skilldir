@@ -1,0 +1,37 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { classify, isScript, pruneHistory } from './lib';
+import { spread, markHot, order, type Item } from '../src/lib/rank';
+
+test('classify needs a clear winner', () => {
+  assert.equal(classify('code-review', 'Review a pull request'), 'Coding');
+  assert.equal(classify('blender-clothing', 'Make clothing follow a character'), 'Media');
+  assert.equal(classify('ctf-pwn', 'Binary exploitation techniques'), 'Security');
+  assert.equal(classify('discernment-nudge', 'Offers a gentle nudge'), 'Other');
+});
+
+test('isScript reads the extension and the executable bit', () => {
+  assert.ok(isScript({ path: 'x/run.sh', mode: '100644' }));
+  assert.ok(isScript({ path: 'x/tool', mode: '100755' }));
+  assert.ok(!isScript({ path: 'x/SKILL.md', mode: '100644' }));
+});
+
+test('pruneHistory keeps what the 7-day delta needs', () => {
+  const h: Record<string, Record<string, number>> = { a: { '2026-01-01': 1, '2026-01-20': 2, '2026-01-27': 3 }, gone: { '2026-01-01': 1 } };
+  pruneHistory(h, '2026-01-28');
+  assert.deepEqual(h, { a: { '2026-01-20': 2, '2026-01-27': 3 } });
+});
+
+const item = (repo: string, stars: number, delta = 0): Item =>
+  ({ name: `${repo}${stars}`, description: '', cat: 'Other', tags: [], repo, href: '', stars, delta, rank: 0, updatedAt: 0 });
+
+test('spread allows two rows per repo on each page and loses nothing', () => {
+  const list = [...[9, 8, 7, 6, 5].map((n) => item('big', n)), item('a', 4), item('b', 3)];
+  assert.deepEqual(spread(list, 4).map((i) => i.name), ['big9', 'big8', 'a4', 'b3', 'big7', 'big6', 'big5']);
+  assert.deepEqual(order([item('a', 1), item('b', 2)]).map((i) => i.repo), ['b', 'a']);
+});
+
+test('markHot flames only the fastest growing repos', () => {
+  const list = Array.from({ length: 20 }, (_, i) => item(`r${i}`, 1, i));
+  assert.deepEqual(markHot(list).filter((i) => i.hot).map((i) => i.repo), ['r19']);
+});
