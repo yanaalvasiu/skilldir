@@ -10,6 +10,7 @@ import skills from '../../data/skills-index.json';
 import Row from '../../components/Row.astro';
 import { skillItems } from '../../lib/items';
 import { relatedItems } from '../../lib/related';
+import { breadcrumbs } from '../../lib/ld';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Copy from '@lucide/astro/icons/copy';
 import Star from '@lucide/astro/icons/star';
@@ -41,17 +42,10 @@ const cmds = [
   { label: 'CLI', cmd: s.installCmd },
   { label: hasZip ? 'Manual' : 'SKILL.md only', cmd: manual },
 ];
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Skills', item: new URL('/', Astro.site).href },
-    { '@type': 'ListItem', position: 2, name: s.name, item: new URL(Astro.url.pathname, Astro.site).href },
-  ],
-};
+const ld = breadcrumbs(Astro.site, ['Skills', '/'], [s.domain, `/category/${slug(s.domain)}/`], [s.name, Astro.url.pathname]);
 const steps = ['Run a command in your project root', 'Restart your agent', 'Ask for it by name'];
 ---
-<Base title={`${s.name} agent skill · skilldir`} description={s.description} type="article" jsonLd={ld}>
+<Base title={`${s.name} agent skill by ${s.repo.split('/')[0]} · skilldir`} description={s.description} type="article" jsonLd={ld}>
   <main class="wrap detail dom" style={`--h:${DOMAINS[s.domain]}`}>
     <div class="glow"></div>
     <a class="back" href="/#browse"><ArrowLeft size={14} />All skills</a>

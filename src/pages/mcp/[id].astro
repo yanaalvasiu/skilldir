@@ -8,6 +8,7 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Copy from '@lucide/astro/icons/copy';
 import Star from '@lucide/astro/icons/star';
 import GitHub from '../../components/GitHub.astro';
+import { breadcrumbs } from '../../lib/ld';
 
 export function getStaticPaths() {
   return servers.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -19,7 +20,7 @@ const Icon = MCP_ICONS[cat];
 const config = (s as { config?: object | null }).config;
 const json = config ? JSON.stringify({ mcpServers: { [s.name]: config } }, null, 2) : null;
 ---
-<Base title={`${s.name} MCP server · skilldir`} description={s.description || `${s.name} MCP server`} type="article">
+<Base title={`${s.name} MCP server · skilldir`} description={s.description || `${s.name} MCP server`} type="article" jsonLd={breadcrumbs(Astro.site, ['MCP servers', '/mcp/'], [s.name, `/mcp/${s.id}/`])}>
   <main class="wrap detail dom" style={`--h:${MCP_CATEGORIES[cat]}`}>
     <div class="glow"></div>
     <a class="back" href="/mcp/"><ArrowLeft size={14} />All MCP servers</a>

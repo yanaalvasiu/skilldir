@@ -6,6 +6,8 @@ import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import { DOMAINS, DOMAIN_NAMES, type Domain } from '../../../data/domains';
 import { ICONS } from '../../../data/domain-icons';
 import { skillItems } from '../../../lib/items';
+import { INTROS } from '../../../data/category-intros';
+import { breadcrumbs } from '../../../lib/ld';
 import { order, slug } from '../../../lib/rank';
 
 export function getStaticPaths({ paginate }: { paginate: any }) {
@@ -17,10 +19,11 @@ const { page, d } = Astro.props as { page: any; d: Domain };
 const to = (n: number) => `/category/${slug(d)}/${n > 1 ? `${n}/` : ''}`;
 const title = `${d}${page.currentPage > 1 ? `, page ${page.currentPage}` : ''} · Agent skills · skilldir`;
 ---
-<Base title={title} description={`${page.total} ${d} agent skills (SKILL.md), ranked and refreshed daily.`}>
+<Base title={title} description={`${INTROS[d]} ${page.total} SKILL.md files, ranked daily.`} noindex={page.total === 0} jsonLd={breadcrumbs(Astro.site, ['Skills', '/'], [d, to(1)])}>
   <main class="wrap detail">
     <a class="back" href="/#browse"><ArrowLeft size={14} />Search all skills</a>
     <h1>{d}</h1>
+    {page.currentPage === 1 && <p class="lead">{INTROS[d]}</p>}
     <p class="meta">{page.total} skills</p>
     <ul class="list">
       {page.data.map((i: any) => <Row item={i} hue={DOMAINS[d]} icon={ICONS[d]} />)}

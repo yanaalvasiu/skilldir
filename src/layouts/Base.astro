@@ -1,6 +1,6 @@
 ---
-interface Props { title?: string; description?: string; type?: 'website' | 'article'; jsonLd?: object }
-const { title = 'skilldir · Agent skills and MCP servers, ranked', description = 'A ranked directory of agent skills (SKILL.md) and MCP servers, refreshed daily by stars and 7-day growth.', type = 'website', jsonLd } = Astro.props;
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; jsonLd?: object; noindex?: boolean }
+const { title = 'skilldir · Agent skills and MCP servers, ranked', description = 'A ranked directory of agent skills (SKILL.md) and MCP servers, refreshed daily by stars and 7-day growth.', type = 'website', jsonLd, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const desc = description.length > 160 ? description.slice(0, 157).trimEnd() + '…' : description;
@@ -23,8 +23,8 @@ const on = (h: string) => (path === h ? 'page' : undefined);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#fcfcfc" />
     <meta property="og:site_name" content="skilldir" />
     <meta property="og:type" content={type} />
