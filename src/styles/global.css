@@ -248,6 +248,12 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 
 /* 404 */
 .lost h1 span { color: var(--muted); }
-.lost .card code { white-space: pre-wrap; }
 .lost .card b { color: var(--accent); font-weight: 500; }
 .lost .btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; }
+
+.card code { white-space: pre-wrap; }
+.note { margin-top: 8px; color: var(--muted); font-size: 12px; }
+.note code { font-family: var(--mono); }
+a.tag:hover { text-decoration: underline; }
+.pager { display: flex; justify-content: space-between; margin-top: 20px; font-size: 13px; color: var(--muted); }
+.pager a { color: var(--fg); }

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { DOMAINS } from '../../data/domains';
 import { ICONS } from '../../data/domain-icons';
+import { slug } from '../../lib/rank';
 import { existsSync } from 'node:fs';
 import Download from '@lucide/astro/icons/download';
 import skills from '../../data/skills-index.json';
@@ -19,10 +20,12 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props;
 const Icon = ICONS[s.domain];
-const dir = s.rawUrl.split('/HEAD/')[1].replace(/SKILL\.md$/, '').replace(/\/$/, '');
-const ghUrl = `https://github.com/${s.repo}${dir ? `/tree/HEAD/${dir}` : ''}`;
-// 'partial' is written by the sync; an index without it is treated as partial
-const hasZip = (s as { partial?: boolean }).partial === false && existsSync(`public/dl/${s.id}.zip`);
+// path, sha and partial are written by the sync; an index from before them has none
+const { path, sha, partial } = s as { path?: string; sha?: string | null; partial?: boolean };
+const dir = path ?? s.rawUrl.split('/HEAD/')[1].replace(/SKILL\.md$/, '').replace(/\/$/, '');
+const ghUrl = `https://github.com/${s.repo}${dir || sha ? `/tree/${sha ?? 'HEAD'}/${dir}` : ''}`;
+// an unknown 'partial' is treated as partial
+const hasZip = partial === false && existsSync(`public/dl/${s.id}.zip`);
 const md = bodies[`../../data/skills/${s.id}.md`] ?? '';
 const manual = hasZip
   ? `mkdir -p .claude/skills && curl -fsSL ${new URL(`/dl/${s.id}.zip`, Astro.site)} -o .claude/skills/${s.id}.zip && unzip -o .claude/skills/${s.id}.zip -d .claude/skills && rm .claude/skills/${s.id}.zip`
@@ -50,7 +53,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       <div>
         <h1>{s.name}</h1>
         <div class="meta">
-          <span class="tag"><Icon size={12} />{s.domain}</span>
+          <a class="tag" href={`/category/${slug(s.domain)}/`}><Icon size={12} />{s.domain}</a>
           <span><Star size={12} />{s.stars.toLocaleString('en')}</span>
           <a href={`https://github.com/${s.repo}`}><GitHub size={12} />{s.repo}</a>
           {s.license && <span>{s.license}</span>}
@@ -61,6 +64,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
     <p class="lead">{s.description}</p>
     <a class="links-a" href={ghUrl} target="_blank" rel="noopener"><GitHub size={14} />View on GitHub<ArrowUpRight size={12} /></a>
     {s.hasScripts && <p class="callout"><TriangleExclamationPoint size={14} />Bundles executable scripts. Read before installing.</p>}
+    {partial && <p class="callout"><TriangleExclamationPoint size={14} />Only part of this skill was scanned for malware. Read it before installing.</p>}
 
     {md && (
       <>
@@ -83,6 +87,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       </div>
       <code id="cmd">{cmds[0].cmd}</code>
     </div>
+    {sha && <p class="note">Pinned to commit <code>{sha.slice(0, 7)}</code>, the version listed here.</p>}
   </main>
   <script is:inline>
     const code = document.getElementById('cmd'), tabs = [...document.querySelectorAll('.tab')];

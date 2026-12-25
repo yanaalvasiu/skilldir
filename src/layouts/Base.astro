@@ -12,6 +12,7 @@ import GitHub from '../components/GitHub.astro';
 import Sun from '@lucide/astro/icons/sun';
 import Moon from '@lucide/astro/icons/moon';
 import { DOMAIN_NAMES } from '../data/domains';
+import { slug } from '../lib/rank';
 const path = Astro.url.pathname;
 const on = (h: string) => (path === h ? 'page' : undefined);
 ---
@@ -65,7 +66,7 @@ const on = (h: string) => (path === h ? 'page' : undefined);
       <a href="/" aria-current={on('/')}>Skills</a>
       <a href="/mcp/" aria-current={on('/mcp/')}>MCP servers</a>
       <p class="sh">Categories</p>
-      {DOMAIN_NAMES.map((d) => <a href={`/?d=${d}#browse`}>{d}</a>)}
+      {DOMAIN_NAMES.map((d) => <a href={`/category/${slug(d)}/`} aria-current={path.startsWith(`/category/${slug(d)}/`) ? 'page' : undefined}>{d}</a>)}
     </aside>
     <slot />
     <footer>
