@@ -7,6 +7,9 @@ import { isOpen, frontLicense } from '../../lib/license';
 import { existsSync } from 'node:fs';
 import Download from '@lucide/astro/icons/download';
 import skills from '../../data/skills-index.json';
+import Row from '../../components/Row.astro';
+import { skillItems } from '../../lib/items';
+import { relatedItems } from '../../lib/related';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Copy from '@lucide/astro/icons/copy';
 import Star from '@lucide/astro/icons/star';
@@ -17,9 +20,10 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 const bodies = import.meta.glob('../../data/skills/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export function getStaticPaths() {
-  return skills.map((s) => ({ params: { id: s.id }, props: { s } }));
+  const related = relatedItems(skillItems);
+  return skills.map((s) => ({ params: { id: s.id }, props: { s, related: related.get(`/skills/${s.id}/`) ?? [] } }));
 }
-const { s } = Astro.props;
+const { s, related } = Astro.props;
 const Icon = ICONS[s.domain];
 // path, sha and partial are written by the sync; an index from before them has none
 const { path, sha, partial, warning } = s as { path?: string; sha?: string | null; partial?: boolean; warning?: string | null };
@@ -94,6 +98,13 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       <code id="cmd">{cmds[0].cmd}</code>
     </div>
     {sha && <p class="note">Pinned to commit <code>{sha.slice(0, 7)}</code>, the version listed here.</p>}
+
+    {related.length > 0 && (
+      <>
+        <h2 class="sec">Related skills</h2>
+        <ul class="list">{related.map((r) => <Row item={r} hue={DOMAINS[r.cat as keyof typeof DOMAINS]} icon={ICONS[r.cat as keyof typeof ICONS]} />)}</ul>
+      </>
+    )}
   </main>
   <script is:inline>
     const code = document.getElementById('cmd'), tabs = [...document.querySelectorAll('.tab')];

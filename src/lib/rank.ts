@@ -40,6 +40,41 @@ export function spread<T extends { repo: string }>(list: T[], page = 15, max = 2
 
 export const order = <T extends Item>(items: T[], sort = 'top') => spread([...items].sort(BY[sort]));
 
+/** Items containing every word, best name matches first; ties keep the order given. */
+export function search<T extends Item>(items: T[], query: string): T[] {
+  const plain = (s: string) => s.toLowerCase().replace(/-/g, ' ');
+  const words = plain(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return items;
+  const phrase = words.join(' ');
+  return items
+    .map((item) => {
+      const name = plain(item.name), tags = plain(item.tags.join(' ')), rest = plain(`${item.repo} ${item.description}`);
+      const hits = words.map((w) => (name.includes(w) ? 100 : tags.includes(w) ? 20 : rest.includes(w) ? 5 : 0));
+      const score = hits.every(Boolean) ? hits.reduce((a, b) => a + b, name === phrase ? 1000 : name.startsWith(phrase) ? 500 : 0) : 0;
+      return { item, score };
+    })
+    .filter((x) => x.score)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.item);
+}
+
+/** What a list shows. A search is not spread across repos: the best match has to come first. */
+export function view<T extends Item>(items: T[], query: string, sort = 'top'): T[] {
+  if (!query.trim()) return order(items, sort);
+  const sorted = [...items].sort(BY[sort]);
+  if (sort === 'top') return search(sorted, query);
+  const found = new Set(search(sorted, query));
+  return sorted.filter((i) => found.has(i));
+}
+
+/** Items listed in the last `days` days of the data, newest first. */
+export function newlyListed<T extends Item>(items: T[], days = 7): T[] {
+  const latest = items.reduce((max, i) => (i.added > max ? i.added : max), '');
+  if (!latest) return [];
+  const since = new Date(Date.parse(latest) - (days - 1) * 864e5).toISOString().slice(0, 10);
+  return items.filter((i) => i.added >= since).sort(BY.newest);
+}
+
 /** Flame only the repos growing faster than 90% of the others. */
 export function markHot<T extends Item>(items: T[]): T[] {
   const growth = [...new Map(items.map((i) => [i.repo, i.delta])).values()].sort((a, b) => a - b);
