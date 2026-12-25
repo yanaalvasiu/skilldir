@@ -20,7 +20,7 @@ interface Props {
 const { items, src, cats, icons, noun, pageSize = 15 } = Astro.props;
 const present = Object.keys(cats).filter((c) => items.some((i) => i.cat === c));
 const first = order(items).slice(0, pageSize);
-const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', href: '', stars: 0, delta: 0, rank: 0, updatedAt: 0, hot: true };
+const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', href: '', stars: 0, delta: 0, rank: 0, updatedAt: 0, added: '', hot: true };
 ---
 <main class="wrap" id="browse" data-page={pageSize} data-src={src} data-total={items.length}>
   <div class="tools">
@@ -28,8 +28,10 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     <label class="sel" title="Sort by">
       <ArrowUpDown size={14} />
       <select id="sort" aria-label="Sort by">
-        <option value="stars">Stars · all time</option>
+        <option value="top">Top</option>
+        <option value="stars">Repo stars</option>
         <option value="trending">Trending · 7 days</option>
+        <option value="newest">Newly listed</option>
         <option value="recent">Recently updated</option>
       </select>
     </label>
@@ -86,7 +88,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
       .then((data: Item[]) => {
         items = data.map((i) => ({ ...i, q: `${i.name} ${i.description} ${i.tags.join(' ')}`.toLowerCase() }));
         // leave the server-rendered rows alone unless something already asked for a different list
-        if (domain || q.value || limit > PAGE || sort.value !== 'stars') apply();
+        if (domain || q.value || limit > PAGE || sort.value !== 'top') apply();
       })
       .catch(() => {
         loading = false; // the next interaction retries
@@ -124,7 +126,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   chips.find((c) => c.dataset.d === d0)?.click();
 
   // back navigation can restore the search box or sort without firing an event
-  addEventListener('pageshow', () => { if (q.value || sort.value !== 'stars') apply(); });
+  addEventListener('pageshow', () => { if (q.value || sort.value !== 'top') apply(); });
 
   const vl = el('v-list'), vg = el('v-grid');
   const setView = (g: boolean) => {

@@ -17,7 +17,7 @@ const { page, d } = Astro.props as { page: any; d: Domain };
 const to = (n: number) => `/category/${slug(d)}/${n > 1 ? `${n}/` : ''}`;
 const title = `${d}${page.currentPage > 1 ? `, page ${page.currentPage}` : ''} · Agent skills · skilldir`;
 ---
-<Base title={title} description={`${page.total} ${d} agent skills (SKILL.md), ranked by GitHub stars and refreshed daily.`}>
+<Base title={title} description={`${page.total} ${d} agent skills (SKILL.md), ranked and refreshed daily.`}>
   <main class="wrap detail">
     <a class="back" href="/#browse"><ArrowLeft size={14} />Search all skills</a>
     <h1>{d}</h1>

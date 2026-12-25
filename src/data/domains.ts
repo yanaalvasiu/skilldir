@@ -9,6 +9,7 @@ export const DOMAINS = {
   Agents: 25,
   Marketing: 50,
   Documents: 120,
+  Business: 100,
   Coding: 140,
   Media: 5,
   Security: 65,

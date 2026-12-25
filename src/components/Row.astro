@@ -10,5 +10,5 @@ const { item, hue, icon: Icon } = Astro.props;
   <a class="name" href={item.href}>{item.name}</a>
   <span class="desc">{item.description}</span>
   {item.hot && <Flame class="hotico" size={13} />}
-  <span class="stars"><Star size={12} /><span>{fmt(item.stars)}</span></span>
+  <span class="stars" title="Repository stars"><Star size={12} /><span>{fmt(item.stars)}</span></span>
 </li>

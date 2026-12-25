@@ -57,7 +57,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
         <h1>{s.name}</h1>
         <div class="meta">
           <a class="tag" href={`/category/${slug(s.domain)}/`}><Icon size={12} />{s.domain}</a>
-          <span><Star size={12} />{s.stars.toLocaleString('en')}</span>
+          <span><Star size={12} />{s.stars.toLocaleString('en')} repo stars</span>
           <a href={`https://github.com/${s.repo}`}><GitHub size={12} />{s.repo}</a>
           {s.license && <span>{s.license}</span>}
         </div>

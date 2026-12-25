@@ -11,6 +11,7 @@ import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
 import { scanFile, warnText, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
 import { adopt, classify, isScript, pruneHistory } from './lib';
 import { isOpen, frontLicense } from '../src/lib/license';
+import { topScore } from '../src/lib/rank';
 
 const repoRe = /^[\w.-]+\/[\w.-]+$/;
 // Paths come from third-party repos and end up in GraphQL queries and copy-paste shell commands.
@@ -87,10 +88,7 @@ function delta(id: string, stars: number) {
   const base = Object.keys(h).filter((d) => d <= cutoff).sort().pop() ?? Object.keys(h).sort()[0];
   return stars - h[base];
 }
-const rank = (stars: number, d: number, pushedAt: string) => {
-  const days = (Date.now() - Date.parse(pushedAt)) / 864e5;
-  return Math.round((Math.log10(stars + 1) * 100 + d * 2 + Math.max(0, 30 - days)) * 100) / 100;
-};
+const rank = (stars: number, d: number, pushedAt: string) => topScore(stars, d, (Date.now() - Date.parse(pushedAt)) / 864e5);
 
 const gh = { Authorization: `bearer ${token}`, Accept: 'application/vnd.github+json' };
 const trees = new Map<string, Promise<any[] | null>>();
@@ -223,6 +221,9 @@ for (const [i, e] of skillEntries.entries()) {
   try { data = matter(text).data; } catch { console.warn(`skip ${e.repo}/${e.path}: unparsable frontmatter`); continue; }
   const front = Front.safeParse(data);
   if (!front.success) { console.warn(`skip ${e.repo}/${e.path}: bad frontmatter`); continue; }
+  const guess = classify(front.data.name, front.data.description);
+  // for a new skill the text decides; the repo's usual category is the fallback. Listed ones keep theirs
+  if (guess !== 'Other' && (e.domain === 'Other' || (found.includes(e) && guess !== 'Agents'))) e.domain = guess;
   const id = `${e.repo.split('/')[0]}--${front.data.name}`;
   if (seen.has(id)) { console.warn(`skip duplicate ${id}`); continue; }
   seen.add(id);
@@ -238,7 +239,7 @@ for (const [i, e] of skillEntries.entries()) {
   skills.push({
     id, repo: e.repo, name: front.data.name, description: front.data.description,
     path: e.path, sha: shas.get(e.repo) ?? null, addedAt,
-    domain: e.domain === 'Other' ? classify(front.data.name, front.data.description) : e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
+    domain: e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, hasScripts: !!r.sc, compatibility: front.data.compatibility ?? null,
     rawUrl: `https://raw.githubusercontent.com/${e.repo}/${ref(e.repo)}/${p}SKILL.md`,
     installCmd: `npx skills add https://github.com/${e.repo}${shas.has(e.repo) ? `/tree/${shas.get(e.repo)}` : ''} --skill ${front.data.name}`,
