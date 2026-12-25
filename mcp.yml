@@ -1,12 +1,12 @@
 # Hand-curated MCP servers. `category`: Dev, Browser, Docs, Data, Cloud, Design, Productivity, Search, Security, Other
 # Optional: `name`, `description` to override the GitHub values. `config` is the install entry,
-# copied from the server's README (never guess it); without one the page links to the README.
+# based on the server's README (never guess it); without one the page links to the README.
 - repo: modelcontextprotocol/servers
   category: Dev
   name: reference-servers
 - repo: github/github-mcp-server
   category: Dev
-  config: { type: http, url: https://api.githubcopilot.com/mcp/ }
+  config: { type: http, url: https://api.githubcopilot.com/mcp/, headers: { Authorization: Bearer YOUR_GITHUB_PAT } }
 - repo: oraios/serena
   category: Dev
 - repo: getsentry/sentry-mcp

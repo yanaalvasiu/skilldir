@@ -26,5 +26,5 @@ const catCount = new Set(servers.map((s) => s.category)).size;
       </div>
     </div>
   </section>
-  <Browse items={mcpItems} src="/mcp.json" cats={MCP_CATEGORIES} icons={MCP_ICONS} noun="servers" />
+  <Browse items={mcpItems} src="/mcp.json" cats={MCP_CATEGORIES} icons={MCP_ICONS} noun="servers" pageSize={mcpItems.length} />
 </Base>

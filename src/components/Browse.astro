@@ -61,6 +61,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
   let items: (Item & { q: string })[] | null = null;
   let domain = '', limit = PAGE;
+  const emptyText = empty.textContent;
 
   // Item text comes from third-party repos: only ever set it as textContent.
   const row = (s: Item) => {
@@ -75,13 +76,33 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     return li;
   };
 
+  // The full list is downloaded only once something needs it.
+  let loading = false;
+  const load = () => {
+    if (items || loading) return;
+    loading = true;
+    fetch(root.dataset.src!)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data: Item[]) => {
+        items = data.map((i) => ({ ...i, q: `${i.name} ${i.description} ${i.tags.join(' ')}`.toLowerCase() }));
+        // leave the server-rendered rows alone unless something already asked for a different list
+        if (domain || q.value || limit > PAGE || sort.value !== 'stars') apply();
+      })
+      .catch(() => {
+        loading = false; // the next interaction retries
+        empty.textContent = 'Could not load the full list. Try again.';
+        empty.hidden = false;
+      });
+  };
+
   // filter -> order -> show the first `limit` matches; "View more" reveals the next page
   const apply = () => {
-    if (!items) return; // still loading: runs again when the list arrives
+    if (!items) return load(); // runs again when the list arrives
     const t = q.value.trim().toLowerCase();
     const matches = order(items.filter((i) => (!domain || i.cat === domain) && (!t || i.q.includes(t))), sort.value);
     const shown = matches.slice(0, limit);
     list.replaceChildren(...shown.map(row));
+    empty.textContent = emptyText;
     empty.hidden = matches.length > 0;
     more.hidden = matches.length <= shown.length;
     el('left').textContent = `(${matches.length - shown.length} more)`;
@@ -89,6 +110,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const reset = () => { limit = PAGE; apply(); };
 
   q.oninput = reset;
+  q.onfocus = load; // start early, so typing filters at once
   sort.onchange = reset;
   chips.forEach((c) => (c.onclick = () => {
     domain = c.dataset.d!;
@@ -101,18 +123,8 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const d0 = new URLSearchParams(location.search).get('d');
   chips.find((c) => c.dataset.d === d0)?.click();
 
-  fetch(root.dataset.src!)
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-    .then((data: Item[]) => {
-      items = data.map((i) => ({ ...i, q: `${i.name} ${i.description} ${i.tags.join(' ')}`.toLowerCase() }));
-      // leave the server-rendered rows alone unless something already asked for a different list
-      if (domain || q.value || limit > PAGE || sort.value !== 'stars') apply();
-    })
-    .catch(() => {
-      empty.textContent = 'Could not load the full list. Reload to try again.';
-      empty.hidden = false;
-      more.hidden = true;
-    });
+  // back navigation can restore the search box or sort without firing an event
+  addEventListener('pageshow', () => { if (q.value || sort.value !== 'stars') apply(); });
 
   const vl = el('v-list'), vg = el('v-grid');
   const setView = (g: boolean) => {
