@@ -1,31 +1,28 @@
 ---
-// Shared searchable / sortable / paged list for skills and MCP servers.
+// Shared searchable / sortable / paged list for skills and MCP servers. Only the first page is in
+// the HTML; the rest comes from `src` as JSON.
 import ArrowUpDown from '@lucide/astro/icons/arrow-up-down';
 import List from '@lucide/astro/icons/list';
 import LayoutGrid from '@lucide/astro/icons/layout-grid';
 import Search from '@lucide/astro/icons/search';
-import Star from '@lucide/astro/icons/star';
-import Flame from '@lucide/astro/icons/flame';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
+import Row from './Row.astro';
+import { order, type Item } from '../lib/rank';
 
-interface Item {
-  id: string; name: string; description: string; cat: string; tags: string[];
-  stars: number; delta: number; rank: number; updatedAt: string; href: string;
-}
 interface Props {
   items: Item[];
+  src: string;           // JSON with the same items
   cats: Record<string, number>;
   icons: Record<string, any>;
   noun: string;          // "skills" | "servers"
   pageSize?: number;
 }
-const { items, cats, icons, noun, pageSize = 15 } = Astro.props;
-const sorted = [...items].sort((a, b) => b.stars - a.stars);
+const { items, src, cats, icons, noun, pageSize = 15 } = Astro.props;
 const present = Object.keys(cats).filter((c) => items.some((i) => i.cat === c));
-const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
-const external = (h: string) => h.startsWith('http');
+const first = order(items).slice(0, pageSize);
+const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', href: '', stars: 0, delta: 0, rank: 0, updatedAt: 0, hot: true };
 ---
-<main class="wrap" id="browse" data-page={pageSize}>
+<main class="wrap" id="browse" data-page={pageSize} data-src={src} data-total={items.length}>
   <div class="tools">
     <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder={`Search ${noun}`} autocomplete="off" /><kbd class="key" aria-hidden="true">Space</kbd></div>
     <label class="sel" title="Sort by">
@@ -47,76 +44,80 @@ const external = (h: string) => h.startsWith('http');
   </div>
 
   <ul class="list" id="list">
-    {sorted.map((s) => {
-      const I = icons[s.cat];
-      return (
-        <li class:list={['row dom', { hot: s.delta > 0 }]} style={`--h:${cats[s.cat]}`} data-id={s.id} data-domain={s.cat}
-          data-stars={s.stars} data-delta={s.delta} data-rank={s.rank} data-updated={Date.parse(s.updatedAt)}
-          data-q={`${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase()}>
-          <I class="dico" size={15} />
-          <a class="name" href={s.href} {...(external(s.href) ? { target: '_blank', rel: 'noopener' } : {})}>{s.name}</a>
-          <span class="desc">{s.description}</span>
-          {s.delta > 0 && <Flame class="hotico" size={13} />}
-          <span class="stars"><Star size={12} />{fmt(s.stars)}</span>
-        </li>
-      );
-    })}
+    {first.map((i) => <Row item={i} hue={cats[i.cat]} icon={icons[i.cat]} />)}
   </ul>
+  {present.map((c) => <template data-cat={c}><Row item={blank} hue={cats[c]} icon={icons[c]} /></template>)}
   <p class="empty" id="empty" hidden>No {noun} match.</p>
-  <button class="more" id="more" hidden>View more <span id="left"></span><ArrowDown size={14} /></button>
+  <button class="more" id="more" hidden>View more <span id="left">({items.length - first.length} more)</span><ArrowDown size={14} /></button>
 </main>
 
-<script is:inline>
-  const root = document.getElementById('browse');
-  const PAGE = +root.dataset.page;
-  const q = document.getElementById('q'), list = document.getElementById('list');
-  const rows = [...list.querySelectorAll('.row')];
-  const chips = [...document.querySelectorAll('.chip')];
-  const more = document.getElementById('more');
+<script>
+  import { order, fmt, type Item } from '../lib/rank';
+
+  const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const root = el('browse'), list = el('list'), more = el('more'), empty = el('empty');
+  const q = el<HTMLInputElement>('q'), sort = el<HTMLSelectElement>('sort');
+  const PAGE = Number(root.dataset.page);
+  const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
+  let items: (Item & { q: string })[] | null = null;
   let domain = '', limit = PAGE;
 
-  // filter -> keep first `limit` matches visible -> "View more" reveals the next page
+  // Item text comes from third-party repos: only ever set it as textContent.
+  const row = (s: Item) => {
+    const tpl = document.querySelector<HTMLTemplateElement>(`template[data-cat="${CSS.escape(s.cat)}"]`)!;
+    const li = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const a = li.querySelector<HTMLAnchorElement>('.name')!;
+    a.textContent = s.name;
+    a.setAttribute('href', s.href);
+    li.querySelector('.desc')!.textContent = s.description;
+    li.querySelector('.stars span')!.textContent = fmt(s.stars);
+    if (!s.hot) { li.querySelector('.hotico')!.remove(); li.classList.remove('hot'); }
+    return li;
+  };
+
+  // filter -> order -> show the first `limit` matches; "View more" reveals the next page
   const apply = () => {
+    if (!items) return; // still loading: runs again when the list arrives
     const t = q.value.trim().toLowerCase();
-    let matched = 0, shown = 0;
-    list.querySelectorAll('.row').forEach((r) => {
-      const ok = (!domain || r.dataset.domain === domain) && (!t || r.dataset.q.includes(t));
-      if (ok) matched++;
-      const show = ok && matched <= limit;
-      r.hidden = !show;
-      if (show) shown++;
-    });
-    document.getElementById('empty').hidden = matched > 0;
-    more.hidden = matched <= shown;
-    document.getElementById('left').textContent = `(${matched - shown} more)`;
+    const matches = order(items.filter((i) => (!domain || i.cat === domain) && (!t || i.q.includes(t))), sort.value);
+    const shown = matches.slice(0, limit);
+    list.replaceChildren(...shown.map(row));
+    empty.hidden = matches.length > 0;
+    more.hidden = matches.length <= shown.length;
+    el('left').textContent = `(${matches.length - shown.length} more)`;
   };
   const reset = () => { limit = PAGE; apply(); };
 
   q.oninput = reset;
+  sort.onchange = reset;
   chips.forEach((c) => (c.onclick = () => {
-    domain = c.dataset.d;
-    chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+    domain = c.dataset.d!;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
     reset();
   }));
   more.onclick = () => { limit += PAGE; apply(); };
+  more.hidden = Number(root.dataset.total) <= PAGE;
 
   const d0 = new URLSearchParams(location.search).get('d');
   chips.find((c) => c.dataset.d === d0)?.click();
 
-  const by = {
-    stars: (a, b) => b.dataset.stars - a.dataset.stars,
-    trending: (a, b) => b.dataset.delta - a.dataset.delta || b.dataset.rank - a.dataset.rank,
-    recent: (a, b) => b.dataset.updated - a.dataset.updated || b.dataset.rank - a.dataset.rank,
-  };
-  document.getElementById('sort').onchange = (e) => {
-    list.append(...[...rows].sort(by[e.target.value]));
-    reset();
-  };
+  fetch(root.dataset.src!)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then((data: Item[]) => {
+      items = data.map((i) => ({ ...i, q: `${i.name} ${i.description} ${i.tags.join(' ')}`.toLowerCase() }));
+      // leave the server-rendered rows alone unless something already asked for a different list
+      if (domain || q.value || limit > PAGE || sort.value !== 'stars') apply();
+    })
+    .catch(() => {
+      empty.textContent = 'Could not load the full list. Reload to try again.';
+      empty.hidden = false;
+      more.hidden = true;
+    });
 
-  const vl = document.getElementById('v-list'), vg = document.getElementById('v-grid');
-  const setView = (g) => {
+  const vl = el('v-list'), vg = el('v-grid');
+  const setView = (g: boolean) => {
     list.classList.toggle('grid', g);
-    vl.setAttribute('aria-pressed', !g); vg.setAttribute('aria-pressed', g);
+    vl.setAttribute('aria-pressed', String(!g)); vg.setAttribute('aria-pressed', String(g));
     localStorage.setItem('view', g ? 'grid' : 'list');
   };
   vl.onclick = () => setView(false); vg.onclick = () => setView(true);
@@ -126,5 +127,4 @@ const external = (h: string) => h.startsWith('http');
     const idle = document.activeElement === document.body || document.activeElement === document.documentElement;
     if (e.key === ' ' && idle && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); q.focus(); }
   });
-  apply();
 </script>
