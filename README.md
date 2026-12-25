@@ -22,6 +22,10 @@ npm run build      # static output in dist/
 
 The workflow needs two GitHub Actions secrets: `CLOUDFLARE_API_TOKEN` (Pages edit) and `CLOUDFLARE_ACCOUNT_ID`.
 
+## License
+
+The site's code is MIT (see `LICENSE`). That does not cover listed skills: each belongs to its author. The sync copies a skill's text and files only when its license clearly allows it, and links to GitHub otherwise. To have a skill removed, open an issue.
+
 ## Security notes
 
 - The site is fully static: no server code, database or user input.

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { DOMAINS } from '../../data/domains';
 import { ICONS } from '../../data/domain-icons';
 import { slug } from '../../lib/rank';
+import { isOpen, frontLicense } from '../../lib/license';
 import { existsSync } from 'node:fs';
 import Download from '@lucide/astro/icons/download';
 import skills from '../../data/skills-index.json';
@@ -24,9 +25,11 @@ const Icon = ICONS[s.domain];
 const { path, sha, partial } = s as { path?: string; sha?: string | null; partial?: boolean };
 const dir = path ?? s.rawUrl.split('/HEAD/')[1].replace(/SKILL\.md$/, '').replace(/\/$/, '');
 const ghUrl = `https://github.com/${s.repo}${dir || sha ? `/tree/${sha ?? 'HEAD'}/${dir}` : ''}`;
+const text = bodies[`../../data/skills/${s.id}.md`] ?? '';
+const open = (s as { open?: boolean }).open ?? isOpen(s.license, frontLicense(text), null);
+const md = open ? text : '';
 // an unknown 'partial' is treated as partial
-const hasZip = partial === false && existsSync(`public/dl/${s.id}.zip`);
-const md = bodies[`../../data/skills/${s.id}.md`] ?? '';
+const hasZip = open && partial === false && existsSync(`public/dl/${s.id}.zip`);
 const manual = hasZip
   ? `mkdir -p .claude/skills && curl -fsSL ${new URL(`/dl/${s.id}.zip`, Astro.site)} -o .claude/skills/${s.id}.zip && unzip -o .claude/skills/${s.id}.zip -d .claude/skills && rm .claude/skills/${s.id}.zip`
   : `mkdir -p .claude/skills/${s.name} && curl -fsSL ${s.rawUrl} -o .claude/skills/${s.name}/SKILL.md`;
@@ -65,6 +68,8 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
     <a class="links-a" href={ghUrl} target="_blank" rel="noopener"><GitHub size={14} />View on GitHub<ArrowUpRight size={12} /></a>
     {s.hasScripts && <p class="callout"><TriangleExclamationPoint size={14} />Bundles executable scripts. Read before installing.</p>}
     {partial && <p class="callout"><TriangleExclamationPoint size={14} />Only part of this skill was scanned for malware. Read it before installing.</p>}
+
+    {!open && <p class="note">No license here clearly allows copying this skill, so read its SKILL.md on <a class="links-a" href={ghUrl} target="_blank" rel="noopener">GitHub</a>.</p>}
 
     {md && (
       <>
