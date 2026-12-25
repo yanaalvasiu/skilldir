@@ -6,14 +6,14 @@
     "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
     "category": "Security",
     "tags": [],
-    "stars": 510149,
-    "starsDelta7d": 6691,
-    "updatedAt": "2026-12-25T06:02:53Z",
+    "stars": 510368,
+    "starsDelta7d": 6910,
+    "updatedAt": "2026-12-25T11:56:50Z",
     "license": "MIT",
     "url": "https://github.com/morluto/rea",
     "config": null,
     "homepage": "https://rea.tools",
-    "rankScore": 753.79
+    "rankScore": 754.37
   },
   {
     "id": "D4Vinci--Scrapling",
@@ -22,14 +22,14 @@
     "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
     "category": "Browser",
     "tags": [],
-    "stars": 110502,
-    "starsDelta7d": 691,
+    "stars": 110527,
+    "starsDelta7d": 716,
     "updatedAt": "2026-12-25T02:28:09Z",
     "license": "BSD-3-Clause",
     "url": "https://github.com/D4Vinci/Scrapling",
     "config": null,
     "homepage": "https://scrapling.readthedocs.io/en/latest/",
-    "rankScore": 647.79
+    "rankScore": 648.17
   },
   {
     "id": "mksglu--context-mode",
@@ -38,14 +38,14 @@
     "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
     "category": "Dev",
     "tags": [],
-    "stars": 44371,
-    "starsDelta7d": 2038,
-    "updatedAt": "2026-12-25T03:27:14Z",
+    "stars": 44419,
+    "starsDelta7d": 2086,
+    "updatedAt": "2026-12-25T07:42:37Z",
     "license": "NOASSERTION",
     "url": "https://github.com/mksglu/context-mode",
     "config": null,
     "homepage": "https://contextmode.ai/engine",
-    "rankScore": 626.98
+    "rankScore": 627.36
   },
   {
     "id": "ChromeDevTools--chrome-devtools-mcp",
@@ -54,8 +54,8 @@
     "description": "Chrome DevTools for coding agents",
     "category": "Browser",
     "tags": [],
-    "stars": 64655,
-    "starsDelta7d": 754,
+    "stars": 64686,
+    "starsDelta7d": 785,
     "updatedAt": "2026-12-24T10:13:33Z",
     "license": "BSD-3-Clause",
     "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
@@ -67,7 +67,7 @@
       ]
     },
     "homepage": "https://developer.chrome.com/docs/devtools/agents",
-    "rankScore": 625.35
+    "rankScore": 625.83
   },
   {
     "id": "upstash--context7",
@@ -76,9 +76,9 @@
     "description": "Context7 Platform -- Up-to-date docs for AI agents",
     "category": "Docs",
     "tags": [],
-    "stars": 66926,
-    "starsDelta7d": 335,
-    "updatedAt": "2026-12-24T21:28:42Z",
+    "stars": 66944,
+    "starsDelta7d": 353,
+    "updatedAt": "2026-12-25T11:14:59Z",
     "license": "MIT",
     "url": "https://github.com/upstash/context7",
     "config": {
@@ -89,7 +89,7 @@
       }
     },
     "homepage": "https://context7.com",
-    "rankScore": 613.26
+    "rankScore": 614.5
   },
   {
     "id": "modelcontextprotocol--servers",
@@ -98,14 +98,14 @@
     "description": "Model Context Protocol Reference Servers",
     "category": "Dev",
     "tags": [],
-    "stars": 93159,
-    "starsDelta7d": 169,
+    "stars": 93168,
+    "starsDelta7d": 178,
     "updatedAt": "2026-12-21T03:41:25Z",
     "license": "NOASSERTION",
     "url": "https://github.com/modelcontextprotocol/servers",
     "config": null,
     "homepage": "https://modelcontextprotocol.io",
-    "rankScore": 612.04
+    "rankScore": 612.7
   },
   {
     "id": "DeusData--codebase-memory-mcp",
@@ -114,9 +114,9 @@
     "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
     "category": "Dev",
     "tags": [],
-    "stars": 50361,
-    "starsDelta7d": 231,
-    "updatedAt": "2026-12-25T05:27:16Z",
+    "stars": 50371,
+    "starsDelta7d": 241,
+    "updatedAt": "2026-12-25T11:34:49Z",
     "license": "MIT",
     "url": "https://github.com/DeusData/codebase-memory-mcp",
     "config": {
@@ -127,7 +127,7 @@
       ]
     },
     "homepage": "https://deusdata.github.io/codebase-memory-mcp/",
-    "rankScore": 594.8
+    "rankScore": 595.56
   },
   {
     "id": "microsoft--playwright-mcp",
@@ -136,8 +136,8 @@
     "description": "Playwright MCP server",
     "category": "Browser",
     "tags": [],
-    "stars": 41441,
-    "starsDelta7d": 242,
+    "stars": 41451,
+    "starsDelta7d": 252,
     "updatedAt": "2026-12-23T16:55:22Z",
     "license": "Apache-2.0",
     "url": "https://github.com/microsoft/playwright-mcp",
@@ -148,7 +148,7 @@
       ]
     },
     "homepage": "https://www.npmjs.com/package/@playwright/mcp",
-    "rankScore": 585.62
+    "rankScore": 586.09
   },
   {
     "id": "github--github-mcp-server",
@@ -157,8 +157,8 @@
     "description": "GitHub's official MCP Server",
     "category": "Dev",
     "tags": [],
-    "stars": 35532,
-    "starsDelta7d": 174,
+    "stars": 35537,
+    "starsDelta7d": 179,
     "updatedAt": "2026-12-24T16:24:22Z",
     "license": "MIT",
     "url": "https://github.com/github/github-mcp-server",
@@ -170,7 +170,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 574.22
+    "rankScore": 574.46
   },
   {
     "id": "oraios--serena",
@@ -179,14 +179,14 @@
     "description": "A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent",
     "category": "Dev",
     "tags": [],
-    "stars": 32515,
-    "starsDelta7d": 169,
+    "stars": 32517,
+    "starsDelta7d": 171,
     "updatedAt": "2026-12-23T10:13:25Z",
     "license": "NOASSERTION",
     "url": "https://github.com/oraios/serena",
     "config": null,
     "homepage": "https://oraios.github.io/serena",
-    "rankScore": 568.6
+    "rankScore": 568.56
   },
   {
     "id": "czlonkowski--n8n-mcp",
@@ -195,14 +195,14 @@
     "description": "MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n instance",
     "category": "Productivity",
     "tags": [],
-    "stars": 23452,
-    "starsDelta7d": 30,
+    "stars": 23455,
+    "starsDelta7d": 33,
     "updatedAt": "2026-12-23T11:09:49Z",
     "license": "MIT",
     "url": "https://github.com/czlonkowski/n8n-mcp",
     "config": null,
     "homepage": "https://www.n8n-mcp.com/",
-    "rankScore": 524.89
+    "rankScore": 526.25
   },
   {
     "id": "GLips--Figma-Context-MCP",
@@ -211,8 +211,8 @@
     "description": "MCP server to provide Figma layout information to AI coding agents like Cursor",
     "category": "Design",
     "tags": [],
-    "stars": 16485,
-    "starsDelta7d": 27,
+    "stars": 16486,
+    "starsDelta7d": 28,
     "updatedAt": "2026-12-20T06:26:13Z",
     "license": "MIT",
     "url": "https://github.com/GLips/Figma-Context-MCP",
@@ -228,7 +228,7 @@
       }
     },
     "homepage": "https://www.framelink.ai/",
-    "rankScore": 504.61
+    "rankScore": 504.98
   },
   {
     "id": "mendableai--firecrawl-mcp-server",
@@ -237,8 +237,8 @@
     "description": "Official Firecrawl MCP server, the context API for AI agents: search, scrape, and interact with the web, plus parse, crawl, map, Agent and Monitor, from any MCP client.",
     "category": "Search",
     "tags": [],
-    "stars": 8135,
-    "starsDelta7d": 46,
+    "stars": 8136,
+    "starsDelta7d": 47,
     "updatedAt": "2026-12-25T05:44:48Z",
     "license": "MIT",
     "url": "https://github.com/mendableai/firecrawl-mcp-server",
@@ -253,7 +253,7 @@
       }
     },
     "homepage": "https://firecrawl.dev",
-    "rankScore": 487.91
+    "rankScore": 488.04
   },
   {
     "id": "ahujasid--mcp-for-blender",
@@ -262,7 +262,7 @@
     "description": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
     "category": "Design",
     "tags": [],
-    "stars": 41225,
+    "stars": 41273,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-21T11:01:24Z",
     "license": "GPL-3.0",
@@ -274,7 +274,7 @@
       ]
     },
     "homepage": "https://www.mcp-for-blender.com/",
-    "rankScore": 487.72
+    "rankScore": 487.53
   },
   {
     "id": "awslabs--mcp",
@@ -290,7 +290,7 @@
     "url": "https://github.com/awslabs/mcp",
     "config": null,
     "homepage": "https://awslabs.github.io/mcp/",
-    "rankScore": 485.02
+    "rankScore": 484.78
   },
   {
     "id": "apify--apify-mcp-server",
@@ -299,7 +299,7 @@
     "description": "The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools available on the Apify Store.",
     "category": "Search",
     "tags": [],
-    "stars": 22393,
+    "stars": 22425,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-24T09:34:16Z",
     "license": "MIT",
@@ -309,7 +309,7 @@
       "url": "https://mcp.apify.com"
     },
     "homepage": "https://mcp.apify.com",
-    "rankScore": 464.16
+    "rankScore": 463.98
   },
   {
     "id": "googleapis--mcp-toolbox",
@@ -318,7 +318,7 @@
     "description": "MCP Toolbox for Databases is an open source MCP server for databases.",
     "category": "Data",
     "tags": [],
-    "stars": 17359,
+    "stars": 17361,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-24T16:49:56Z",
     "license": "Apache-2.0",
@@ -333,7 +333,7 @@
       ]
     },
     "homepage": "https://mcp-toolbox.dev/documentation/introduction/",
-    "rankScore": 453.4
+    "rankScore": 453.16
   },
   {
     "id": "CoplayDev--unity-mcp",
@@ -342,14 +342,14 @@
     "description": "Unity MCP acts as a bridge between AI assistants and your Unity Editor. Give your LLM tools to manage assets, control scenes, edit scripts, and automate tasks within Unity.",
     "category": "Dev",
     "tags": [],
-    "stars": 16964,
+    "stars": 16968,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-24T07:07:39Z",
     "license": "MIT",
     "url": "https://github.com/CoplayDev/unity-mcp",
     "config": null,
     "homepage": "https://coplaydev.github.io/unity-mcp/",
-    "rankScore": 452
+    "rankScore": 451.76
   },
   {
     "id": "cloudflare--mcp-server-cloudflare",
@@ -368,7 +368,7 @@
       "url": "https://mcp.cloudflare.com/mcp"
     },
     "homepage": null,
-    "rankScore": 428.17
+    "rankScore": 427.92
   },
   {
     "id": "supabase-community--supabase-mcp",
@@ -387,7 +387,7 @@
       "url": "https://mcp.supabase.com/mcp"
     },
     "homepage": "https://supabase.com/mcp",
-    "rankScore": 419.41
+    "rankScore": 419.17
   },
   {
     "id": "stripe--agent-toolkit",
@@ -406,7 +406,7 @@
       "url": "https://mcp.stripe.com"
     },
     "homepage": "https://docs.stripe.com/agents",
-    "rankScore": 419.05
+    "rankScore": 418.81
   },
   {
     "id": "BrowserMCP--mcp",
@@ -422,7 +422,7 @@
     "url": "https://github.com/BrowserMCP/mcp",
     "config": null,
     "homepage": "https://browsermcp.io",
-    "rankScore": 416.64
+    "rankScore": 416.39
   },
   {
     "id": "makenotion--notion-mcp-server",
@@ -447,7 +447,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 415.35
+    "rankScore": 415.11
   },
   {
     "id": "zilliztech--claude-context",
@@ -481,7 +481,7 @@
     "description": "MCP Server for Ghidra",
     "category": "Security",
     "tags": [],
-    "stars": 12393,
+    "stars": 12395,
     "starsDelta7d": 0,
     "updatedAt": "2026-10-10T20:08:37Z",
     "license": "Apache-2.0",
@@ -497,7 +497,7 @@
       ]
     },
     "homepage": null,
-    "rankScore": 409.32
+    "rankScore": 409.33
   },
   {
     "id": "sooperset--mcp-atlassian",
@@ -506,7 +506,7 @@
     "description": "MCP server for Atlassian tools (Confluence, Jira)",
     "category": "Productivity",
     "tags": [],
-    "stars": 6245,
+    "stars": 6246,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-23T14:05:35Z",
     "license": "MIT",
@@ -523,7 +523,7 @@
       }
     },
     "homepage": "https://mcp-atlassian.soomiles.com",
-    "rankScore": 407.9
+    "rankScore": 407.66
   },
   {
     "id": "exa-labs--exa-mcp-server",
@@ -542,7 +542,7 @@
       "url": "https://mcp.exa.ai/mcp"
     },
     "homepage": "https://exa.ai/docs/reference/exa-mcp",
-    "rankScore": 396.92
+    "rankScore": 396.67
   },
   {
     "id": "idosal--git-mcp",
@@ -551,7 +551,7 @@
     "description": "Put an end to code hallucinations! GitMCP is a free, open-source, remote MCP server for any GitHub project",
     "category": "Docs",
     "tags": [],
-    "stars": 8582,
+    "stars": 8584,
     "starsDelta7d": 0,
     "updatedAt": "2026-05-08T14:21:24Z",
     "license": "Apache-2.0",
@@ -561,7 +561,7 @@
       "url": "https://gitmcp.io/OWNER/REPO"
     },
     "homepage": "https://gitmcp.io",
-    "rankScore": 393.36
+    "rankScore": 393.37
   },
   {
     "id": "grafana--mcp-grafana",
@@ -572,7 +572,7 @@
     "tags": [],
     "stars": 3821,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-25T00:27:00Z",
+    "updatedAt": "2026-12-25T06:26:09Z",
     "license": "Apache-2.0",
     "url": "https://github.com/grafana/mcp-grafana",
     "config": {
@@ -595,14 +595,14 @@
     "description": "Control Gmail, Google Calendar, Docs, Sheets, Slides, Chat, Forms, Tasks, Search & Drive with AI - Comprehensive Google Workspace MCP Server & CLI Tool",
     "category": "Productivity",
     "tags": [],
-    "stars": 3694,
+    "stars": 3696,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-23T19:37:51Z",
     "license": "MIT",
     "url": "https://github.com/taylorwilsdon/google_workspace_mcp",
     "config": null,
     "homepage": "https://workspacemcp.com",
-    "rankScore": 385.33
+    "rankScore": 385.1
   },
   {
     "id": "crystaldba--postgres-mcp",
@@ -613,7 +613,7 @@
     "tags": [],
     "stars": 3562,
     "starsDelta7d": 0,
-    "updatedAt": "2026-12-23T18:30:51Z",
+    "updatedAt": "2026-12-25T07:14:50Z",
     "license": "MIT",
     "url": "https://github.com/crystaldba/postgres-mcp",
     "config": {
@@ -627,7 +627,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 383.7
+    "rankScore": 384.98
   },
   {
     "id": "blazickjp--arxiv-mcp-server",
@@ -636,7 +636,7 @@
     "description": "A local MCP server for agent literature work. Original-LaTeX section reads, BibTeX from arXiv metadata, and topic watches. Papers stay on disk. Search is optional.",
     "category": "Search",
     "tags": [],
-    "stars": 3358,
+    "stars": 3360,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-24T22:29:47Z",
     "license": "Apache-2.0",
@@ -648,7 +648,7 @@
       ]
     },
     "homepage": "https://www.pulsemcp.com/servers/blazickjp-arxiv-mcp-server",
-    "rankScore": 382.31
+    "rankScore": 382.09
   },
   {
     "id": "hashicorp--terraform-mcp-server",
@@ -672,7 +672,7 @@
       ]
     },
     "homepage": null,
-    "rankScore": 377.46
+    "rankScore": 377.21
   },
   {
     "id": "perplexityai--modelcontextprotocol",
@@ -681,7 +681,7 @@
     "description": "The official MCP server implementation for the Perplexity API Platform",
     "category": "Search",
     "tags": [],
-    "stars": 2715,
+    "stars": 2716,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-22T23:29:18Z",
     "license": "MIT",
@@ -697,7 +697,7 @@
       }
     },
     "homepage": "https://docs.perplexity.ai/guides/mcp-server",
-    "rankScore": 371.12
+    "rankScore": 370.89
   },
   {
     "id": "tavily-ai--tavily-mcp",
@@ -706,7 +706,7 @@
     "description": "Production ready MCP server with real-time search, extract, map & crawl.",
     "category": "Search",
     "tags": [],
-    "stars": 2546,
+    "stars": 2549,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-24T10:10:44Z",
     "license": "MIT",
@@ -719,7 +719,7 @@
       ]
     },
     "homepage": null,
-    "rankScore": 369.77
+    "rankScore": 369.58
   },
   {
     "id": "getsentry--sentry-mcp",
@@ -730,7 +730,7 @@
     "tags": [],
     "stars": 1010,
     "starsDelta7d": 7,
-    "updatedAt": "2026-12-25T02:11:42Z",
+    "updatedAt": "2026-12-25T11:32:08Z",
     "license": "NOASSERTION",
     "url": "https://github.com/getsentry/sentry-mcp",
     "config": {
@@ -738,7 +738,7 @@
       "url": "https://mcp.sentry.dev/mcp"
     },
     "homepage": "https://mcp.sentry.dev",
-    "rankScore": 366.44
+    "rankScore": 366.58
   },
   {
     "id": "MarkusPfundstein--mcp-obsidian",
@@ -747,7 +747,7 @@
     "description": "MCP server that interacts with Obsidian via the Obsidian rest API community plugin",
     "category": "Productivity",
     "tags": [],
-    "stars": 4589,
+    "stars": 4590,
     "starsDelta7d": 0,
     "updatedAt": "2026-08-31T11:49:01Z",
     "license": "MIT",
@@ -762,7 +762,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 366.18
+    "rankScore": 366.19
   },
   {
     "id": "MicrosoftDocs--mcp",
@@ -771,7 +771,7 @@
     "description": "Official Microsoft Learn MCP Server and CLI tool – powering LLMs and AI agents with real-time, trusted Microsoft docs & code samples.",
     "category": "Docs",
     "tags": [],
-    "stars": 2067,
+    "stars": 2068,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-23T03:03:55Z",
     "license": "CC-BY-4.0",
@@ -781,7 +781,7 @@
       "url": "https://learn.microsoft.com/api/mcp"
     },
     "homepage": "https://learn.microsoft.com",
-    "rankScore": 359.43
+    "rankScore": 359.2
   },
   {
     "id": "Flux159--mcp-server-kubernetes",
@@ -802,7 +802,7 @@
       ]
     },
     "homepage": "https://www.npmjs.com/package/mcp-server-kubernetes",
-    "rankScore": 350.08
+    "rankScore": 349.84
   },
   {
     "id": "qdrant--mcp-server-qdrant",
@@ -828,7 +828,7 @@
       }
     },
     "homepage": "https://qdrant.tech",
-    "rankScore": 347.67
+    "rankScore": 347.43
   },
   {
     "id": "brave--brave-search-mcp-server",
@@ -837,7 +837,7 @@
     "description": "",
     "category": "Search",
     "tags": [],
-    "stars": 1661,
+    "stars": 1662,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-20T01:10:00Z",
     "license": "MIT",
@@ -855,7 +855,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 346.86
+    "rankScore": 346.64
   },
   {
     "id": "mongodb-js--mongodb-mcp-server",
@@ -881,7 +881,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 336.59
+    "rankScore": 336.35
   },
   {
     "id": "atlassian--atlassian-mcp-server",
@@ -890,7 +890,7 @@
     "description": "Official remote MCP server for Atlassian. Securely connect Jira, Confluence, Jira Service Management, Bitbucket, and Compass to Claude, ChatGPT, Cursor, VS Code, and other AI tools using OAuth 2.1 or API tokens.",
     "category": "Productivity",
     "tags": [],
-    "stars": 1223,
+    "stars": 1225,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-21T23:29:27Z",
     "license": "Apache-2.0",
@@ -900,7 +900,7 @@
       "url": "https://mcp.atlassian.com/v2/mcp"
     },
     "homepage": "https://atlassian.com/platform/rovo-mcp",
-    "rankScore": 335.5
+    "rankScore": 335.33
   },
   {
     "id": "korotovsky--slack-mcp-server",
@@ -909,14 +909,14 @@
     "description": "The most powerful MCP Slack Server with no permission requirements, Apps support, GovSlack, DMs, Group DMs and smart history fetch logic.",
     "category": "Productivity",
     "tags": [],
-    "stars": 1936,
+    "stars": 1937,
     "starsDelta7d": 0,
     "updatedAt": "2026-07-16T17:14:22Z",
     "license": "MIT",
     "url": "https://github.com/korotovsky/slack-mcp-server",
     "config": null,
     "homepage": null,
-    "rankScore": 328.71
+    "rankScore": 328.74
   },
   {
     "id": "ClickHouse--mcp-clickhouse",
@@ -932,7 +932,7 @@
     "url": "https://github.com/ClickHouse/mcp-clickhouse",
     "config": null,
     "homepage": null,
-    "rankScore": 324.21
+    "rankScore": 323.96
   },
   {
     "id": "neondatabase--mcp-server-neon",
@@ -951,7 +951,7 @@
       "url": "https://mcp.neon.tech/mcp"
     },
     "homepage": "https://mcp-server-neon-jet.vercel.app",
-    "rankScore": 310.01
+    "rankScore": 309.76
   },
   {
     "id": "redis--mcp-redis",
@@ -960,7 +960,7 @@
     "description": "The official Redis MCP Server is a natural language interface designed for agentic applications to manage and search data in Redis efficiently",
     "category": "Data",
     "tags": [],
-    "stars": 653,
+    "stars": 654,
     "starsDelta7d": 0,
     "updatedAt": "2026-12-21T09:07:05Z",
     "license": "MIT",
@@ -976,7 +976,7 @@
       ]
     },
     "homepage": "https://redis.io/docs/latest/integrate/redis-mcp/",
-    "rankScore": 307.69
+    "rankScore": 307.51
   },
   {
     "id": "vercel--next-devtools-mcp",
@@ -998,6 +998,6 @@
       ]
     },
     "homepage": "https://www.npmjs.com/package/next-devtools-mcp",
-    "rankScore": 295.76
+    "rankScore": 295.51
   }
 ]
