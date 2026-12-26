@@ -42,8 +42,14 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     </div>
   </div>
   <div class="chips" id="chips">
+    <button class="chip" aria-pressed="false" data-d="Trending">Trending</button>
     <button class="chip" aria-pressed="true" data-d="">All</button>
     {present.map((c) => <button class="chip" aria-pressed="false" data-d={c}>{c}</button>)}
+  </div>
+
+  <div class="period" id="period" role="group" aria-label="Trending period" hidden>
+    <button class="chip" aria-pressed="true" data-p="trending">Last week</button>
+    <button class="chip" aria-pressed="false" data-p="month">Last month</button>
   </div>
 
   <ul class="list" id="list">
@@ -55,13 +61,15 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
 </main>
 
 <script>
-  import { view, fmt, LANGS, type Item } from '../lib/rank';
+  import { view, rising, fmt, LANGS, type Item } from '../lib/rank';
 
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const root = el('browse'), list = el('list'), more = el('more'), empty = el('empty');
   const q = el<HTMLInputElement>('q'), sort = el<HTMLSelectElement>('sort');
   const PAGE = Number(root.dataset.page);
-  const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
+  const chips = [...document.querySelectorAll<HTMLElement>('#chips .chip')];
+  const periods = [...document.querySelectorAll<HTMLElement>('#period .chip')];
+  let period: 'trending' | 'month' = 'trending';
   let items: Item[] | null = null;
   let domain = '', limit = PAGE, english = false;
   const en = document.getElementById('en'); // only on lists that have other languages
@@ -105,7 +113,10 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   // filter -> order -> show the first `limit` matches; "View more" reveals the next page
   const apply = () => {
     if (!items) return load(); // runs again when the list arrives
-    const matches = view(items.filter((i) => (!domain || i.cat === domain) && !(english && i.lang)), q.value, sort.value);
+    const trend = domain === 'Trending';
+    const pool = items.filter((i) => (!domain || trend || i.cat === domain) && !(english && i.lang));
+    // the Trending tab has its own order, so the sort menu does nothing there
+    const matches = view(trend ? rising(pool, period) : pool, q.value, trend ? period : sort.value);
     const shown = matches.slice(0, limit);
     list.replaceChildren(...shown.map(row));
     empty.textContent = emptyText;
@@ -119,6 +130,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     if (q.value) p.set('q', q.value);
     if (domain) p.set('d', domain);
     if (english) p.set('en', '1');
+    if (domain === 'Trending' && period === 'month') p.set('p', 'month');
     const s = p.toString();
     history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
   };
@@ -130,8 +142,15 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   chips.forEach((c) => (c.onclick = () => {
     domain = c.dataset.d!;
     chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    el('period').hidden = domain !== 'Trending';
+    sort.disabled = domain === 'Trending';
     reset();
   }));
+  const setPeriod = (p: string) => {
+    period = p === 'month' ? 'month' : 'trending';
+    periods.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.p === period)));
+  };
+  periods.forEach((b) => (b.onclick = () => { setPeriod(b.dataset.p!); reset(); }));
   const setEnglish = (on: boolean) => { english = on; en?.setAttribute('aria-pressed', String(on)); };
   if (en) en.onclick = () => { setEnglish(!english); reset(); };
   more.onclick = () => { limit += PAGE; apply(); };
@@ -140,6 +159,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const params = new URLSearchParams(location.search);
   q.value = params.get('q') ?? '';
   setEnglish(!!en && params.get('en') === '1'); // before the chip click, which rewrites the address
+  setPeriod(params.get('p') ?? '');
   const chip = chips.find((c) => c.dataset.d === params.get('d'));
   if (chip) chip.click();
   else if (q.value || english) apply();

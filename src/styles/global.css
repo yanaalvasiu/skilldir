@@ -172,6 +172,10 @@ footer a:hover { color: var(--fg); }
 .view { display: flex; padding: 3px; border-radius: 10px; background: var(--chip); }
 .view button { display: grid; place-items: center; width: 34px; border-radius: 8px; color: var(--muted); transition: all 0.15s; }
 .view button[aria-pressed='true'] { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+.period { display: flex; gap: 16px; margin: -8px 0 12px; }
+.period[hidden] { display: none; }
+.period .chip { padding: 4px 0; font-size: 13px; }
+.sel:has(select:disabled) { opacity: 0.4; }
 .lang { text-transform: uppercase; align-self: center; flex: none; }
 .en { border: 0; border-radius: 10px; background: var(--chip); color: var(--muted); font-size: 13px; padding: 0 12px; white-space: nowrap; }
 .en[aria-pressed='true'] { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }

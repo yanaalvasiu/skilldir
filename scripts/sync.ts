@@ -81,10 +81,11 @@ const history: Record<string, Record<string, number>> = existsSync(histPath)
   ? JSON.parse(readFileSync(histPath, 'utf8'))
   : {};
 
-function delta(id: string, stars: number) {
+// growth over `days`, or since the oldest snapshot while there is less history than that
+function delta(id: string, stars: number, days = 7) {
   const h = (history[id] ??= {});
   h[today] = stars;
-  const cutoff = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const cutoff = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
   const base = Object.keys(h).filter((d) => d <= cutoff).sort().pop() ?? Object.keys(h).sort()[0];
   return stars - h[base];
 }
@@ -244,7 +245,7 @@ for (const [i, e] of skillEntries.entries()) {
   skills.push({
     id, repo: e.repo, name: front.data.name, description: front.data.description,
     path: e.path, sha: shas.get(e.repo) ?? null, addedAt,
-    domain: e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
+    domain: e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, starsDelta30d: delta(e.repo, r.stargazerCount, 30), updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, hasScripts: !!r.sc, compatibility: front.data.compatibility ?? null,
     rawUrl: `https://raw.githubusercontent.com/${e.repo}/${ref(e.repo)}/${p}SKILL.md`,
     installCmd: `npx skills add https://github.com/${e.repo}${shas.has(e.repo) ? `/tree/${shas.get(e.repo)}` : ''} --skill ${front.data.name}`,
@@ -394,7 +395,7 @@ for (const [i, e] of mcpEntries.entries()) {
   const starsDelta7d = delta(e.repo, r.stargazerCount);
   mcp.push({
     id, repo: e.repo, name: e.name ?? r.name, description: e.description ?? r.description ?? '',
-    category: e.category, tags: e.tags, stars: r.stargazerCount, starsDelta7d, updatedAt: r.pushedAt,
+    category: e.category, tags: e.tags, stars: r.stargazerCount, starsDelta7d, starsDelta30d: delta(e.repo, r.stargazerCount, 30), updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, url: `https://github.com/${e.repo}`, config: e.config ?? null,
     homepage: /^https?:\/\//.test(r.homepageUrl ?? '') ? r.homepageUrl : null,
     rankScore: rank(r.stargazerCount, starsDelta7d, r.pushedAt),

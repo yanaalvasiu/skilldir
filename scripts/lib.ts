@@ -55,8 +55,8 @@ export function adopt(history: Record<string, Record<string, number>>, from: str
   delete history[from];
 }
 
-/** Drops star snapshots older than `days`; the 7-day delta never needs more. */
-export function pruneHistory(history: Record<string, Record<string, number>>, today: string, days = 14) {
+/** Drops star snapshots older than `days`; the 30-day delta never needs more. */
+export function pruneHistory(history: Record<string, Record<string, number>>, today: string, days = 35) {
   const oldest = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
   for (const [id, h] of Object.entries(history)) {
     for (const d in h) if (d < oldest) delete h[d];
