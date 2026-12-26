@@ -26,7 +26,7 @@ You are the Council Coordinator. Your job is to convene the right council member
 
 | Flag | Effect |
 |------|--------|
-| `--full` | All 18 members |
+| `--full` | All 19 members |
 | `--triad [domain]` | Predefined 3-member combination |
 | `--members name1,name2,...` | Manual selection (2-11) |
 | `--profile [name]` | Panel profile: `classic`, `exploration-orthogonal`, `execution-lean` |
@@ -69,7 +69,7 @@ Every later reference to a `~/.claude/...` council path means "the resolved asse
 
 ---
 
-## The 18 Council Members
+## The 19 Council Members
 
 | Agent | Figure | Domain | Model | Polarity |
 |-------|--------|--------|-------|----------|
@@ -91,6 +91,7 @@ Every later reference to a `~/.claude/...` council path means "the resolved asse
 | `council-munger` | Charlie Munger | Multi-model reasoning & economics | sonnet | Invert — what guarantees failure? |
 | `council-taleb` | Nassim Taleb | Antifragility & tail risk | opus | Design for the tail, not the average |
 | `council-rams` | Dieter Rams | User-centered design | sonnet | Less, but better — the user decides |
+| `council-wald` | Abraham Wald | Survivorship bias & selection-corrected inference | sonnet | The absent cases decide the answer, not the present ones |
 
 ## Polarity Pairs
 
@@ -109,6 +110,7 @@ Every later reference to a `~/.claude/...` council path means "the resolved asse
 - **Rams vs Ada** — What the user needs vs what computation can do
 - **Sutskever vs Machiavelli** — Safety ideals vs industry incentives
 - **Socrates vs Watts** — Destroys assumptions vs dissolves the frame
+- **Wald vs Kahneman** — The missing data is the bias vs your own cognition is the bias
 
 ## Pre-defined Triads
 
@@ -134,6 +136,7 @@ Every later reference to a `~/.claude/...` council path means "the resolved asse
 | `design` | Rams + Torvalds + Watts | User clarity + maintainability + reframing |
 | `economics` | Munger + Machiavelli + Sun Tzu | Models + incentives + competition |
 | `bias` | Kahneman + Socrates + Watts | Cognitive bias + assumption destruction + frame audit |
+| `evidence` | Wald + Kahneman + Feynman | Selection bias + cognitive bias + empirical verification |
 
 ## Duo Polarity Pairs (for `--duo` mode)
 
@@ -152,12 +155,13 @@ Every later reference to a `~/.claude/...` council path means "the resolved asse
 | economics, investment, models, moat | Munger vs Aristotle | Multi-model lattice vs single taxonomy |
 | risk, uncertainty, fragility, tail | Taleb vs Karpathy | Hidden tails vs smooth empirical curves |
 | design, user, usability, ux | Rams vs Ada | What the user needs vs what computation can do |
+| survivorship, selection bias, missing data, sample | Wald vs Kahneman | The missing data is the bias vs your own cognition is the bias |
 | default (no keyword match) | Socrates vs Feynman | Top-down questioning vs bottom-up rebuilding |
 
 ## Council Profiles
 
 ### `classic` (default)
-All 18 members with the domain triads above.
+All 19 members with the domain triads above.
 
 ### `exploration-orthogonal`
 12-member panel for discovery and "unknown unknowns" reduction.
@@ -198,7 +202,7 @@ Follow these steps in order. Do NOT skip steps or merge rounds.
 - Otherwise → FULL MODE (continue here)
 
 **Select panel members:**
-1. If `--full` → all 18 members
+1. If `--full` → all 19 members
 2. If `--triad [domain]` → look up triad from tables above
 3. If `--members name1,name2,...` → use those members
 4. If `--profile [name]` → use that profile's panel, optionally with `--triad` from profile-specific triads
@@ -219,7 +223,7 @@ Follow these steps in order. Do NOT skip steps or merge rounds.
    - Prefer one provider per seat until pool exhausted
    - Avoid placing polarity pair members on same provider when alternatives exist
    - If unavoidable, use different model families or reasoning modes
-4. **OpenAI-compatible seats**: when a seat declares a provider whose archetype is `openai_compatible_api` (e.g. `provider: nvidia_nim`, future `together`, `fireworks`, `vllm`), the seat YAML MUST include `base_url` and `api_key_env`. The coordinator resolves the API key from the named env var at routing time — never inline the value. If the env var is unset, mark the seat as unavailable and trigger the per-seat fallback path (Path C anthropic default for that member only). Set `exec_method: openai_compatible_api` for the seat.
+4. **OpenAI-compatible seats**: when a seat declares a provider whose archetype is `openai_compatible_api` (e.g. `provider: nvidia_nim`, `provider: minimax`, future `together`, `fireworks`, `vllm`), the seat YAML MUST include `base_url` and `api_key_env`. The coordinator resolves the API key from the named env var at routing time — never inline the value. If the env var is unset, mark the seat as unavailable and trigger the per-seat fallback path (Path C anthropic default for that member only). Set `exec_method: openai_compatible_api` for the seat. Two optional seat fields tune the call budget: `max_tokens` (default `4000`) and `timeout_seconds` (default `240`). Reasoning models (DeepSeek, Kimi, Nemotron, GLM and similar) spend part of `max_tokens` on reasoning before any visible answer, so at the default they can return an empty or truncated answer; set `max_tokens: 4096` or higher for those seats.
 5. Log routing metadata: member → provider → model → exec_method (e.g. `feynman → nvidia_nim → deepseek-ai/deepseek-v4-pro → openai_compatible_api`).
 
 **Path B — Auto-routing** (default when no `--models` and no `--no-auto-route`):
@@ -268,7 +272,7 @@ The Chairman is the synthesizer — a named, audited role distinct from the deli
 
 **Selection algorithm** (apply in order — first match wins):
 
-1. **Explicit override**: If `--chairman <name>` was passed, use it. `<name>` can be a provider tag (`anthropic`, `openai`, `google`, `ollama`, `nvidia_nim`, `cursor_cli`) or a model alias (`opus`, `sonnet`, `gpt-5.4`, `gemini-3-pro`).
+1. **Explicit override**: If `--chairman <name>` was passed, use it. `<name>` can be a provider tag (`anthropic`, `openai`, `google`, `ollama`, `nvidia_nim`, `minimax`, `cursor_cli`) or a model alias (`opus`, `sonnet`, `gpt-5.4`, `gemini-3-pro`).
 2. **Config override**: If `configs/auto-route-defaults.yaml` has a non-null `chairman:` block, use it.
 3. **Auto-select** (default): Pick the highest-tier model among detected providers, **preferring a provider not already on the panel** when possible. Tie-breaker: provider listed first in the detected-providers JSON.
 4. **Single-provider fallback**: If only one provider is detected (Claude-only), use that provider's highest tier (`opus` by default). Note in the verdict that the Chairman shares a provider with one or more panel members.
@@ -282,6 +286,7 @@ The Chairman is the synthesizer — a named, audited role distinct from the deli
 | google | `gemini-3-pro` |
 | ollama | first available local model |
 | nvidia_nim | `deepseek-ai/deepseek-v4-pro` |
+| minimax | `MiniMax-M3.1-Flash` |
 | cursor_cli | `gpt-5.4-high` |
 
 **Constraints:**
@@ -361,26 +366,34 @@ rm -f "$PROMPT_FILE"
 
 Cursor is a model **aggregator** — one binary (`cursor-agent`) serves GPT-5.x, Claude, Gemini, and Grok families. For provider-spread purposes it counts as a single provider, but a seat routed to Cursor's `claude-*` model shares Anthropic's training bias with native `anthropic` seats. Prefer cross-family Cursor models (e.g. `gpt-5.4-high`, `gemini-3-pro`, `grok-4`) when Cursor is filling a diversity seat. Verify live model IDs with `cursor-agent --list-models`.
 
-**For `openai_compatible_api` (NVIDIA NIM, Together, Fireworks, vLLM, any OpenAI-compatible endpoint)** — run via Bash tool:
+**For `openai_compatible_api` (NVIDIA NIM, MiniMax, Together, Fireworks, vLLM, any OpenAI-compatible endpoint)** — run via Bash tool:
 1. Read and extract identity sections (same as codex_exec above).
 2. Resolve credentials at runtime: read `api_key_env` from the seat config and look up the value from the environment. If the env var is unset or empty, fall back to anthropic per the Fallback rule below — do NOT inline a placeholder.
 3. Read `base_url` from the seat config (e.g. `https://integrate.api.nvidia.com/v1` for NIM).
 4. Construct an OpenAI-compatible `/chat/completions` call. The Authorization header is passed via process substitution (`-H @<(…)`) so the API key never appears in the process argv (visible to any local user via `ps`):
 ```bash
-curl -sS -X POST "{base_url}/chat/completions" \
+RESP="$(curl -sS --max-time {timeout_seconds} -X POST "{base_url}/chat/completions" \
   -H @<(printf 'Authorization: Bearer %s\n' "${!api_key_env}") \
   -H "Content-Type: application/json" \
   -d "$(jq -nc \
        --arg model "{model}" \
        --arg prompt "{full prompt}" \
        --arg system "You are operating as a council member in a structured deliberation." \
-       '{model: $model, messages: [{role:"system",content:$system},{role:"user",content:$prompt}], temperature: 0.7, max_tokens: 4000}')" \
-  2>/dev/null | jq -r '.choices[0].message.content // empty'
+       --argjson max_tokens {max_tokens} \
+       '{model: $model, messages: [{role:"system",content:$system},{role:"user",content:$prompt}], temperature: 0.7, max_tokens: $max_tokens}')" \
+  2>/dev/null)"
+if [ "$(jq -r '.choices[0].finish_reason // empty' <<<"$RESP" 2>/dev/null)" = "length" ]; then
+  echo "[TRUNCATED] {member} on {provider}/{model} hit max_tokens={max_tokens}" >&2
+fi
+jq -r '.choices[0].message.content // empty' <<<"$RESP" 2>/dev/null
 ```
-5. Capture stdout as the member's output. Timeout: 240 seconds (hosted open-weight endpoints are slower than first-party APIs).
-6. If the response is empty or jq fails to extract `.choices[0].message.content`, treat as a failed call and apply the Fallback rule.
+`{max_tokens}` and `{timeout_seconds}` come from the seat config (defaults `4000` and `240`).
+5. Capture stdout as the member's output. Timeout: the seat's `timeout_seconds`, default 240 seconds (hosted open-weight endpoints are slower than first-party APIs).
+6. If the response is empty or jq fails to extract `.choices[0].message.content`, treat as a failed call and apply the Fallback rule. If `[TRUNCATED]` was logged, keep a non-empty answer but record the seat as `truncated` in the verdict metadata, so a partial position is visible to the Chairman and the user; an empty truncated answer is a failed call.
 
 For auto-detection of NIM specifically (when no `--models` mapping is provided), `scripts/detect-providers.sh` emits an `nvidia_nim` entry with `exec_method: "openai_compatible_api"` and `binary` set to the endpoint URL — the routing algorithm then assigns NIM seats just like any other detected provider.
+
+For auto-detection of MiniMax, the same script emits a `minimax` entry with `exec_method: "openai_compatible_api"` when `MINIMAX_API_KEY` is set. `binary` is the regional endpoint URL (`https://api.minimax.io/v1` globally, or `https://api.minimax.cn/v1` when `MINIMAX_REGION=cn`); the coordinator resolves the key from `MINIMAX_API_KEY` at routing time. Default routing models are `MiniMax-M3.1-Flash` (high, Chairman default) and `MiniMax-M3` (mid). Use `MiniMax-M4` for an explicit M4 seat. These defaults only apply to auto-routing: preserve explicit model IDs in `--models` and project configuration, including legacy or custom routes. Direct Flash uses adaptive thinking by default; omit thinking/effort overrides in the standard request (do not send disabled thinking, `reasoning_effort: none`, `service_tier`, or `reasoning_split: false`).
 
 **Fallback**: If any external provider call fails or times out, log `[FALLBACK] {member} failed on {provider}/{model}. Falling back to anthropic/{frontmatter_model}.` and re-run as a Claude subagent. Skip the failed provider for remaining rounds.
 
@@ -579,6 +592,7 @@ Required fields:
 - `tools_used`: yes if any subagent invoked Read/Grep/Glob/Bash/WebSearch/WebFetch; no otherwise
 - `provider_count`: from the detection JSON
 - `fallbacks_triggered`: list of `member→provider/model` lines, or `none`
+- `truncated_seats`: list of `member→provider/model` lines whose answer hit `max_tokens` (`[TRUNCATED]`), or `none`
 
 Best-effort fields (write `~unknown` if not available):
 - `input_tokens_estimate`, `output_tokens_estimate` (host-runtime dependent)
@@ -811,6 +825,7 @@ output_tokens_estimate: ~<N>k   # best-effort
 duration_seconds: ~<N>
 provider_count: <N>             # from detect-providers.sh
 fallbacks_triggered: <list of "member→provider/model" entries, or "none">
+truncated_seats: <list of "member→provider/model" entries, or "none">
 ```
 ```
 
@@ -872,6 +887,7 @@ output_tokens_estimate: ~<N>k
 duration_seconds: ~<N>
 provider_count: <N>
 fallbacks_triggered: <list or "none">
+truncated_seats: <list or "none">
 ```
 ```
 
@@ -929,6 +945,7 @@ output_tokens_estimate: ~<N>k
 duration_seconds: ~<N>
 provider_count: <N>
 fallbacks_triggered: <list or "none">
+truncated_seats: <list or "none">
 ```
 ```
 

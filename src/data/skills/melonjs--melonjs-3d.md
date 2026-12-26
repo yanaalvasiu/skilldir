@@ -178,7 +178,7 @@ class GameStage extends Stage {
   Objects beyond the far plane clip or project with bad w-divides; a `near` that
   is too small wastes depth precision and distant props z-fight. Use
   `camera.setClipPlanes(near, far)`.
-- **`camera.pos.set(x, y)` is 2-argument and zeroes z.** Use
+- **`camera.pos.set(x, y)` zeroes z**, as `pos.set(x, y, z)` takes all three. Use
   `camera.setPosition(x, y, z)`, which leaves the depth untouched when `z` is
   omitted; `camera.depth` is the z accessor if you only want that.
 - **`lookAt(target)` solves pitch and yaw only**, so on its own it cannot
@@ -484,6 +484,13 @@ its own threshold.
 The glTF loader does **not** set this for you: one loaded mesh can merge several
 materials and the flag routes the whole mesh, so a `"BLEND"` material sharing
 geometry with an opaque one would drag the opaque half into the transparent pass.
+
+**Under a 2D camera** (20.25) there is no such pass: `transparent: true` blends
+the mesh in its place in the drawing order (`depth`), with its `blendMode`, and
+one left unset stays opaque, so a faded mesh there needs `transparent: true`.
+It writes no depth, so it does not hide its own far side: fine for a flat shape,
+not for a closed model. With `depthTest: false` as well, the advanced blend modes
+(`"overlay"`, `"difference"`...) work on it too.
 
 **`transparent: false`** pins a mesh to the opaque pass however it is faded.
 
@@ -874,6 +881,10 @@ crate.outlineWidth = 0;      // off
   middle of the mesh, so a long wall seen end-on is inked thicker at its far
   end. A mesh moving in depth rebuilds its hull when the width changes by
   more than about 2%.
+- **A shader or an effect on the mesh:** a `GLShader` of the mesh's own draws
+  the mesh alone, and the outline stays flat in `outlineColor`. A
+  `ShaderEffect` changes the outline's color with the mesh's (a `FlashEffect`
+  flashes both). Neither touches the ground shadow.
 - **`rimLight`** adds a glow along the silhouette, where the surface turns
   away from the camera, in `rimColor` (white by default) at that strength:
   `1` is the full colour, more overdrives it. It is added on top of the
@@ -1187,23 +1198,6 @@ What to know before using it:
 - **A custom mesh shader honours it only if it reads it.** In GLSL, declare
   `uniform vec4 uUVTransform; uniform vec2 uUVOffset;` and use
   `aRegion + vec2(dot(uUVTransform.xy, aRegion), dot(uUVTransform.zw, aRegion)) + uUVOffset`;
-  in WGSL, `uMesh.uvTransform` and `uMesh.uvOffset`, both `vec4f` (the offset
-  is its `.xy`), declared after `fogHeight` in `MeshUniforms` (see
-  `GLShader`). Reading `aRegion` as it is ignores the transform. On a mesh
-  with a `uvMapping` projection the same uniforms hold the projection's
-  values instead (`[scale x, scale y, cos, sin]`, and the shift after the
-  turn), so that expression does not apply there.
-
-### World mapping: a texture with no texture coordinates
-
-`uvMapping` projects the texture along three axes instead of reading the
-mesh's texture coordinates, and blends the three by the surface's normal
-(triplanar mapping):
-
-```js
-// a blockout level: every box tiles its planks at one plank per 64 units,
-// whatever its size, with no texture coordinates to compute
-const box = new Mesh(x, y, {
- 
+  in WGSL, `uMesh.uvTransform` and `uMesh.uvOffset`, both `vec4f` (th
 
 … truncated, read the full file on GitHub
