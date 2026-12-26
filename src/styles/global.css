@@ -1,7 +1,7 @@
 :root {
   --bg: #fcfcfc;
   --fg: #111;
-  --muted: #8a8a8e;
+  --muted: #6b6b70;
   --line: #ececee;
   --chip: #f3f3f5;
   --accent: #ff5a1f;
@@ -157,7 +157,7 @@ footer a:hover { color: var(--fg); }
 .links-a { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); transition: color 0.15s; }
 .links-a:hover { color: var(--fg); }
 .callout { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 13px;
-  color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--bg)); border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); }
+  color: color-mix(in srgb, var(--warn) 45%, var(--fg)); background: color-mix(in srgb, var(--warn) 10%, var(--bg)); border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); }
 .sec { font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 36px 0 12px; }
 .steps { list-style: none; padding: 0; display: grid; gap: 8px; margin-bottom: 16px; font-size: 14px; }
 .steps li { display: flex; align-items: center; gap: 10px; }
