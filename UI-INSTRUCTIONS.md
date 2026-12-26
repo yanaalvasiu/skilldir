@@ -125,13 +125,13 @@ Both pages share the same structure: hero then `Browse` component.
 5. **"View on GitHub ↗"** link: 13px muted, GitHub icon + arrow-up-right (12px), new tab.
 6. **Warning callout** (only if the skill bundles scripts): flex, padding `10px 12px`, radius 10px, 13px, `--warn` text on a 10% `--warn` tint with a 25% `--warn` border, triangle-alert icon. Text: "Bundles executable scripts. Read before installing."
 7. **Preview SKILL.md:** section label, then a scrollable `pre.preview` (max-height 420px, `--chip` bg, 1px border, radius 12px, padding 14px, 12px mono, wraps text, focusable). If a zip exists, a 32px round download button sits at the right of the label row.
-8. **Install:** label, numbered steps ("Run a command in your project root", "Restart your agent", "Ask for it by name"): 14px, 20px round number badges (`--chip` fill, 1px border, 11px muted). Then a `.card` (1px border, radius 12px, `--chip` bg): a tab bar (padding 6px, bottom border) with pill tabs "CLI" and "Manual" (active: `--bg` fill + 1px ring) and a right-aligned "Copy" button (copy icon, 12px; label flips to "Copied" for 1.2s). Below: command in 12px mono, padding 14px, `word-break:break-all`.
+8. **Install:** label, numbered steps ("Run a command in your project root", "Restart your agent", "Ask for it by name"): 14px, 20px round number badges (`--chip` fill, 1px border, 11px muted). Then a `.card` (1px border, radius 12px, `--chip` bg): a tab bar (padding 6px, bottom border) with pill tabs "CLI" and "Manual" ("SKILL.md only" when there is no full zip) (active: `--bg` fill + 1px ring) and a right-aligned "Copy" button (copy icon, 12px; label flips to "Copied" for 1.2s). Below: command in 12px mono, padding 14px, `word-break:break-all`.
 
 **Section label (`.sec`):** 12px, weight 500, uppercase, 0.04em tracking, muted, margin `36px 0 12px`.
 
 ## 6. Other pages
 
-`/category/<slug>/` and `/new/` are plain paged lists (45 rows) with a back link. A skill page ends with up to 6 related rows.
+`/category/<slug>/` and `/new/` are plain paged lists (45 rows) with a back link. A skill page shows the pinned commit under the install card, a note instead of the preview when the license does not allow copying, and ends with up to 6 related rows. `/mcp/<id>/` pages hold each server's details and config.
 
 `/privacy` and `/terms` use the same `Base` shell and `.wrap`. Use the `.md` styles for prose: h1 18px, h2 16px, h3 15px (weight 600), paragraphs at 80% fg, lists indented 20px, inline code on `--chip` (12.5px mono, radius 5px), code blocks on `--chip` (radius 10px, padding 12px).
 
@@ -143,7 +143,7 @@ Both pages share the same structure: hero then `Browse` component.
 
 ## 8. Meta and assets
 
-- Title format: `skilldir · Agent skills and MCP servers, ranked` (detail: `<name> agent skill · skilldir`). Meta description trimmed to 160 chars.
+- Title format: `skilldir · Agent skills and MCP servers, ranked` (detail: `<name> agent skill by <owner> · skilldir`). Meta description trimmed to 160 chars.
 - Open Graph and Twitter large-image tags use `/og.png` (1200×630). `theme-color #fcfcfc`. Favicon `/favicon.png`, `apple-touch-icon.png`. Viewport includes `viewport-fit=cover`.
 - JSON-LD: WebSite on home, BreadcrumbList on detail pages.
 
