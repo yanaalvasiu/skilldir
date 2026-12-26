@@ -936,7 +936,7 @@
   domain: Other
 - repo: paperclipai/paperclip
   path: .agents/skills/company-creator
-  domain: Business
+  domain: Agents
 - repo: nexu-io/open-design
   path: .claude/skills/od-contribute
   domain: Design
@@ -1592,7 +1592,7 @@
   domain: Design
 - repo: gamedev-skills/awesome-gamedev-agent-skills
   path: skills/disciplines/camera-systems
-  domain: Design
+  domain: Media
 - repo: gamedev-skills/awesome-gamedev-agent-skills
   path: skills/disciplines/create-game-assets
   domain: Other
@@ -2052,16 +2052,16 @@
   domain: Frontend
 - repo: arjun988/blender-skills
   path: .claude/skills/analog-found-footage-horror
-  domain: Design
+  domain: Media
 - repo: arjun988/blender-skills
   path: .claude/skills/animation
   domain: Design
 - repo: arjun988/blender-skills
   path: .claude/skills/anime-style
-  domain: Design
+  domain: Media
 - repo: arjun988/blender-skills
   path: .claude/skills/apocalypse-worlds
-  domain: Design
+  domain: Media
 - repo: arjun988/blender-skills
   path: .claude/skills/archviz
   domain: Design
@@ -2386,7 +2386,7 @@
   domain: Documents
 - repo: NVIDIA/SkillEvaluator
   path: skills/skillevaluator
-  domain: Research
+  domain: Agents
 - repo: NVIDIA/SkillEvaluator
   path: src/skillevaluator/tier3/reference_skills/api-caller
   domain: Backend
@@ -2948,7 +2948,7 @@
   domain: Data
 - repo: rohitg00/pro-workflow
   path: skills/principles-docs
-  domain: Other
+  domain: Documents
 - repo: rohitg00/pro-workflow
   path: skills/scheduled-maintenance
   domain: DevOps
