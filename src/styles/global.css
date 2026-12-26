@@ -184,8 +184,6 @@ footer a:hover { color: var(--fg); }
 .period .chip { padding: 4px 0; font-size: 13px; }
 .sel[hidden] { display: none; }
 .lang { text-transform: uppercase; align-self: center; flex: none; }
-.en { border: 0; border-radius: 10px; background: var(--chip); color: var(--muted); font-size: 13px; padding: 0 12px; white-space: nowrap; }
-.en[aria-pressed='true'] { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
 .list.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .list.grid .row { flex-wrap: wrap; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 12px; gap: 6px 8px; }
 .list.grid .name { flex: 1; }
@@ -248,7 +246,7 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 /* tools: [search][view] on one row, sort as quiet text below */
 .tools { flex-wrap: wrap; align-items: stretch; gap: 8px; }
 .sbox { order: 1; min-width: 0; }
-.en, .view { order: 2; align-self: stretch; }
+.view { order: 2; align-self: stretch; }
 .sel { order: 3; flex-basis: 100%; background: none; border-radius: 0; height: auto; font-size: 13px; }
 .sel svg { position: static; margin-right: 6px; width: 13px; height: 13px; }
 .sel select { padding: 0 4px 0 0; font-size: 13px; color: var(--muted); height: auto; }
@@ -265,8 +263,6 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .chips { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
 .chips::after { content: ''; flex: 0 0 12px; }
 @media (min-width: 768px) and (hover: hover) { .chips { flex-wrap: wrap; row-gap: 0; mask-image: none; } }
-/* on narrow screens the language filter sits with the sort menu, leaving the search box its width */
-@media (max-width: 520px) { .en { order: 4; min-height: 32px; } .sel { flex: 1 1 60%; } .tools .sbox { flex-basis: 60%; } }
 @media (pointer: coarse) { .sel select, footer a { min-height: 44px; } }
 
 /* 404 */

@@ -35,7 +35,6 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
         <option value="recent">Recently updated</option>
       </select>
     </label>
-    {items.some((i) => i.lang) && <button id="en" class="en" aria-pressed="false" title="Show only English descriptions">EN only</button>}
     <div class="view" role="group" aria-label="View">
       <button id="v-list" aria-pressed="true" title="List view" aria-label="List view"><List size={16} /></button>
       <button id="v-grid" aria-pressed="false" title="Grid view" aria-label="Grid view"><LayoutGrid size={16} /></button>
@@ -71,8 +70,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const periods = [...document.querySelectorAll<HTMLElement>('#period .chip')];
   let period: 'trending' | 'month' = 'trending';
   let items: Item[] | null = null;
-  let domain = '', limit = PAGE, english = false;
-  const en = document.getElementById('en'); // only on lists that have other languages
+  let domain = '', limit = PAGE;
   const emptyText = empty.textContent;
   // how far the list was open is kept in the history entry, so Back returns to the same place
   const saved = history.state as { limit: number; sort: string; y?: number } | null; // read before anything rewrites it
@@ -116,7 +114,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
       .then((data: Item[]) => {
         items = data;
         // leave the server-rendered rows alone unless something already asked for a different list
-        if (domain || english || q.value || limit > PAGE || sort.value !== 'top') apply();
+        if (domain || q.value || limit > PAGE || sort.value !== 'top') apply();
       })
       .catch(() => {
         loading = false; // the next interaction retries
@@ -130,7 +128,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const apply = () => {
     if (!items) return load(); // runs again when the list arrives
     const trend = domain === 'Trending';
-    const pool = items.filter((i) => (!domain || trend || i.cat === domain) && !(english && i.lang));
+    const pool = items.filter((i) => (!domain || trend || i.cat === domain));
     // the Trending tab has its own order, so the sort menu does nothing there
     const matches = view(trend ? rising(pool, period) : pool, q.value, trend ? period : sort.value);
     const shown = matches.slice(0, limit);
@@ -147,7 +145,6 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     const p = new URLSearchParams();
     if (q.value) p.set('q', q.value);
     if (domain) p.set('d', domain);
-    if (english) p.set('en', '1');
     if (domain === 'Trending' && period === 'month') p.set('p', 'month');
     if (domain !== 'Trending' && sort.value !== 'top') p.set('sort', sort.value);
     const s = p.toString();
@@ -170,8 +167,6 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     periods.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.p === period)));
   };
   periods.forEach((b) => (b.onclick = () => { setPeriod(b.dataset.p!); reset(); }));
-  const setEnglish = (on: boolean) => { english = on; en?.setAttribute('aria-pressed', String(on)); };
-  if (en) en.onclick = () => { setEnglish(!english); reset(); };
   more.onclick = () => { limit += PAGE; apply(); remember(); };
   list.addEventListener('click', (e) => {
     if (!(e.target as Element).closest('a')) return;
@@ -182,13 +177,12 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
 
   const params = new URLSearchParams(location.search);
   q.value = params.get('q') ?? '';
-  setEnglish(!!en && params.get('en') === '1'); // before the chip click, which rewrites the address
   setPeriod(params.get('p') ?? '');
   const wanted = params.get('sort'); // only a value the menu has, or the order breaks
   if ([...sort.options].some((o) => o.value === wanted)) sort.value = wanted!;
   const chip = chips.find((c) => c.dataset.d === params.get('d'));
   if (chip) chip.click();
-  else if (q.value || english || sort.value !== 'top') apply();
+  else if (q.value || sort.value !== 'top') apply();
 
   const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
   if (saved && nav?.type === 'back_forward') {
@@ -201,7 +195,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   }
 
   // back navigation can restore the search box or sort without firing an event
-  addEventListener('pageshow', () => { if (q.value || english || sort.value !== 'top') apply(); });
+  addEventListener('pageshow', () => { if (q.value || sort.value !== 'top') apply(); });
 
   const vl = el('v-list'), vg = el('v-grid');
   const setView = (g: boolean) => {
