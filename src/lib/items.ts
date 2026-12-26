@@ -1,7 +1,7 @@
 import skills from '../data/skills-index.json';
 import mcp from '../data/mcp-index.json';
 import history from '../data/star-history.json';
-import { markHot, topScore } from './rank';
+import { langOf, markHot, topScore } from './rank';
 
 type History = Record<string, Record<string, number>>;
 // an index from before the sync recorded `addedAt` falls back to the first star snapshot
@@ -15,7 +15,7 @@ for (const s of skills) inRepo.set(s.repo, (inRepo.get(s.repo) ?? 0) + 1);
 
 export const skillItems = markHot(skills.map((s) => ({
   id: s.id, name: s.name, description: s.description, cat: s.domain, tags: s.tags, repo: s.repo, href: `/skills/${s.id}/`,
-  stars: s.stars, delta: s.starsDelta7d, updatedAt: Date.parse(s.updatedAt), added: firstSeen(s, s.id),
+  stars: s.stars, delta: s.starsDelta7d, updatedAt: Date.parse(s.updatedAt), added: firstSeen(s, s.id), lang: langOf(s.description),
   rank: topScore(s.stars, s.starsDelta7d, age(s.updatedAt), inRepo.get(s.repo)),
 })));
 
