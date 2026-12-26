@@ -131,7 +131,7 @@ header.top .wrap { display: flex; align-items: center; gap: 4px; height: 48px; }
 .meta a, .meta span { display: inline-flex; align-items: center; gap: 4px; }
 
 footer { color: var(--muted); font-size: 12px; padding: 64px 0 40px; margin-top: auto; }
-footer .wrap { display: flex; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border-top: 1px solid var(--line); padding-top: 20px; }
 footer .copy { margin-right: auto; }
 footer a { display: inline-flex; align-items: center; gap: 5px; transition: color 0.15s; }
 footer a:hover { color: var(--fg); }
