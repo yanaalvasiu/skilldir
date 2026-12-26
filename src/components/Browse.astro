@@ -183,7 +183,8 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     sort.value = saved.sort;
     limit = saved.limit;
     if (limit > PAGE) restoreY = saved.y ?? 0; // a single page is restored by the browser itself
-    if (limit > PAGE || sort.value !== 'top') { apply(); remember(); }
+    if (limit > PAGE || sort.value !== 'top') apply();
+    history.replaceState(saved, ''); // the init above dropped the position; Forward then Back needs it again
     addEventListener('load', scrollBack);
   }
 
