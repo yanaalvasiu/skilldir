@@ -82,7 +82,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     if (!restoreY || !items || document.readyState !== 'complete') return;
     const y = restoreY;
     restoreY = 0;
-    requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }));
+    scrollTo({ top: y, behavior: 'instant' });
   };
 
   // Item text comes from third-party repos: only ever set it as textContent.
