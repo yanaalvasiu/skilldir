@@ -18,8 +18,10 @@ const KEYWORDS: Partial<Record<Domain, string>> = {
   Documents: 'document|docx?\\b|pdf|markdown|writing|write\\b|prose|article|blog|paper|novel|obsidian|wiki|notes?\\b|humaniz',
   Research: 'research|analysis|literature|scientific|clinical|protein|molecul|experiment|hypothes|investigat',
   Automation: 'automat|workflow|schedule|calendar|email|inbox|cron|pipeline',
-  Agents: 'agents?\\b|subagent|skills?\\b|prompt|llm|memory|context|mcp|claude|codex',
+  Agents: 'agents?\\b|subagent|prompt|llm|memory|context|mcp',
 };
+// Every description says "skill" or "for Claude Code", so these only mean something in a name
+const NAME_ONLY: Partial<Record<Domain, string>> = { Agents: 'skills?\\b|claude|codex' };
 // Chinese has no word boundaries, so these are matched anywhere
 const CHINESE: Partial<Record<Domain, string>> = {
   Coding: '代码|编程|调试', Media: '视频|短剧|漫剧|图像|图片|动画|音频|配音', Documents: '小说|文章|写作|文档|网文|论文',
@@ -27,15 +29,20 @@ const CHINESE: Partial<Record<Domain, string>> = {
 };
 const RULES = Object.entries(KEYWORDS).map(([d, k]) => {
   const chinese = CHINESE[d as Domain];
-  return [d as Domain, new RegExp(`\\b(?:${k})${chinese ? `|${chinese}` : ''}`, 'gi')] as const;
+  const re = (words: string) => new RegExp(`\\b(?:${words})${chinese ? `|${chinese}` : ''}`, 'gi');
+  const extra = NAME_ONLY[d as Domain];
+  return [d as Domain, re(extra ? `${k}|${extra}` : k), re(k)] as const;
 });
 
 export function classify(name: string, description: string): Domain {
   const hits = (re: RegExp, s: string) => new Set([...s.matchAll(re)].map((m) => m[0].toLowerCase())).size;
-  const scores = RULES.map(([d, re]) => [d, hits(re, name) * 2 + hits(re, description)] as const).sort((a, b) => b[1] - a[1]);
+  const scores = RULES.map(([d, inName, inText]) => [d, hits(inName, name) * 2 + hits(inText, description)] as const).sort((a, b) => b[1] - a[1]);
   const [best, second] = scores;
   return best[1] >= 2 && best[1] > second[1] ? best[0] : 'Other';
 }
+
+/** Two skills with the same name and description are one skill copied. */
+export const copyKey = (name: string, description: string) => `${name}\n${description.toLowerCase().replace(/\s+/g, ' ').trim()}`;
 
 /** Does this git tree entry look like something that runs? */
 export const isScript = (t: { path: string; mode: string }) =>

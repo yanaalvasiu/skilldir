@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adopt, classify, isScript, pruneHistory } from './lib';
-import { spread, markHot, order, topScore, BY, type Item } from '../src/lib/rank';
+import { adopt, classify, copyKey, isScript, pruneHistory } from './lib';
+import { langOf, spread, markHot, order, topScore, BY, type Item } from '../src/lib/rank';
 
 test('classify needs a clear winner', () => {
   assert.equal(classify('code-review', 'Review a pull request'), 'Coding');
@@ -10,6 +10,23 @@ test('classify needs a clear winner', () => {
   assert.equal(classify('trader-budget', 'Sizes every position to your budget'), 'Business');
   assert.equal(classify('story-cover', '小说封面生成与写作'), 'Documents');
   assert.equal(classify('discernment-nudge', 'Offers a gentle nudge'), 'Other');
+});
+
+test('"skill" and "claude" count in a name, not in a description', () => {
+  assert.equal(classify('helper', 'A Claude Code skill. Use this skill with Codex.'), 'Other');
+  assert.equal(classify('skill-creator', 'Make new ones'), 'Agents');
+});
+
+test('copyKey ignores case and spacing but not the name', () => {
+  assert.equal(copyKey('pdf', 'Read  PDF files\n'), copyKey('pdf', 'read pdf files'));
+  assert.notEqual(copyKey('pdf', 'x'), copyKey('docx', 'x'));
+});
+
+test('langOf judges how a description opens', () => {
+  assert.equal(langOf('给一个主题，产出一条黑底 MG 风格的科普讲解视频（中文或英文；Remotion 代码动画）'), 'zh');
+  assert.equal(langOf('AI가 쓴 한글 텍스트를 자연스럽게 윤문하는 진입 명령'), 'ko');
+  assert.equal(langOf('AIが生成した日本語を推敲するスキル'), 'ja');
+  assert.equal(langOf('UI design skill for Claude Code, Cursor, Codex and AI coding agents: design and refine. 中文界面设计'), undefined);
 });
 
 test('isScript reads the extension and the executable bit', () => {
