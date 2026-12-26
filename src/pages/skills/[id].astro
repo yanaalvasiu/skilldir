@@ -48,7 +48,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
 <Base title={`${s.name} agent skill by ${s.repo.split('/')[0]} · skilldir`} description={s.description} type="article" jsonLd={ld}>
   <main class="wrap detail dom" style={`--h:${DOMAINS[s.domain]}`}>
     <div class="glow"></div>
-    <a class="back" href="/#browse"><ArrowLeft size={14} />All skills</a>
+    <a class="back" data-list href="/#browse"><ArrowLeft size={14} />All skills</a>
     <div class="hd">
       <span class="tile"><Icon size={20} /></span>
       <div>
@@ -106,11 +106,5 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       code.textContent = t.dataset.cmd;
       tabs.forEach((x) => x.setAttribute('aria-pressed', x === t));
     }));
-    const b = document.querySelector('.copy'), l = b.querySelector('span');
-    b.onclick = () => {
-      navigator.clipboard.writeText(code.textContent);
-      l.textContent = 'Copied';
-      setTimeout(() => (l.textContent = 'Copy'), 1200);
-    };
   </script>
 </Base>

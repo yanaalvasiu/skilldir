@@ -16,9 +16,13 @@ const age = (date: string) => (latest - Date.parse(date)) / 864e5;
 const inRepo = new Map<string, number>();
 for (const s of skills) inRepo.set(s.repo, (inRepo.get(s.repo) ?? 0) + 1);
 
+const named = new Map<string, number>();
+for (const s of skills) named.set(s.name, (named.get(s.name) ?? 0) + 1);
+
 export const skillItems = markHot(skills.map((s) => ({
   id: s.id, name: s.name, description: s.description, cat: s.domain, tags: s.tags, repo: s.repo, href: `/skills/${s.id}/`,
   stars: s.stars, delta: s.starsDelta7d, month: monthly(s), updatedAt: Date.parse(s.updatedAt), added: firstSeen(s, s.id), lang: langOf(s.description),
+  owner: named.get(s.name)! > 1 ? s.repo.split('/')[0] : undefined,
   rank: topScore(s.stars, s.starsDelta7d, age(s.updatedAt), inRepo.get(s.repo)),
 })));
 
