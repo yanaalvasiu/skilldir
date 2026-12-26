@@ -1,7 +1,17 @@
 // Ordering shared by the build and the browser, so both show the same list.
 export interface Item {
   name: string; description: string; cat: string; tags: string[]; repo: string; href: string;
-  stars: number; delta: number; rank: number; updatedAt: number; added: string; hot?: boolean;
+  stars: number; delta: number; rank: number; updatedAt: number; added: string; hot?: boolean; lang?: string;
+}
+
+export const LANGS: Record<string, string> = { zh: 'Chinese', ja: 'Japanese', ko: 'Korean', ru: 'Russian' };
+
+/** Language of a non-English description, judged by how it opens (what a list row shows). */
+export function langOf(text: string): string | undefined {
+  const start = text.slice(0, 80);
+  const other = start.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0400-\u04ff]/g)?.length ?? 0;
+  if (other <= 0.15 * (other + (start.match(/[a-z]/gi)?.length ?? 0))) return;
+  return /[\uac00-\ud7af]/.test(start) ? 'ko' : /[\u3040-\u30ff]/.test(start) ? 'ja' : /[\u0400-\u04ff]/.test(start) ? 'ru' : 'zh';
 }
 
 /**

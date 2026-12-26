@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { DOMAINS } from '../../data/domains';
 import { ICONS } from '../../data/domain-icons';
-import { slug } from '../../lib/rank';
+import { langOf, slug } from '../../lib/rank';
 import { isOpen, frontLicense } from '../../lib/license';
 import { existsSync } from 'node:fs';
 import Download from '@lucide/astro/icons/download';
@@ -62,7 +62,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       </div>
     </div>
 
-    <p class="lead">{s.description}</p>
+    <p class="lead" lang={langOf(s.description)}>{s.description}</p>
     <a class="links-a" href={ghUrl} target="_blank" rel="noopener"><GitHub size={14} />View on GitHub<ArrowUpRight size={12} /></a>
     {s.hasScripts && <p class="callout"><TriangleExclamationPoint size={14} />Bundles executable scripts. Read before installing.</p>}
     {warning && <p class="callout"><TriangleExclamationPoint size={14} />Our scan found wording that {warning}. It may be harmless, but read it first.</p>}
