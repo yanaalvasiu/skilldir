@@ -1,0 +1,21 @@
+name: Add a skill or MCP server
+description: Suggest a repository to list on skilldir
+title: "add: owner/repo"
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      description: Public repository, plus the folder if the SKILL.md is not at the root.
+      placeholder: https://github.com/owner/repo/tree/main/skills/my-skill
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: [Agent skill (SKILL.md), MCP server]
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything we should know?
