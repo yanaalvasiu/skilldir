@@ -8,6 +8,10 @@ A ranked directory of agent skills (`SKILL.md`) and MCP servers, refreshed daily
 - **Pinning:** each sync pins every repo to one commit. That commit is what gets scanned, zipped and installed.
 - **Daily update:** `.github/workflows/sync.yml` runs at 05:00 UTC. It syncs the data, commits it, builds the site and deploys it to Cloudflare Pages.
 
+## Add a skill
+
+[Open an issue](https://github.com/yanaalvasiu/skilldir/issues/new?template=add-skill.yml) with the repository link.
+
 ## Develop
 
 ```bash
