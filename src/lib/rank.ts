@@ -1,7 +1,7 @@
 // Ordering shared by the build and the browser, so both show the same list.
 export interface Item {
   name: string; description: string; cat: string; tags: string[]; repo: string; href: string;
-  stars: number; delta: number; rank: number; updatedAt: number; added: string; hot?: boolean; lang?: string;
+  stars: number; delta: number; rank: number; updatedAt: number; added: string; hot?: boolean; lang?: string; month?: number;
 }
 
 export const LANGS: Record<string, string> = { zh: 'Chinese', ja: 'Japanese', ko: 'Korean', ru: 'Russian' };
@@ -22,12 +22,13 @@ export const topScore = (stars: number, delta: number, daysSincePush: number, in
   Math.round((100 * Math.log10(stars + 1) - 50 * Math.log10(inRepo) + 40 * Math.log10(Math.max(0, delta) + 1) + Math.max(0, 30 - daysSincePush)) * 100) / 100;
 
 // growth relative to size, so a small repo that is taking off can outrank a giant
-const momentum = (i: Item) => i.delta / Math.sqrt(i.stars + 100);
+const momentum = (i: Item, growth = i.delta) => growth / Math.sqrt(i.stars + 100);
 
 export const BY: Record<string, (a: Item, b: Item) => number> = {
   top: (a, b) => b.rank - a.rank,
   stars: (a, b) => b.stars - a.stars,
   trending: (a, b) => momentum(b) - momentum(a) || b.rank - a.rank,
+  month: (a, b) => momentum(b, b.month) - momentum(a, a.month) || b.rank - a.rank,
   newest: (a, b) => b.added.localeCompare(a.added) || b.rank - a.rank,
   recent: (a, b) => b.updatedAt - a.updatedAt || b.rank - a.rank,
 };
@@ -76,6 +77,10 @@ export function view<T extends Item>(items: T[], query: string, sort = 'top'): T
   const found = new Set(search(sorted, query));
   return sorted.filter((i) => found.has(i));
 }
+
+/** Only what gained stars in the period, for the Trending tab. */
+export const rising = <T extends Item>(items: T[], period: 'trending' | 'month') =>
+  items.filter((i) => ((period === 'month' ? i.month : i.delta) ?? 0) > 0);
 
 /** Items listed in the last `days` days of the data, newest first. */
 export function newlyListed<T extends Item>(items: T[], days = 7): T[] {
