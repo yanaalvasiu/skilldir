@@ -74,6 +74,16 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   let domain = '', limit = PAGE, english = false;
   const en = document.getElementById('en'); // only on lists that have other languages
   const emptyText = empty.textContent;
+  // how far the list was open is kept in the history entry, so Back returns to the same place
+  const saved = history.state as { limit: number; sort: string; y?: number } | null; // read before anything rewrites it
+  let restoreY = 0;
+  const scrollBack = () => {
+    // needs both the rows and a loaded page, which can arrive in either order
+    if (!restoreY || !items || document.readyState !== 'complete') return;
+    const y = restoreY;
+    restoreY = 0;
+    requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }));
+  };
 
   // Item text comes from third-party repos: only ever set it as textContent.
   const row = (s: Item) => {
@@ -123,6 +133,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     empty.hidden = matches.length > 0;
     more.hidden = matches.length <= shown.length;
     el('left').textContent = `(${matches.length - shown.length} more)`;
+    scrollBack();
   };
   // search and category stay in the address, so a result can be shared or reloaded
   const remember = () => {
@@ -132,9 +143,9 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     if (english) p.set('en', '1');
     if (domain === 'Trending' && period === 'month') p.set('p', 'month');
     const s = p.toString();
-    history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+    history.replaceState({ limit, sort: sort.value }, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
   };
-  const reset = () => { limit = PAGE; apply(); remember(); };
+  const reset = () => { limit = PAGE; restoreY = 0; apply(); remember(); };
 
   q.oninput = reset;
   q.onfocus = load; // start early, so typing filters at once
@@ -153,7 +164,10 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   periods.forEach((b) => (b.onclick = () => { setPeriod(b.dataset.p!); reset(); }));
   const setEnglish = (on: boolean) => { english = on; en?.setAttribute('aria-pressed', String(on)); };
   if (en) en.onclick = () => { setEnglish(!english); reset(); };
-  more.onclick = () => { limit += PAGE; apply(); };
+  more.onclick = () => { limit += PAGE; apply(); remember(); };
+  list.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) history.replaceState({ limit, sort: sort.value, y: scrollY }, '');
+  });
   more.hidden = Number(root.dataset.total) <= PAGE;
 
   const params = new URLSearchParams(location.search);
@@ -163,6 +177,15 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const chip = chips.find((c) => c.dataset.d === params.get('d'));
   if (chip) chip.click();
   else if (q.value || english) apply();
+
+  const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  if (saved && nav?.type === 'back_forward') {
+    sort.value = saved.sort;
+    limit = saved.limit;
+    if (limit > PAGE) restoreY = saved.y ?? 0; // a single page is restored by the browser itself
+    if (limit > PAGE || sort.value !== 'top') { apply(); remember(); }
+    addEventListener('load', scrollBack);
+  }
 
   // back navigation can restore the search box or sort without firing an event
   addEventListener('pageshow', () => { if (q.value || english || sort.value !== 'top') apply(); });
