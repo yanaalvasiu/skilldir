@@ -1,7 +1,7 @@
 // Ordering shared by the build and the browser, so both show the same list.
 export interface Item {
   name: string; description: string; cat: string; tags: string[]; repo: string; href: string;
-  stars: number; delta: number; rank: number; updatedAt: number; added: string; hot?: boolean; lang?: string; month?: number;
+  stars: number; delta: number; rank: number; updatedAt: number; added: string; hot?: boolean; lang?: string; month?: number; owner?: string; // set when another item has the same name
 }
 
 export const LANGS: Record<string, string> = { zh: 'Chinese', ja: 'Japanese', ko: 'Korean', ru: 'Russian' };

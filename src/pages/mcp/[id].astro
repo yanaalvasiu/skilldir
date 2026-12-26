@@ -23,7 +23,7 @@ const json = config ? JSON.stringify({ mcpServers: { [s.name]: config } }, null,
 <Base title={`${s.name} MCP server · skilldir`} description={s.description || `${s.name} MCP server`} type="article" jsonLd={breadcrumbs(Astro.site, ['MCP servers', '/mcp/'], [s.name, `/mcp/${s.id}/`])}>
   <main class="wrap detail dom" style={`--h:${MCP_CATEGORIES[cat]}`}>
     <div class="glow"></div>
-    <a class="back" href="/mcp/"><ArrowLeft size={14} />All MCP servers</a>
+    <a class="back" data-list href="/mcp/"><ArrowLeft size={14} />All MCP servers</a>
     <div class="hd">
       <span class="tile"><Icon size={20} /></span>
       <div>
@@ -59,13 +59,4 @@ const json = config ? JSON.stringify({ mcpServers: { [s.name]: config } }, null,
       <p>Setup differs per client. <a class="links-a" href={`${s.url}#readme`} target="_blank" rel="noopener">Follow the README<ArrowUpRight size={12} /></a></p>
     )}
   </main>
-  <script is:inline>
-    const b = document.querySelector('.copy');
-    if (b) b.onclick = () => {
-      const l = b.querySelector('span');
-      navigator.clipboard.writeText(document.getElementById('cmd').textContent);
-      l.textContent = 'Copied';
-      setTimeout(() => (l.textContent = 'Copy'), 1200);
-    };
-  </script>
 </Base>

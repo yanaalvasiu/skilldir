@@ -14,6 +14,7 @@ import Moon from '@lucide/astro/icons/moon';
 import { DOMAIN_NAMES } from '../data/domains';
 import { slug } from '../lib/rank';
 const path = Astro.url.pathname;
+const searchHref = path.startsWith('/mcp/') ? '/mcp/#browse' : '/#browse';
 const on = (h: string) => (path === h ? 'page' : undefined);
 ---
 <!doctype html>
@@ -44,16 +45,18 @@ const on = (h: string) => (path === h ? 'page' : undefined);
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
-      const t = localStorage.getItem('theme') || 'light';
+      const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = t;
+      if (t === 'dark') document.querySelector('meta[name=theme-color]').content = '#0e0e10';
     </script>
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
     <header class="top">
       <div class="wrap">
         <a class="logo" href="/"><img src="/logo.png" alt="" width="24" height="24" />skilldir</a>
         <nav class="nav">
-          <a class="icon-btn" href="/#browse" title="Search" aria-label="Search"><Search size={16} /></a>
+          <a class="icon-btn" id="find" href={searchHref} title="Search" aria-label="Search"><Search size={16} /></a>
           <a class="icon-btn" href="/mcp/" title="MCP servers" aria-label="MCP servers"><Plug size={16} /></a>
           <a class="icon-btn" href="https://github.com/yanaalvasiu/skilldir" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><GitHub size={16} /></a>
           <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">
@@ -70,7 +73,9 @@ const on = (h: string) => (path === h ? 'page' : undefined);
       <p class="sh">Categories</p>
       {DOMAIN_NAMES.map((d) => <a href={`/category/${slug(d)}/`} aria-current={path.startsWith(`/category/${slug(d)}/`) ? 'page' : undefined}>{d}</a>)}
     </aside>
+    <div id="content" tabindex="-1"></div>
     <slot />
+    <p class="sr" id="say" role="status"></p>
     <footer>
       <div class="wrap">
         <span class="copy">© {new Date().getFullYear()} skilldir</span>
@@ -97,6 +102,33 @@ const on = (h: string) => (path === h ? 'page' : undefined);
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = next;
         localStorage.setItem('theme', next);
+        document.querySelector('meta[name=theme-color]').content = next === 'dark' ? '#0e0e10' : '#fcfcfc';
+      };
+    </script>
+    <script is:inline>
+      // on a list page the search icon only needs to focus the box; a reload would drop the search
+      document.getElementById('find').onclick = (e) => {
+        const q = document.getElementById('q');
+        if (q) { e.preventDefault(); q.focus(); }
+      };
+      // detail pages link back to the list as it was left
+      // category and New pages start a fresh path, so an older search no longer applies
+      if (document.querySelector('a.back:not([data-list])')) sessionStorage.removeItem('list:/');
+      const back = document.querySelector('a.back[data-list]');
+      const kept = back && sessionStorage.getItem('list:' + back.pathname);
+      if (kept) { back.search = kept; back.lastChild.textContent = 'Back to results'; }
+
+      const copy = document.querySelector('.btn.copy');
+      if (copy) copy.onclick = async () => {
+        const code = document.getElementById('cmd'), label = copy.querySelector('span'), say = document.getElementById('say');
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          label.textContent = say.textContent = 'Copied';
+        } catch {
+          getSelection().selectAllChildren(code); // leave it selected, ready to copy by hand
+          label.textContent = say.textContent = 'Copy failed';
+        }
+        setTimeout(() => { label.textContent = 'Copy'; say.textContent = ''; }, 2000);
       };
     </script>
   </body>
