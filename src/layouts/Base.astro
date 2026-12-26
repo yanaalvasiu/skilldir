@@ -112,6 +112,8 @@ const on = (h: string) => (path === h ? 'page' : undefined);
         if (q) { e.preventDefault(); q.focus(); }
       };
       // detail pages link back to the list as it was left
+      // category and New pages start a fresh path, so an older search no longer applies
+      if (document.querySelector('a.back:not([data-list])')) sessionStorage.removeItem('list:/');
       const back = document.querySelector('a.back[data-list]');
       const kept = back && sessionStorage.getItem('list:' + back.pathname);
       if (kept) { back.search = kept; back.lastChild.textContent = 'Back to results'; }
