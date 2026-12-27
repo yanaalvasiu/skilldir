@@ -214,6 +214,19 @@ class GameStage extends Stage {
   camera.pitch = -0.98;
   ```
 
+  To choose the view by its angles, let `orbit` work the offset out, around a
+  target at the origin, and look past it to see more of what is ahead:
+
+  ```js
+  camera.orbit({ x: 600, y: -230, z: 0 }, 0.24, -0.13, 1250);
+  camera.setFollowOffset(camera.pos.x, camera.pos.y, camera.depth);
+  camera.follow(runner, camera.AXIS.BOTH, 0.08);
+  ```
+
+  With a damping the target gets ahead of the camera, more so the faster it
+  goes. Ground, sky objects and scenery that go along must then follow the
+  camera (`camera.pos.x - camera.followOffset.x`), not the target.
+
   The 2D follow's axis and deadzone are not applied.
 - **For a camera that stays behind its target, set `followRotation`** (20.24).
   `followOffset` and the camera's `yaw` then turn with the target, on a circle
@@ -734,6 +747,36 @@ sky.context.fillRect(0, 0, 256, 128);
 camera.setSky({ panorama: sky.canvas });
 ```
 
+For a day that passes, keep one `Gradient` for each color, with a stop for
+each time of the day, a number's values in an array, and let a tween run the
+time:
+
+```js
+const sunColor = new Gradient("linear", [0, 0, 1, 0]);
+sunColor.addColorStop(0, "#fff1dc");     // noon
+sunColor.addColorStop(0.5, "#8fa8ff");   // midnight
+sunColor.addColorStop(1, "#fff1dc");     // noon again
+
+const day = { time: 0 };
+new Tween(day)
+    .to({ time: 1 }, { duration: 90000, repeat: Infinity, autoStart: true })
+    .onUpdate(() => {
+        sunColor.getColorAt(day.time, sun.color);
+        sun.intensity = math.lerpArray([0.9, 0.5, 0.9], day.time);
+    });
+```
+
+Paint the sky again from colors made the same way, but only a few times a
+second: each `setSky` with a canvas uploads it.
+
+With drawn panoramas, preload one for each time of the day and call `setSky`
+with the next one's name. Nothing blends one into the other, so change it where
+it cannot be seen: behind a `fadeOut` flash, or between two levels. Give fog a
+`Color` of your own and change that: the fog keeps it by reference.
+
+A wider `fov` (a camera that opens up with speed) shows more on both sides: lay
+endless scenery out for the widest one.
+
 To change it later (a sunset), paint the canvas again and call `setSky` again:
 a canvas is sent to the GPU at each call, an image only once. So for a sky that
 turns or dims every frame, use an image, or keep the canvas small.
@@ -951,13 +994,15 @@ has its own update and draw in the scene graph, and its own working arrays
 the size of its model (about 30 kB for a 500-vertex model). For thousands of
 objects the
 game addresses one by one (collectibles, enemies, pickable props), keep plain
-meshes. For tens of thousands of pieces of scenery, an `InstancedMesh` is one
-object for the whole set.
+meshes. Scenery that repeats is an `InstancedMesh`, one object for the whole
+set, whatever the count.
 
-### InstancedMesh, and when it is the wrong tool
+### InstancedMesh: the first choice for scenery that repeats
 
-**`InstancedMesh`** draws one mesh many times in a single draw call — the
-difference between a hundred trees and a hundred thousand. glTF scenes using
+**Trees, plants, rocks, fences, debris: make one `InstancedMesh` for each kind,
+from the start.** It draws one mesh many times in a single draw call, and is a
+single object to update, cull and sort, where a `Mesh` or a `GLTFModel` each is
+one per copy. glTF scenes using
 `EXT_mesh_gpu_instancing` load as one automatically; by hand it is a `Mesh`
 with a count:
 
@@ -974,8 +1019,11 @@ world.addChild(trees, 0);
 trees.visibleInstanceCount = 120;        // draw fewer, without re-uploading
 ```
 
-It is not a free upgrade. One `InstancedMesh` is **one geometry and one
-material**, and four things move from per-object to per-group:
+One `InstancedMesh` is **one geometry and one material**: a model with
+several materials cannot be given to it, and as a `GLTFModel` its parts do not
+group by themselves either. Give such a model one material whose texture is a
+palette, a small picture of flat colours the faces point at, when it is made.
+Four things also move from per-object to per-group:
 
 | | with `Mesh` | with `InstancedMesh` |
 | --- | --- | --- |
@@ -998,8 +1046,35 @@ individually"**:
 
 Plain meshes of one model already share their draws (see above), so what
 `InstancedMesh` saves on top is the per-object cost: one scene-graph object
-instead of thousands. Reach for it when the count is in the tens of thousands,
-or when the objects are pure scenery and it costs nothing to.
+instead of hundreds. No two copies need look the same: turn and size each one
+in its transform, and shade it with `instanceColors`.
+
+### Scenery that goes round, for a world with no end
+
+An endless runner or a flight keeps the same plants and places those left
+behind ahead again. Keep where each one is, and place again only the ones that
+went round:
+
+```js
+plants.forEach((plant, i) => {
+    const x = math.wrap(plant.x, player.pos.x - behind, player.pos.x + ahead);
+    if (x !== plant.x) {
+        plant.x = x;
+        at.identity().translate(x / scale, 0, -plant.z / scale);
+        trees.setInstance(i, at);
+    }
+});
+```
+
+- **`behind` and `ahead` must reach past both sides of the screen, at the
+  distance of the plants**, by the size of a plant. A perspective camera sees a
+  wider stretch the farther it looks, and one that is turned sees much farther
+  on one side than on the other: the same distance on both sides makes plants
+  pop up in plain view. Give each row, near or far, its own pair, and measure
+  them with `camera.worldToScreen()`.
+- Placing an instance has the set measured again, every vertex of every copy,
+  the next time it is drawn. That is nothing for hundreds of low-poly plants;
+  with many thousands, split the set, or place several at once now and then.
 
 ## A box, a ball or a floor without a model
 
@@ -1143,61 +1218,6 @@ update(dt) {
     return true;
 }
 
-// a flipbook: a 4 × 4 sheet of 16 frames on one quad, a frame every 80 ms
-screen.uvScale.set(1 / 4, 1 / 4);
-const frame = Math.floor(time / 80) % 16;
-screen.uvOffset.set((frame % 4) / 4, Math.floor(frame / 4) / 4);
-
-// a radar sweep turning about the middle of its texture, not its corner
-dial.uvPivot.set(0.5, 0.5);
-dial.uvRotation += dt * 0.001;
-```
-
-What to know before using it:
-
-- **Tiling needs a repeating texture, and gets one.** Coordinates past 1 tile
-  only when the texture repeats. A mesh whose transform is anything but the
-  identity samples with `"repeat"` unless `textureRepeat` says otherwise,
-  decided at each draw, so a texture scaled or scrolled after construction
-  tiles too. A `textureRepeat` you set always wins, so remove it (or set
-  `"repeat"`) if a tiled texture comes out stretched at its edges.
-- **A flipbook wants `textureRepeat: "no-repeat"`.** With repeat, frames along
-  the edges of the sheet blend in texels from the opposite edge.
-- **Wrap a scroll with `% 1` only when the texture is all that reads the
-  coordinates.** A `ShaderEffect` hosted on the mesh receives the same
-  shifted `uv`; one that computes a pattern from it (waves, a sine, noise)
-  repeats at its own period, not at 1, so every wrap moves the pattern at
-  once. Leave that offset unwrapped, or wrap it at a multiple of the
-  effect's period.
-- **Keep a scrolling offset small: wrap it with `% 1`.** It reaches the GPU as
-  a 32-bit float, so an offset that grows for an hour loses the precision a
-  smooth scroll needs and starts to step. Wrapping by a whole number of
-  repeats changes nothing on screen.
-- **Rotation and scale work about the pivot.** The default pivot is the
-  texture's top-left corner (glTF's convention); a dial, a vortex or a zoom
-  into the middle wants `uvPivot.set(0.5, 0.5)`. A positive `uvRotation`
-  turns the image clockwise as it is laid out in its file.
-- **Every texture of the mesh moves together**: the base texture, the
-  `alphaMap`, the `normalMap` (the lighting follows, since the tangent frame
-  comes from these same coordinates) and the coordinates a hosted
-  `ShaderEffect` receives.
-- **One transform per mesh.** A multi-material model moves all its materials
-  together. An `InstancedMesh` moves every instance together: a different
-  atlas frame or scroll phase per instance needs a custom shader reading
-  `instanceData`.
-- **On a glTF model it is set once.** `GLTFModel`, `level.load` and `GLTFScene`
-  take `uvScale`, `uvOffset`, `uvRotation`, `uvPivot`, `uvMapping` and
-  `uvBlendSharpness` and hand a copy to every part. To animate them afterwards, change each part, the model's
-  `Mesh` children.
-- **On a `Sprite3d`, only with a whole image.** Its settings take the four,
-  and `uvScale: 3` tiles a seamless sky three times each way across one quad.
-  A frame of a spritesheet or an atlas points inside a larger texture, so
-  there the transform moves the whole atlas under the frame.
-- **GPU backends only.** The Canvas renderer draws the coordinates as they
-  are.
-- **A custom mesh shader honours it only if it reads it.** In GLSL, declare
-  `uniform vec4 uUVTransform; uniform vec2 uUVOffset;` and use
-  `aRegion + vec2(dot(uUVTransform.xy, aRegion), dot(uUVTransform.zw, aRegion)) + uUVOffset`;
-  in WGSL, `uMesh.uvTransform` and `uMesh.uvOffset`, both `vec4f` (th
+// a flipbook: a 4 × 4 sheet of 16 frames on one quad, a frame every 80 
 
 … truncated, read the full file on GitHub
