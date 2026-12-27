@@ -589,30 +589,37 @@ All four fields (`id`, `name`, `description`, `nodeIds`) are required.
 
 ### Phase 4.5 — NAME CONTAINERS
 
-Run this step right after Phase 4, only when Phase 4 ran. Skip it when no layer has at least 8 file-level nodes.
+Run this step right after successful Phase 4 normalization, only when Phase 4 ran. Save the normalized plain `layers` array to `$UA_DIR/intermediate/layers.json` first.
 
 The dashboard groups the files of a layer into boxes. When folders give no useful grouping, it labels the boxes "Cluster A", "Cluster B". This step lets an agent name those groups.
 
-1. Use the `container-namer` agent definition (at `agents/container-namer.md`). Append `$LANGUAGE_DIRECTIVE` to its prompt.
-2. Dispatch it with the layers that have at least 8 file-level nodes:
+1. Prepare the exact communities drawn by the dashboard:
 
-> Name the file groups of these layers.
+   ```bash
+   node "<SKILL_DIR>/container-labels.mjs" prepare "$PROJECT_ROOT"
+   ```
+
+   Read `$UA_DIR/intermediate/container-groups.json`. The helper uses the shared folder/community algorithm and only `type === "file"` nodes from each layer, preserving graph order and internal edges. It selects community containers with at least two files. If the array is empty, skip the naming dispatch.
+2. Use the `container-namer` agent definition (at `agents/container-namer.md`). Append `$LANGUAGE_DIRECTIVE` and dispatch it with the prepared groups:
+
+> Name and describe every supplied container, preserving its exact member list.
 > Write output to: `$UA_DIR/intermediate/container-labels.json`
 >
 > Layers:
 > ```json
-> [list of {id, name, description, nodes: [{id, name, filePath, summary, tags}]} — file-level nodes only]
-> ```
->
-> Edges between the nodes of the same layer:
-> ```json
-> [list of {source, target, type} — both ends in the same layer]
+> [contents of container-groups.json]
 > ```
 
-3. Read `$UA_DIR/intermediate/container-labels.json`. For each entry, find the layer with the same `layerId` and set `layer.containerLabels` to its `labels` array. Drop labels whose `nodeIds` are not in the merged node set. Drop labels with an empty name or fewer than two remaining `nodeIds`.
-4. If the file is missing or is not valid JSON, continue without labels. The dashboard then keeps its default "Cluster X" names. This step must never stop the analysis.
+3. Validate and attach the labels:
 
-`containerLabels` is optional. Each label is `{ "name": string, "nodeIds": string[] }`. The dashboard matches a label to a derived box by member overlap, not by ID, so a label still applies when a few files move.
+   ```bash
+   node "<SKILL_DIR>/container-labels.mjs" apply "$PROJECT_ROOT"
+   ```
+
+   The helper recomputes the current communities and requires exactly one label per group, unique nonempty names, and nonempty descriptions. A missing file, invalid JSON, changed membership or incomplete output stops this step before writing layers. Correct the reported input before continuing.
+4. Read the updated `$UA_DIR/intermediate/layers.json` as the final `layers` array. Include this array when assembling the full candidate in Phase 6; incremental finalization reads this file directly.
+
+`containerLabels` is optional for existing graphs. Each label is `{ "name": string, "description"?: string, "nodeIds": string[] }`. The dashboard matches labels on the file-only basis and exposes descriptions on hover and to assistive technology. Existing labels keep matching when their non-file members are excluded or a few files move.
 
 For incremental updates, existing `containerLabels` stay on their layer. Re-run this step only when Phase 4 re-ran.
 
@@ -707,19 +714,6 @@ Report to the user: `[Phase 5/7] Writing code lessons...`
 
 1. **Resolve tour-covered files.** Read the normalized tour from `$UA_DIR/intermediate/tour.normalized.json` (written by the deterministic tour normalization above). For each normalized tour step, resolve every `nodeIds` entry to its file-level node and collect the node's `filePath`. Record for each covered file the smallest referencing step `order` as its primary tour anchor.
 
-2. **Dispatch the lesson writer in bounded batches.** A single dispatch carrying every file-level summary overflows one agent's context/output limits on large projects and loses ALL lessons when it fails, so the detailed files are dispatched in batches of at most 12, and overview-only entries are never dispatched at all (the normalization step derives them deterministically from node summaries). Use the `code-lesson-writer` agent definition (at `agents/code-lesson-writer.md`) and pass these parameters in each batch's dispatch prompt:
-
-> Write per-file code lessons for this codebase.
-> Project root: `$PROJECT_ROOT`
-> Write output to: `$UA_DIR/intermediate/code-lessons.detailed.<batchIndex>.json` (use `code-lessons.json` as the filename only when there is exactly one batch)
->
-> Tour steps (from `$UA_DIR/intermediate/tour.normalized.json`):
-> ```json
-> [<the normalized tour array from tour.normalized.json>]
-> ```
->
-> Detailed files (read source from disk; produce overview + sections):
-> ```json
-> 
+2. **Dispatch the lesson writer in bounded batches.** A single dispatch carrying every file-level summary overflows one agent's context/output limits on large projects and loses ALL lessons when it fails, so the detailed files are dispatched in batches of at most 12, and overview-only entries are never dispatched at all (the normalization step derives them deterministically from node summaries). Use the `code-lesson-w
 
 … truncated, read the full file on GitHub
