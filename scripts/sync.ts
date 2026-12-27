@@ -9,7 +9,7 @@ import { zipSync, strToU8 } from 'fflate';
 import { z } from 'zod';
 import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
 import { scanFile, warnText, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
-import { adopt, classify, isScript, pruneHistory } from './lib';
+import { adopt, classify, copyKey, isScript, pruneHistory } from './lib';
 import { isOpen, frontLicense } from '../src/lib/license';
 import { topScore } from '../src/lib/rank';
 
@@ -209,6 +209,7 @@ const listedAt = new Map<string, string>(
 const skills = [];
 const zipJobs: { id: string; name: string; repo: string; path: string; text: string; entry: z.infer<typeof SkillEntry>; complete: boolean; license: string | null }[] = [];
 const seen = new Set<string>();
+const copies = new Set<string>();
 const accepted = new Set<z.infer<typeof SkillEntry>>();
 const held = new Set<z.infer<typeof SkillEntry>>();
 for (const [i, e] of skillEntries.entries()) {
@@ -226,6 +227,10 @@ for (const [i, e] of skillEntries.entries()) {
   if (guess !== 'Other' && (e.domain === 'Other' || (found.includes(e) && guess !== 'Agents'))) e.domain = guess;
   const id = `${e.repo.split('/')[0]}--${front.data.name}`;
   if (seen.has(id)) { console.warn(`skip duplicate ${id}`); continue; }
+  // listed entries come first, so a newly discovered copy of one is the one rejected
+  const key = copyKey(front.data.name, front.data.description);
+  if (found.includes(e) && copies.has(key)) { console.warn(`skip copy ${id}`); continue; }
+  copies.add(key);
   seen.add(id);
   accepted.add(e);
   // keep the full SKILL.md (capped) so skill pages can preview it before install
