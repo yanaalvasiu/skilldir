@@ -35,9 +35,9 @@ test('isScript reads the extension and the executable bit', () => {
   assert.ok(!isScript({ path: 'x/SKILL.md', mode: '100644' }));
 });
 
-test('pruneHistory keeps what the 7-day delta needs', () => {
+test('pruneHistory keeps what the 30-day delta needs', () => {
   const h: Record<string, Record<string, number>> = { a: { '2026-01-01': 1, '2026-01-20': 2, '2026-01-27': 3 }, gone: { '2026-01-01': 1 } };
-  pruneHistory(h, '2026-01-28');
+  pruneHistory(h, '2026-02-10');
   assert.deepEqual(h, { a: { '2026-01-20': 2, '2026-01-27': 3 } });
 });
 

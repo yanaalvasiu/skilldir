@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { search, view, newlyListed, type Item } from '../src/lib/rank';
+import { search, view, newlyListed, rising, BY, type Item } from '../src/lib/rank';
 import { relatedItems } from '../src/lib/related';
 
 const item = (name: string, description = '', extra: Partial<Item> = {}): Item =>
@@ -29,4 +29,11 @@ test('newlyListed counts back from the newest date in the data', () => {
 test('related shares uncommon words within a category', () => {
   const list = [item('pdf-fill', 'fill pdf forms'), item('pdf-merge', 'merge pdf files'), item('git-helper', 'commit changes'), item('pdf-art', 'pdf posters', { cat: 'Design' })];
   assert.deepEqual(names(relatedItems(list).get('/pdf-fill/')!), ['pdf-merge']);
+});
+
+test('trending keeps only what grew, and a missing month counts as none', () => {
+  const list = [item('week', '', { delta: 5 }), item('month', '', { delta: 0, month: 50 }), item('both', '', { delta: 1, month: 9 })];
+  assert.deepEqual(names(rising(list, 'trending')), ['week', 'both']);
+  assert.deepEqual(names(rising(list, 'month')), ['month', 'both']);
+  assert.deepEqual(names([...list].sort(BY.month)), ['month', 'both', 'week']);
 });
