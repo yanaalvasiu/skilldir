@@ -3,6 +3,7 @@
 import Base from '../../../layouts/Base.astro';
 import Row from '../../../components/Row.astro';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Search from '@lucide/astro/icons/search';
 import { DOMAINS, DOMAIN_NAMES, type Domain } from '../../../data/domains';
 import { ICONS } from '../../../data/domain-icons';
 import { skillItems } from '../../../lib/items';
@@ -16,6 +17,8 @@ export function getStaticPaths({ paginate }: { paginate: any }) {
   );
 }
 const { page, d } = Astro.props as { page: any; d: Domain };
+// the current one first, so it is never scrolled out of sight
+const cats = [d, ...DOMAIN_NAMES.filter((n) => n !== d && skillItems.some((i) => i.cat === n))];
 const to = (n: number) => `/category/${slug(d)}/${n > 1 ? `${n}/` : ''}`;
 const title = `${d}${page.currentPage > 1 ? `, page ${page.currentPage}` : ''} Â· Agent skills Â· skilldir`;
 ---
@@ -24,6 +27,13 @@ const title = `${d}${page.currentPage > 1 ? `, page ${page.currentPage}` : ''} Â
     <a class="back" href="/#browse"><ArrowLeft size={14} />Search all skills</a>
     <h1>{d}</h1>
     {page.currentPage === 1 && <p class="lead">{INTROS[d]}</p>}
+    <form class="sbox catsearch" id="catsearch" role="search" data-d={d}>
+      <Search size={16} />
+      <input class="search" name="q" type="search" enterkeyhint="search" placeholder={`Search ${d}`} aria-label={`Search ${d} skills`} autocomplete="off" />
+    </form>
+    <nav class="chips catnav" aria-label="Categories">
+      {cats.map((n) => <a class="chip" href={`/category/${slug(n)}/`} aria-current={n === d ? 'page' : undefined}>{n}</a>)}
+    </nav>
     <p class="meta">{page.total} skills</p>
     <ul class="list">
       {page.data.map((i: any) => <Row item={i} hue={DOMAINS[d]} icon={ICONS[d]} />)}
@@ -37,4 +47,12 @@ const title = `${d}${page.currentPage > 1 ? `, page ${page.currentPage}` : ''} Â
       </nav>
     )}
   </main>
+  <script is:inline>
+    // the CSP blocks real form submits (form-action 'none'), so go to the search from script
+    const f = document.getElementById('catsearch');
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      location.href = '/?' + new URLSearchParams({ d: f.dataset.d, q: f.elements.q.value.trim() }) + '#browse';
+    };
+  </script>
 </Base>

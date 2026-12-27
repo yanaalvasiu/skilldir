@@ -8,7 +8,7 @@ Recreate the site exactly as it is. Stack: Astro (static), plain CSS in one file
 
 ```css
 :root {
-  --bg:#fcfcfc; --fg:#111; --muted:#8a8a8e; --line:#ececee; --chip:#f3f3f5;
+  --bg:#fcfcfc; --fg:#111; --muted:#6b6b70; --line:#ececee; --chip:#f3f3f5;
   --accent:#ff5a1f; --accent-fg:#fff; --warn:#f5a524;
   --font:'Inter Variable',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:ui-monospace,'SF Mono',Menlo,monospace;

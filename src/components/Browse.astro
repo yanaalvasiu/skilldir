@@ -20,11 +20,11 @@ interface Props {
 const { items, src, cats, icons, noun, pageSize = 15 } = Astro.props;
 const present = Object.keys(cats).filter((c) => items.some((i) => i.cat === c));
 const first = order(items).slice(0, pageSize);
-const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', href: '', stars: 0, delta: 0, rank: 0, updatedAt: 0, added: '', hot: true, lang: 'zh' };
+const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', href: '', stars: 0, delta: 0, rank: 0, updatedAt: 0, added: '', hot: true, lang: 'zh', owner: '-' };
 ---
 <main class="wrap" id="browse" data-page={pageSize} data-src={src} data-total={items.length}>
   <div class="tools">
-    <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder={`Search ${noun}`} autocomplete="off" /><kbd class="key" aria-hidden="true">Space</kbd></div>
+    <div class="sbox"><Search size={16} /><input class="search" id="q" type="search" placeholder={`Search ${noun}`} autocomplete="off" /><kbd class="key" aria-hidden="true">/</kbd></div>
     <label class="sel" title="Sort by">
       <ArrowUpDown size={14} />
       <select id="sort" aria-label="Sort by">
@@ -35,7 +35,6 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
         <option value="recent">Recently updated</option>
       </select>
     </label>
-    {items.some((i) => i.lang) && <button id="en" class="en" aria-pressed="false" title="Show only English descriptions">EN only</button>}
     <div class="view" role="group" aria-label="View">
       <button id="v-list" aria-pressed="true" title="List view" aria-label="List view"><List size={16} /></button>
       <button id="v-grid" aria-pressed="false" title="Grid view" aria-label="Grid view"><LayoutGrid size={16} /></button>
@@ -71,9 +70,20 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const periods = [...document.querySelectorAll<HTMLElement>('#period .chip')];
   let period: 'trending' | 'month' = 'trending';
   let items: Item[] | null = null;
-  let domain = '', limit = PAGE, english = false;
-  const en = document.getElementById('en'); // only on lists that have other languages
+  let domain = '', limit = PAGE;
   const emptyText = empty.textContent;
+  // how far the list was open is kept in the history entry, so Back returns to the same place
+  const saved = history.state as { limit: number; sort: string; y?: number } | null; // read before anything rewrites it
+  let restoreY = 0;
+  let said = 0; // result counts are announced once typing pauses
+  const say = (text: string) => { clearTimeout(said); said = window.setTimeout(() => (el('say').textContent = text), 500); };
+  const scrollBack = () => {
+    // needs both the rows and a loaded page, which can arrive in either order
+    if (!restoreY || !items || document.readyState !== 'complete') return;
+    const y = restoreY;
+    restoreY = 0;
+    scrollTo({ top: y, behavior: 'instant' });
+  };
 
   // Item text comes from third-party repos: only ever set it as textContent.
   const row = (s: Item) => {
@@ -82,7 +92,10 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     const a = li.querySelector<HTMLAnchorElement>('.name')!;
     a.textContent = s.name;
     a.setAttribute('href', s.href);
-    const desc = li.querySelector<HTMLElement>('.desc')!, badge = li.querySelector<HTMLElement>('.lang')!;
+    const owner = li.querySelector('.owner')!;
+    if (s.owner) owner.textContent = s.owner;
+    else owner.remove();
+    const desc = li.querySelector<HTMLElement>('.text')!, badge = li.querySelector<HTMLElement>('.lang')!;
     desc.textContent = s.description;
     if (s.lang) { desc.lang = badge.textContent = s.lang; badge.title = LANGS[s.lang]; }
     else { desc.removeAttribute('lang'); badge.remove(); }
@@ -101,12 +114,13 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
       .then((data: Item[]) => {
         items = data;
         // leave the server-rendered rows alone unless something already asked for a different list
-        if (domain || english || q.value || limit > PAGE || sort.value !== 'top') apply();
+        if (domain || q.value || limit > PAGE || sort.value !== 'top') apply();
       })
       .catch(() => {
         loading = false; // the next interaction retries
         empty.textContent = 'Could not load the full list. Try again.';
         empty.hidden = false;
+        say(empty.textContent!);
       });
   };
 
@@ -114,7 +128,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   const apply = () => {
     if (!items) return load(); // runs again when the list arrives
     const trend = domain === 'Trending';
-    const pool = items.filter((i) => (!domain || trend || i.cat === domain) && !(english && i.lang));
+    const pool = items.filter((i) => (!domain || trend || i.cat === domain));
     // the Trending tab has its own order, so the sort menu does nothing there
     const matches = view(trend ? rising(pool, period) : pool, q.value, trend ? period : sort.value);
     const shown = matches.slice(0, limit);
@@ -123,18 +137,20 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     empty.hidden = matches.length > 0;
     more.hidden = matches.length <= shown.length;
     el('left').textContent = `(${matches.length - shown.length} more)`;
+    say(matches.length ? `${shown.length} of ${matches.length} shown` : emptyText!);
+    scrollBack();
   };
   // search and category stay in the address, so a result can be shared or reloaded
   const remember = () => {
     const p = new URLSearchParams();
     if (q.value) p.set('q', q.value);
     if (domain) p.set('d', domain);
-    if (english) p.set('en', '1');
     if (domain === 'Trending' && period === 'month') p.set('p', 'month');
+    if (domain !== 'Trending' && sort.value !== 'top') p.set('sort', sort.value);
     const s = p.toString();
-    history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+    history.replaceState({ limit, sort: sort.value }, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
   };
-  const reset = () => { limit = PAGE; apply(); remember(); };
+  const reset = () => { limit = PAGE; restoreY = 0; apply(); remember(); };
 
   q.oninput = reset;
   q.onfocus = load; // start early, so typing filters at once
@@ -143,7 +159,7 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     domain = c.dataset.d!;
     chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
     el('period').hidden = domain !== 'Trending';
-    sort.disabled = domain === 'Trending';
+    sort.closest<HTMLElement>('.sel')!.hidden = domain === 'Trending'; // that tab has its own order
     reset();
   }));
   const setPeriod = (p: string) => {
@@ -151,21 +167,35 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
     periods.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.p === period)));
   };
   periods.forEach((b) => (b.onclick = () => { setPeriod(b.dataset.p!); reset(); }));
-  const setEnglish = (on: boolean) => { english = on; en?.setAttribute('aria-pressed', String(on)); };
-  if (en) en.onclick = () => { setEnglish(!english); reset(); };
-  more.onclick = () => { limit += PAGE; apply(); };
+  more.onclick = () => { limit += PAGE; apply(); remember(); };
+  list.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('a')) return;
+    history.replaceState({ limit, sort: sort.value, y: scrollY }, '');
+    sessionStorage.setItem(`list:${location.pathname}`, location.search);
+  });
   more.hidden = Number(root.dataset.total) <= PAGE;
 
   const params = new URLSearchParams(location.search);
   q.value = params.get('q') ?? '';
-  setEnglish(!!en && params.get('en') === '1'); // before the chip click, which rewrites the address
   setPeriod(params.get('p') ?? '');
+  const wanted = params.get('sort'); // only a value the menu has, or the order breaks
+  if ([...sort.options].some((o) => o.value === wanted)) sort.value = wanted!;
   const chip = chips.find((c) => c.dataset.d === params.get('d'));
   if (chip) chip.click();
-  else if (q.value || english) apply();
+  else if (q.value || sort.value !== 'top') apply();
+
+  const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  if (saved && nav?.type === 'back_forward') {
+    sort.value = saved.sort;
+    limit = saved.limit;
+    if (limit > PAGE) restoreY = saved.y ?? 0; // a single page is restored by the browser itself
+    if (limit > PAGE || sort.value !== 'top') apply();
+    history.replaceState(saved, ''); // the init above dropped the position; Forward then Back needs it again
+    addEventListener('load', scrollBack);
+  }
 
   // back navigation can restore the search box or sort without firing an event
-  addEventListener('pageshow', () => { if (q.value || english || sort.value !== 'top') apply(); });
+  addEventListener('pageshow', () => { if (q.value || sort.value !== 'top') apply(); });
 
   const vl = el('v-list'), vg = el('v-grid');
   const setView = (g: boolean) => {
@@ -176,8 +206,8 @@ const blank: Item = { name: '', description: '', cat: '', tags: [], repo: '', hr
   vl.onclick = () => setView(false); vg.onclick = () => setView(true);
   setView(localStorage.getItem('view') === 'grid');
   addEventListener('keydown', (e) => {
-    // Space focuses search, but only when nothing else has focus (so buttons, links and fields keep their own Space)
-    const idle = document.activeElement === document.body || document.activeElement === document.documentElement;
-    if (e.key === ' ' && idle && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); q.focus(); }
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || (e.target as Element).closest('input, select, textarea, [contenteditable]')) return;
+    e.preventDefault();
+    q.focus();
   });
 </script>

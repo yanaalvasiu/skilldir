@@ -48,7 +48,7 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
 <Base title={`${s.name} agent skill by ${s.repo.split('/')[0]} · skilldir`} description={s.description} type="article" jsonLd={ld}>
   <main class="wrap detail dom" style={`--h:${DOMAINS[s.domain]}`}>
     <div class="glow"></div>
-    <a class="back" href="/#browse"><ArrowLeft size={14} />All skills</a>
+    <a class="back" data-list href="/#browse"><ArrowLeft size={14} />All skills</a>
     <div class="hd">
       <span class="tile"><Icon size={20} /></span>
       <div>
@@ -70,16 +70,6 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
 
     {!open && <p class="note">No license here clearly allows copying this skill, so read its SKILL.md on <a class="links-a" href={ghUrl} target="_blank" rel="noopener">GitHub</a>.</p>}
 
-    {md && (
-      <>
-        <div class="sechd">
-          <h2 class="sec">Preview SKILL.md</h2>
-          {hasZip && <a class="dl" href={`/dl/${s.id}.zip`} download={`${s.name}.zip`} title="Download skill folder (.zip)" aria-label={`Download ${s.name} as a zip`}><Download size={16} /></a>}
-        </div>
-        <pre class="preview" tabindex="0"><code>{md}</code></pre>
-      </>
-    )}
-
     <h2 class="sec">Install</h2>
     <ol class="steps">
       {steps.map((t, i) => <li><b>{i + 1}</b>{t}</li>)}
@@ -92,6 +82,16 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       <code id="cmd">{cmds[0].cmd}</code>
     </div>
     {sha && <p class="note">Pinned to commit <code>{sha.slice(0, 7)}</code>, the version listed here.</p>}
+
+    {md && (
+      <>
+        <div class="sechd">
+          <h2 class="sec">Preview SKILL.md</h2>
+          {hasZip && <a class="dl" href={`/dl/${s.id}.zip`} download={`${s.name}.zip`} title="Download skill folder (.zip)" aria-label={`Download ${s.name} as a zip`}><Download size={16} /></a>}
+        </div>
+        <pre class="preview" tabindex="0"><code>{md}</code></pre>
+      </>
+    )}
 
     {related.length > 0 && (
       <>
@@ -106,11 +106,5 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
       code.textContent = t.dataset.cmd;
       tabs.forEach((x) => x.setAttribute('aria-pressed', x === t));
     }));
-    const b = document.querySelector('.copy'), l = b.querySelector('span');
-    b.onclick = () => {
-      navigator.clipboard.writeText(code.textContent);
-      l.textContent = 'Copied';
-      setTimeout(() => (l.textContent = 'Copy'), 1200);
-    };
   </script>
 </Base>

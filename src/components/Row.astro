@@ -8,7 +8,7 @@ const { item, hue, icon: Icon } = Astro.props;
 <li class:list={['row dom', { hot: item.hot }]} style={`--h:${hue}`}>
   <Icon class="dico" size={15} />
   <a class="name" href={item.href}>{item.name}</a>
-  <span class="desc" lang={item.lang}>{item.description}</span>
+  <span class="desc">{item.owner && <span class="owner">{item.owner}</span>}<span class="text" lang={item.lang}>{item.description}</span></span>
   {item.lang && <span class="badge lang" title={LANGS[item.lang]}>{item.lang}</span>}
   {item.hot && <Flame class="hotico" size={13} />}
   <span class="stars" title="Repository stars"><Star size={12} /><span>{fmt(item.stars)}</span></span>
