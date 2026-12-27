@@ -40,6 +40,10 @@ Recreate the site exactly as it is. Stack: Astro (static), plain CSS in one file
 | Agents | 25 | bot | Productivity | 50 | zap |
 | Marketing | 50 | megaphone | Search | 185 | search |
 | Documents | 120 | file-text | Security | 25 | shield-check |
+| Business | 100 | briefcase | | | |
+| Coding | 140 | code | | | |
+| Media | 5 | clapperboard | | | |
+| Security | 65 | lock | | | |
 | Research | 320 | flask-conical | Other | 270 | shapes |
 | Automation | 185 | zap | | | |
 | Other | 270 | shapes | | | |
@@ -67,11 +71,11 @@ Recreate the site exactly as it is. Stack: Astro (static), plain CSS in one file
 - Fixed, left 24px, vertically centered, width 180px, scrolls without scrollbar, 14px text.
 - Headings "Browse" and "Categories": 13px, accent color, preceded by a 36px×1px line, 18px top margin.
 - Links: muted, padding `3px 0 3px 46px`, with a 14px×1px `--line` tick on the left. Hover or `aria-current`: fg color and the tick grows to 28px in accent.
-- Browse: Skills (`/`), MCP servers (`/mcp`). Categories: all 12 skill domains → `/?d=<Domain>#browse`.
+- Browse: Skills (`/`), MCP servers (`/mcp/`), New this week (`/new/`). Categories: every skill domain → `/category/<slug>/`.
 
 ### Footer
 - Muted 12px, padding `64px 0 40px`. Inner `.wrap`: flex, 16px gap, 1px top border, 20px top padding.
-- "© year skilldir" (pushed left), then GitHub (13px icon + text), Privacy, Terms. Links turn fg on hover.
+- "© year skilldir" (pushed left), then GitHub (13px icon + text), New, Submit, Privacy, Terms. Links turn fg on hover.
 
 ## 4. Home (`/`) and MCP (`/mcp`)
 
@@ -80,7 +84,7 @@ Both pages share the same structure: hero then `Browse` component.
 ### Hero
 - Padding `72px 0 32px` (`40px 0 24px` ≤520px). Left aligned.
 - `h1`: 30px (26px mobile), weight 600, line-height 1.15, letter-spacing -0.03em. Bold sentence plus a muted `<span>` continuation.
-  - Skills: **"Agent skills, ranked."** *The SKILL.md files people actually install.*
+  - Skills: **"Agent skills, ranked."** *SKILL.md files from GitHub, ranked and refreshed daily.*
   - MCP: **"MCP servers, ranked."** *Give your agent hands: browsers, repos, docs and clouds.*
 - Stats row: flex wrap, gap 8px 16px, margin `20px 0 24px`, muted 13px, each item = 14px icon + text: Layers "N skills" (MCP: Plug "N servers"), Star "N categories", Flame "updated daily".
 - Link row: "Browse" + arrow-down (14px), 14px text, 1px `--line` underline that darkens to fg on hover → `#browse`.
@@ -90,7 +94,7 @@ Both pages share the same structure: hero then `Browse` component.
 **Tools row** (margin-top 32px, flex wrap, 8px gap):
 1. Search box (order 1, flex 1): input with `--chip` background, no border, radius 10px, padding `10px 62px 10px 38px`, no outline. Muted placeholder "Search skills" / "Search servers". 16px search icon absolutely at left 13px. Font 16px (15px ≥768px; prevents iOS zoom). A `Space` key badge sits at the right (10px): 11px, 1px border (2px bottom), radius 6px, `--bg` fill, muted. Hidden when the input is focused or has text, and on touch devices. Pressing Space with nothing focused focuses the search.
 2. View toggle (order 2, stretches full height): pill group, padding 3px, radius 10px, `--chip` bg. Two 34px-wide buttons (List, LayoutGrid icons, 16px). Active: `--bg` fill, fg color, 1px `--line` ring. Choice saved in `localStorage.view`.
-3. Sort select (order 3, full width row below): quiet, no background. 13px arrow-up-down icon + native `<select>` in muted 13px (14px mobile) that goes fg on hover/focus. Options: "Stars · all time", "Trending · 7 days", "Recently updated".
+3. Sort select (order 3, full width row below): quiet, no background. 13px arrow-up-down icon + native `<select>` in muted 13px (14px mobile) that goes fg on hover/focus. Options: "Top", "Repo stars", "Trending · 7 days", "Newly listed", "Recently updated".
 
 **Category tabs** (`.chips`): horizontal scroll, hidden scrollbar, gap 20px, margin `12px 0 20px`, 1px bottom `--line`. Each tab: text only, 14px muted, padding `8px 0`, 2px transparent bottom border (overlaps the line with `margin-bottom:-1px`). Active: fg text plus accent underline. First tab "All", then categories (only ones that have items), ordered by total 7-day star growth (ties by rank). `?d=<Category>` preselects a tab.
 
@@ -98,9 +102,9 @@ Both pages share the same structure: hero then `Browse` component.
 - Category icon (15px, `--c` color)
 - Name: weight 500, one line, ellipsis, max-width 60%. Its `::after` covers the whole row, so the entire row is the link (focus ring: 2px accent, inset). External links open in a new tab.
 - Description: muted, one line, ellipsis, takes the remaining width.
-- Flame icon (13px, accent) if 7-day growth > 0.
+- Flame icon (13px, accent) if the repo grows faster than 90% of the others.
 - Stars: 12px mono muted, star icon + count (`1.2k` format).
-- Rows are pre-sorted by stars descending.
+- Rows are pre-sorted by the "Top" score (`src/lib/rank.ts`), at most two per repo in each page.
 
 **Grid view** (`.list.grid`): 2 columns, 8px gap (1 column ≤520px). Each row becomes a card: 1px border, radius 12px, padding 12px, wrapping; name takes the flexible width; description drops to its own line, 13px, clamped to 2 lines.
 
@@ -108,7 +112,7 @@ Both pages share the same structure: hero then `Browse` component.
 
 **Paging:** shows 15 rows at first. Pill "View more (N more)" + arrow-down button below the list (centered, margin-top 20px, 13px, `--chip` bg, 1px border, radius 999px, press scale 0.97) adds 15 more. Hidden when nothing is left. Search or category change resets to 15. Empty state: centered muted "No skills match." (padding 32px).
 
-**Behavior:** search matches name + description + tags (lowercase substring). Sort reorders rows then resets paging.
+**Behavior:** search needs every word to match (name, tags, repo or description), name matches first. `?q=` and `?d=` stay in the address. Sort reorders rows then resets paging.
 
 ## 5. Skill detail (`/skills/<id>`)
 
@@ -121,11 +125,13 @@ Both pages share the same structure: hero then `Browse` component.
 5. **"View on GitHub ↗"** link: 13px muted, GitHub icon + arrow-up-right (12px), new tab.
 6. **Warning callout** (only if the skill bundles scripts): flex, padding `10px 12px`, radius 10px, 13px, `--warn` text on a 10% `--warn` tint with a 25% `--warn` border, triangle-alert icon. Text: "Bundles executable scripts. Read before installing."
 7. **Preview SKILL.md:** section label, then a scrollable `pre.preview` (max-height 420px, `--chip` bg, 1px border, radius 12px, padding 14px, 12px mono, wraps text, focusable). If a zip exists, a 32px round download button sits at the right of the label row.
-8. **Install:** label, numbered steps ("Run a command in your project root", "Restart your agent", "Ask for it by name"): 14px, 20px round number badges (`--chip` fill, 1px border, 11px muted). Then a `.card` (1px border, radius 12px, `--chip` bg): a tab bar (padding 6px, bottom border) with pill tabs "CLI" and "Manual" (active: `--bg` fill + 1px ring) and a right-aligned "Copy" button (copy icon, 12px; label flips to "Copied" for 1.2s). Below: command in 12px mono, padding 14px, `word-break:break-all`.
+8. **Install:** label, numbered steps ("Run a command in your project root", "Restart your agent", "Ask for it by name"): 14px, 20px round number badges (`--chip` fill, 1px border, 11px muted). Then a `.card` (1px border, radius 12px, `--chip` bg): a tab bar (padding 6px, bottom border) with pill tabs "CLI" and "Manual" ("SKILL.md only" when there is no full zip) (active: `--bg` fill + 1px ring) and a right-aligned "Copy" button (copy icon, 12px; label flips to "Copied" for 1.2s). Below: command in 12px mono, padding 14px, `word-break:break-all`.
 
 **Section label (`.sec`):** 12px, weight 500, uppercase, 0.04em tracking, muted, margin `36px 0 12px`.
 
 ## 6. Other pages
+
+`/category/<slug>/` and `/new/` are plain paged lists (45 rows) with a back link. A skill page shows the pinned commit under the install card, a note instead of the preview when the license does not allow copying, and ends with up to 6 related rows. `/mcp/<id>/` pages hold each server's details and config.
 
 `/privacy` and `/terms` use the same `Base` shell and `.wrap`. Use the `.md` styles for prose: h1 18px, h2 16px, h3 15px (weight 600), paragraphs at 80% fg, lists indented 20px, inline code on `--chip` (12.5px mono, radius 5px), code blocks on `--chip` (radius 10px, padding 12px).
 
@@ -137,7 +143,7 @@ Both pages share the same structure: hero then `Browse` component.
 
 ## 8. Meta and assets
 
-- Title format: `skilldir · Agent skills and MCP servers, ranked` (detail: `<name> agent skill · skilldir`). Meta description trimmed to 160 chars.
+- Title format: `skilldir · Agent skills and MCP servers, ranked` (detail: `<name> agent skill by <owner> · skilldir`). Meta description trimmed to 160 chars.
 - Open Graph and Twitter large-image tags use `/og.png` (1200×630). `theme-color #fcfcfc`. Favicon `/favicon.png`, `apple-touch-icon.png`. Viewport includes `viewport-fit=cover`.
 - JSON-LD: WebSite on home, BreadcrumbList on detail pages.
 

@@ -4,9 +4,13 @@ A ranked directory of agent skills (`SKILL.md`) and MCP servers, refreshed daily
 
 - **Stack:** Astro (static output), hosted on Cloudflare Pages.
 - **Data:** `skills.yml` and `mcp.yml` list the repos. Each sync also adds new skills to `skills.yml` on its own: new `SKILL.md` files in listed repos, plus repos with a skills topic and 100+ stars. Newly published ones are added first (up to 50 a day), the older backlog trickles in at 10 a day. Set `hide: true` on an entry to remove a skill. `scripts/sync.ts` fetches stars, last-push dates and `SKILL.md` frontmatter from the GitHub API and writes `src/data/*.json`.
-- **Ranking:** all-time stars, 7-day star growth, or recently updated, with at most two skills per repo in each page of 15. Category tabs are ordered by 7-day growth.
+- **Ranking:** a "Top" score (stars, 7-day growth, recent pushes), repo stars, 7-day trending, newly listed or recently updated, with at most two skills per repo in each page of 15. Category tabs are ordered by 7-day growth.
 - **Pinning:** each sync pins every repo to one commit. That commit is what gets scanned, zipped and installed.
 - **Daily update:** `.github/workflows/sync.yml` runs at 05:00 UTC. It syncs the data, commits it, builds the site and deploys it to Cloudflare Pages.
+
+## Add a skill
+
+[Open an issue](https://github.com/yanaalvasiu/skilldir/issues/new?template=add-skill.yml) with the repository link.
 
 ## Develop
 
