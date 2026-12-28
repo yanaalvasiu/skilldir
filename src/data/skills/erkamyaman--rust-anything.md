@@ -238,9 +238,7 @@ unit and the next agent keep it.
   A mismatch only in the text is labelled `error wording only`.
 <!-- skillunit:end cli-error-matching -->
 - **Before fixing a Rust diagnostic**, run `rust-anything explain rust` to see supported codes
-  and topics. If the named [Rust Skills](https://github.com/actionbook/rust-skills) guide is
-  already installed, use it to explore the design. Otherwise use the local check. For instance,
-  before adding `clone()`, compare reads through two handles after a write on the original.
+  and topics, then use the local check it names. For instance, before adding `clone()`, compare reads through two handles after a write on the original.
   Keep a caller test if the bridge cannot preserve identity. Rebuild and rerun diff and gate.
 - **No silent defaults.** For each type, port its conversions (to integer, float, string),
   truthiness, equality and ordering, and iteration from the original's definition, or make the
@@ -313,7 +311,7 @@ original before there is a port.
 For a trusted JS/TS N-API port with a generated batch, use a recording where only the batch
 parameter varies. Run `rust-anything bench <crate> --batch-sweep <function> --json` to find
 the smallest tested batch size with a sustained win. Choose sizes with `--batch-sizes <sizes>`
-or use the defaults. MCP `bench` accepts `batch_sweep` and `batch_sizes`. A mismatch stops the
+or use the defaults. A mismatch stops the
 sweep. This experiment does not replace the scalar benchmark or approve activation.
 <!-- skillunit:end cli-batch-sweep -->
 
