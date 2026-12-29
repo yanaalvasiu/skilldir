@@ -364,7 +364,7 @@ Requires operator and Helm chart **3.214.0+** and CLI **3.267.0+**; an operator 
 
 | Mode | What's cloned | Notes |
 |------|---------------|-------|
-| `"empty"` (default) | Nothing — empty DB | For apps that run migrations / init schema on startup |
+| `"empty"` (default) | Nothing — empty DB, unless you list tables (see "Filtered clone") | For apps that run migrations / init schema on startup |
 | `"schema"` | Table structures only, no data | Not available for MongoDB, Redis, DynamoDB |
 | `"all"` | Schema **and** all data | **Small DBs only** — large copies are slow and storage-heavy |
 
@@ -393,7 +393,7 @@ The declared user can also log into the branch with its real password hash in ei
 
 ### Filtered clone (SQL engines: MySQL, MariaDB, PostgreSQL, CockroachDB, MSSQL, ClickHouse, Spanner)
 
-Copy schema plus filtered rows per table. Combine with `"empty"` to copy **only** the listed tables. **Not compatible with `"all"`** (the `tables` map is ignored if `mode` is `all`). On PostgreSQL and CockroachDB, a key without a schema names a table in `public`, so a table in another schema needs a schema-qualified key, such as `schema_a.orders`.
+Copy schema plus filtered rows per table. Combine with `"empty"` to copy **only** the listed tables (PostgreSQL, CockroachDB, MSSQL, and Spanner need operator **3.250.0+** for this; an earlier one creates an empty database). On those four in this mode, a key that matches no table (a view included) fails the branch, and views and foreign keys to unlisted tables are not copied. List too what a listed table depends on: a table that its row-level security policy reads (PostgreSQL, MSSQL) or that a function in its constraints or computed columns reads (MSSQL), a table that its triggers use, or the parent it is interleaved in (Spanner). The branch then needs access to the source as in `schema` mode, and migrations that create a listed table fail, so remove `tables` in that case. MSSQL keys name only `dbo` tables, without the schema, and Spanner tables of a named schema can't be listed. To copy the old rows of an MSSQL system-versioned (temporal) table, list its history table too (operator **3.250.0+**). **Not compatible with `"all"`** (the `tables` map is ignored if `mode` is `all`). On PostgreSQL and CockroachDB, a key without a schema names a table in `public`, so a table in another schema needs a schema-qualified key, such as `schema_a.orders`. A PostgreSQL partitioned table listed without a filter brings the rows of its partitions from operator **3.250.0**; on an earlier one, add `"filter": "true"`.
 
 ```json mirrord=feature.db_branches[]
 {
@@ -433,7 +433,7 @@ Redis supports `empty` / `all` (remote only; local always starts empty). Narrow 
 
 Customize `mysqldump` / `mariadb-dump` / `pg_dump`. Available in all copy modes. **MSSQL, MongoDB, ClickHouse do not support `dump_args`** (they use their own internal dump mechanism or don't accept custom arguments).
 - MySQL / MariaDB: default passes no args (the tool uses its own `--opt` defaults). Listed args are passed to the tool as-is and can leave out what the copy mode copies, such as stored routines with `--skip-routines`; `[]` removes the tool's built-in defaults.
-- PostgreSQL: setting `dump_args` **replaces** defaults entirely (defaults are `--no-owner --no-acl`); include them if you want to keep them; `[]` removes all.
+- PostgreSQL: setting `dump_args` **replaces** defaults entirely (defaults are `--no-owner --no-acl`); include them if you want to keep them; `[]` removes all. In mode `empty`, they apply only with `tables`, from operator **3.250.0**. Leave out `--section`, which fails the copy from operator **3.248.0**, and `--table` next to `tables`: the branch can fail, or get rows you didn't list.
 
 ```json mirrord=feature.db_branches[]
 { "copy": { "mode": "schema", "dump_args": ["--no-owner", "--no-acl", "--exclude-table=audit_logs"] } }
@@ -559,7 +559,7 @@ Some apps never read a connection URL from an env var — at startup they look u
 }
 ```
 
-Pair it with `"feature": { "env": { "override": { "USE_SSM": "false" } } }` (use the app's own flag name) to flip the switch on your machine only — the deployed workload is untouched. `value` is the source URL the branch copies from; with `iam_auth` set, the branch init container signs its own IAM token, so `value` needs no password and doesn't need to exist in the pod spec. `name` is taken from `value` automatically on mirrord **3.278.0+**; set it explicitly on older CLIs — the operator never reads the literal URL, so without `name` the app gets a branch URL for the `postgres` database instead of its own. To avoid inlining the URL in the config, point `connection.url` at the same SSM parameter the app reads instead, with an [`aws_ssm_parameter` source](#advanced-sources); in that case `name` is required, since mirrord never sees the URL. When copying data (`copy.mode: schema` or `all`), use `sslmode=require` in `value` even if the app itself uses `verify-full` — the branch init container has no copy of the source's CA to verify against, and `require` still encrypts the copy connection.
+Pair it with `"feature": { "env": { "override": { "USE_SSM": "false" } } }` (use the app's own flag name) to flip the switch on your machine only — the deployed workload is untouched. `value` is the source URL the branch copies from; with `iam_auth` set, the branch init container signs its own IAM token, so `value` needs no password and doesn't need to exist in the pod spec. `name` is taken from `value` automatically on mirrord **3.278.0+**; set it explicitly on older CLIs — the operator never reads the literal URL, so without `name` the app gets a branch URL for the `postgres` database instead of its own. To avoid inlining the URL in the config, point `connection.url` at the same SSM parameter the app reads instead, with an [`aws_ssm_parameter` source](#advanced-sources); in that case `name` is required, since mirrord never sees the URL. When the branch copies from the source (`copy.mode` `schema`, `all`, or, from operator **3.250.0**, `empty` with `tables`), use `sslmode=require` in `value` even if the app itself uses `verify-full` — the branch init container has no copy of the source's CA to verify against, and `require` still encrypts the copy connection.
 
 ### GCP Cloud SQL
 
@@ -708,17 +708,6 @@ You declare the params your service needs under `connection.params` (the fixed s
 | Field | Required | Description |
 |-------|----------|-------------|
 | `image` | Unless a `profile` supplies it | Full image reference including tag. `version` is not allowed. |
-| `port` | Unless a `profile` supplies it | Port the service listens on — default readiness target and the redirected port. |
-| `command` / `args` | No | Entrypoint override; may reference `$(MIRRORD_PARAM_<NAME>)`. |
-| `env` | No | Extra env vars; same references. Keys must not start with `MIRRORD_PARAM_`. |
-| `readiness` | No | Readiness probe. Defaults to a TCP probe on `port`. |
-| `copy` | No | One-shot Job that populates the branch before it turns Ready. See [Copying Data into the Branch](#copying-data-into-the-branch). |
-| `profile` | No | Name of an admin-defined profile supplying branch defaults and/or a `copy` Job. See [Admin Profiles](#admin-profiles). |
-
-With operator **3.216.0+**, a branch `image` in a private registry is pulled with the target's `imagePullSecrets` automatically. For a registry the target has no pull secret for, or on older operators, a cluster admin sets `imagePullSecrets` in the generic branch config.
-
-Readiness types: `{ "type": "tcp" }` (default), `{ "type": "http_get", "path": "/health", "port": 8086 }`, `{ "type": "exec", "command": ["redis-cli", "ping"] }`. Prefer a probe that proves the service is *usable*, not just that the process started.
-
-Connection must use **params mode** (URL mode is rejected; extract `host`/`port` from URL-shaped vars with `value_pattern`). `gcp_secret_manager` and `aws_secrets_manager` sources are not supported for generic branches. Declaring only 
+| `port` | Un
 
 … truncated, read the full file on GitHub
