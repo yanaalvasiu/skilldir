@@ -149,8 +149,6 @@
   category: Data
 - repo: executeautomation/mcp-playwright
   category: Browser
-- repo: ahujasid/blender-mcp
-  category: Design
 - repo: antvis/mcp-server-chart
   category: Design
 - repo: mrexodia/ida-pro-mcp
