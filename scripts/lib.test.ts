@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adopt, classify, copyKey, isScript, pruneHistory, isAlive, tooBig, pickBacklog, keepPrevious } from './lib';
+import { adopt, classify, copyKey, isScript, pruneHistory, isAlive, tooBig, pickBacklog, keepPrevious, tagsFrom } from './lib';
 import { langOf, spread, markHot, order, topScore, BY, type Item } from '../src/lib/rank';
 
 test('classify needs a clear winner', () => {
@@ -89,4 +89,10 @@ test('only an unscannable update of a clean listed skill is rolled back', () => 
   assert.equal(keepPrevious({ ...now, blocked: true }, old), false);
   assert.equal(keepPrevious(now, { ...old, partial: true }), false);
   assert.equal(keepPrevious(now, undefined), false);
+});
+
+test('tags come from topics unless written by hand', () => {
+  const repo = { repositoryTopics: { nodes: [{ topic: { name: 'claude-code' } }, { topic: { name: 'pdf' } }] } };
+  assert.deepEqual(tagsFrom([], repo), ['pdf']);
+  assert.deepEqual(tagsFrom(['mine'], repo), ['mine']);
 });

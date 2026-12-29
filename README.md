@@ -3,10 +3,10 @@
 A ranked directory of agent skills (`SKILL.md`) and MCP servers, refreshed daily.
 
 - **Stack:** Astro (static output), hosted on Cloudflare Pages.
-- **Data:** `skills.yml` and `mcp.yml` list the repos. Each sync also adds new skills to `skills.yml` on its own: new `SKILL.md` files in listed repos, plus repos with a skills topic and 100+ stars. Newly published ones are added first (up to 50 a day), the older backlog trickles in at 10 a day. Set `hide: true` on an entry to remove a skill. `scripts/sync.ts` fetches stars, last-push dates and `SKILL.md` frontmatter from the GitHub API and writes `src/data/*.json`.
+- **Data:** `skills.yml` and `mcp.yml` list the repos. Each sync also adds new skills to `skills.yml` on its own: new `SKILL.md` files in listed repos, plus repos with a skills topic and 100+ stars. Newly published ones are added first (up to 50 a day), the older backlog trickles in at 10 a day, most starred repos first. A listed skill whose update cannot be scanned in full stays on its last fully scanned commit. Set `hide: true` on an entry to remove a skill. `scripts/sync.ts` fetches stars, last-push dates and `SKILL.md` frontmatter from the GitHub API and writes `src/data/*.json`.
 - **Ranking:** a "Top" score (stars, 7-day growth, recent pushes), repo stars, 7-day trending, newly listed or recently updated, with at most two skills per repo in each page of 15. Category tabs are ordered by 7-day growth.
 - **Pinning:** each sync pins every repo to one commit. That commit is what gets scanned, zipped and installed.
-- **Daily update:** `.github/workflows/sync.yml` runs at 05:00 UTC. It syncs the data, commits it, builds the site and deploys it to Cloudflare Pages.
+- **Daily update:** `.github/workflows/sync.yml` runs daily at 04:23 UTC and on every push to `main`. It tests, syncs the data, commits it, builds the site and deploys it to Cloudflare Pages. Push runs do not discover new skills.
 
 ## Add a skill
 

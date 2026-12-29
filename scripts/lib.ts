@@ -86,3 +86,10 @@ export function pickBacklog<T extends { repo: string }>(list: T[], stars: (repo:
 /** Should a listed skill stay on its last fully scanned commit? */
 export const keepPrevious = (now: { incomplete: boolean; blocked: boolean; isNew: boolean }, old?: { partial?: boolean; sha?: string | null }) =>
   now.incomplete && !now.blocked && !now.isNew && old?.partial === false && !!old.sha;
+
+// topics nearly every listed repo has say nothing about it
+const GENERIC = /^(ai|llm|agents?|ai-agents?|agent-?skills?|skills?|claude|claude-(ai|code|skills?|code-skills?)|codex(-skills)?|cursor|anthropic|openai|mcp|mcp-servers?|model-context-protocol|hacktoberfest)$/;
+
+/** Hand-written tags win; otherwise the repo's GitHub topics. */
+export const tagsFrom = (own: string[], repo: { repositoryTopics?: { nodes: { topic: { name: string } }[] } }) =>
+  own.length ? own : (repo.repositoryTopics?.nodes ?? []).map((n) => n.topic.name).filter((t) => !GENERIC.test(t)).slice(0, 5);

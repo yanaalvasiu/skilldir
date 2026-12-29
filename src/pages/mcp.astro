@@ -5,14 +5,17 @@ import servers from '../data/mcp-index.json';
 import { MCP_CATEGORIES } from '../data/domains';
 import { MCP_ICONS } from '../data/domain-icons';
 import { mcpItems } from '../lib/items';
+import { itemList } from '../lib/ld';
+import { order, slug } from '../lib/rank';
 import Star from '@lucide/astro/icons/star';
 import Flame from '@lucide/astro/icons/flame';
 import Plug from '@lucide/astro/icons/plug';
 import ArrowDown from '@lucide/astro/icons/arrow-down';
 
-const catCount = new Set(servers.map((s) => s.category)).size;
+const cats = Object.keys(MCP_CATEGORIES).filter((c) => servers.some((s) => s.category === c));
+const catCount = cats.length;
 ---
-<Base title="MCP servers · skilldir" description="Top MCP servers, ranked by stars and growth and refreshed daily.">
+<Base title="Best MCP servers, ranked daily · skilldir" description="The best MCP servers for Claude Code, Codex and Cursor, ranked by GitHub stars and growth and refreshed daily." jsonLd={itemList(Astro.site, order(mcpItems))}>
   <section class="hero">
     <div class="wrap">
       <h1>MCP servers, ranked. <span>Give your agent hands: browsers, repos, docs and clouds.</span></h1>
@@ -27,4 +30,7 @@ const catCount = new Set(servers.map((s) => s.category)).size;
     </div>
   </section>
   <Browse items={mcpItems} src="/mcp.json" cats={MCP_CATEGORIES} icons={MCP_ICONS} noun="servers" pageSize={mcpItems.length} />
+  <nav class="wrap meta catlinks" aria-label="MCP categories">
+    {cats.map((c) => <a href={`/mcp/category/${slug(c)}/`}>{c} MCP servers</a>)}
+  </nav>
 </Base>

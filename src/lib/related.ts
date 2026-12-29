@@ -1,6 +1,6 @@
 import type { Item } from './rank';
 
-const words = (i: Item) => new Set(`${i.name} ${i.tags.join(' ')} ${i.description}`.toLowerCase().match(/[a-z]{3,}|[\u4e00-\u9fff]{2}/g) ?? []);
+const words = (i: Item) => new Set(`${i.name} ${i.description}`.toLowerCase().match(/[a-z]{3,}|[\u4e00-\u9fff]{2}/g) ?? []);
 
 /** For each item (by href), the others in its category that share the most uncommon words. */
 export function relatedItems<T extends Item>(items: T[], count = 6): Map<string, T[]> {

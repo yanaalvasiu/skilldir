@@ -9,7 +9,7 @@ import { zipSync, strToU8 } from 'fflate';
 import { z } from 'zod';
 import { DOMAIN_NAMES, MCP_CATEGORY_NAMES } from '../src/data/domains';
 import { scanFile, warnText, packagesIn, maliciousPackages, pkgKey, pypiName, type Pkg } from './scan';
-import { adopt, classify, copyKey, isScript, pruneHistory, isAlive, tooBig, pickBacklog, keepPrevious } from './lib';
+import { adopt, classify, copyKey, isScript, pruneHistory, isAlive, tooBig, pickBacklog, keepPrevious, tagsFrom } from './lib';
 import { isOpen, frontLicense } from '../src/lib/license';
 import { topScore } from '../src/lib/rank';
 
@@ -195,6 +195,8 @@ async function discover(listed: z.infer<typeof SkillEntry>[], skip: Set<string>)
   return found;
 }
 
+const TOPIC_FIELD = 'repositoryTopics(first:10) { nodes { topic { name } } }';
+
 // ---------- skills ----------
 const MAX_MD = 60_000;
 const writeMd = (id: string, text: string) =>
@@ -212,7 +214,7 @@ const skillRepos = await fetchRepos(
     repo: e.repo,
     body: () => {
       const p = e.path ? `${e.path}/` : '';
-      return `stargazerCount pushedAt isArchived licenseInfo { spdxId }
+      return `stargazerCount pushedAt isArchived licenseInfo { spdxId } ${TOPIC_FIELD}
         md: object(expression:"${ref(e.repo)}:${p}SKILL.md") { ... on Blob { text isTruncated } }
         sc: object(expression:"${ref(e.repo)}:${p}scripts") { __typename }`;
     },
@@ -263,7 +265,7 @@ for (const [i, e] of skillEntries.entries()) {
   skills.push({
     id, repo: e.repo, name: front.data.name, description: front.data.description,
     path: e.path, sha: shas.get(e.repo) ?? null, addedAt, changedAt: null as string | null,
-    domain: e.domain, tags: e.tags, stars: r.stargazerCount, starsDelta7d, starsDelta30d: delta(e.repo, r.stargazerCount, 30), updatedAt: r.pushedAt,
+    domain: e.domain, tags: tagsFrom(e.tags, r), stars: r.stargazerCount, starsDelta7d, starsDelta30d: delta(e.repo, r.stargazerCount, 30), updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, hasScripts: !!r.sc, compatibility: front.data.compatibility ?? null,
     rawUrl: `https://raw.githubusercontent.com/${e.repo}/${ref(e.repo)}/${p}SKILL.md`,
     installCmd: `npx skills add https://github.com/${e.repo}${shas.has(e.repo) ? `/tree/${shas.get(e.repo)}` : ''} --skill ${front.data.name}`,
@@ -435,7 +437,7 @@ const mcpEntries = z.array(McpEntry).parse(parse(readFileSync('mcp.yml', 'utf8')
 const mcpRepos = await fetchRepos(
   mcpEntries.map((e) => ({
     repo: e.repo,
-    body: () => `name description homepageUrl stargazerCount pushedAt isArchived licenseInfo { spdxId }
+    body: () => `name description homepageUrl stargazerCount pushedAt isArchived licenseInfo { spdxId } ${TOPIC_FIELD}
       pkg: object(expression:"HEAD:package.json") { ... on Blob { text } }
       py: object(expression:"HEAD:pyproject.toml") { ... on Blob { text } }
       readme: object(expression:"HEAD:README.md") { ... on Blob { text } }`,
@@ -469,7 +471,7 @@ for (const [i, e] of mcpEntries.entries()) {
   const starsDelta7d = delta(e.repo, r.stargazerCount);
   mcp.push({
     id, repo: e.repo, name: e.name ?? r.name, description: e.description ?? r.description ?? '',
-    category: e.category, tags: e.tags, stars: r.stargazerCount, starsDelta7d, starsDelta30d: delta(e.repo, r.stargazerCount, 30), updatedAt: r.pushedAt,
+    category: e.category, tags: tagsFrom(e.tags, r), stars: r.stargazerCount, starsDelta7d, starsDelta30d: delta(e.repo, r.stargazerCount, 30), updatedAt: r.pushedAt,
     license: r.licenseInfo?.spdxId ?? null, url: `https://github.com/${e.repo}`, config: e.config ?? null,
     homepage: /^https?:\/\//.test(r.homepageUrl ?? '') ? r.homepageUrl : null,
     rankScore: rank(r.stargazerCount, starsDelta7d, r.pushedAt),

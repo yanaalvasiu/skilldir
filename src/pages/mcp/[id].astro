@@ -29,7 +29,7 @@ const json = config ? JSON.stringify({ mcpServers: { [s.name]: config } }, null,
       <div>
         <h1>{s.name}</h1>
         <div class="meta">
-          <span class="tag"><Icon size={12} />{cat}</span>
+          <a class="tag" href={`/mcp/category/${cat.toLowerCase()}/`}><Icon size={12} />{cat}</a>
           <span><Star size={12} />{s.stars.toLocaleString('en')}</span>
           <a href={s.url}><GitHub size={12} />{s.repo}</a>
           {s.license && <span>{s.license}</span>}
