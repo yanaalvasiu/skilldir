@@ -148,6 +148,7 @@
   category: Cloud
 - repo: chroma-core/chroma-mcp
   category: Data
+  config: { command: uvx, args: [chroma-mcp] }
 - repo: executeautomation/mcp-playwright
   category: Browser
   config: { command: npx, args: [-y, '@executeautomation/playwright-mcp-server'] }
