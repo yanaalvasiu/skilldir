@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adopt, classify, copyKey, isScript, pruneHistory } from './lib';
+import { adopt, classify, copyKey, isScript, pruneHistory, isAlive, tooBig, pickBacklog, keepPrevious, tagsFrom } from './lib';
 import { langOf, spread, markHot, order, topScore, BY, type Item } from '../src/lib/rank';
 
 test('classify needs a clear winner', () => {
@@ -66,4 +66,33 @@ test('total stars outweigh one busy week, and trending is relative to size', () 
   assert.ok(topScore(500_000, 100, 1) > topScore(2_000, 1_000, 1));
   assert.ok(topScore(10_000, 0, 1, 1) > topScore(10_000, 0, 1, 20));
   assert.deepEqual([item('giant', 500_000, 900), item('rising', 500, 300)].sort(BY.trending).map((i) => i.repo), ['rising', 'giant']);
+});
+
+test('a moved skill no longer counts as alive', () => {
+  const tree = [{ type: 'blob', mode: '100644', path: 'new/x/SKILL.md', size: 1 }];
+  assert.equal(isAlive(tree, 'old/x'), false);
+  assert.equal(isAlive(tree, 'new/x'), true);
+  assert.equal(isAlive(null, 'old/x'), true);
+});
+
+test('backlog is best-first, one per repo, without oversized skills', () => {
+  const picked = pickBacklog([{ repo: 'a/a' }, { repo: 'b/b' }, { repo: 'b/b' }], (r) => (r === 'b/b' ? 2 : 1));
+  assert.deepEqual(picked.map((e) => e.repo), ['b/b', 'a/a']);
+  const tree = [{ type: 'blob', mode: '100644', path: 's/big.bin', size: 11 }];
+  assert.equal(tooBig(tree, 's', { files: 5, file: 10, total: 100 }), true);
+  assert.equal(tooBig(tree, 'other', { files: 5, file: 10, total: 100 }), false);
+});
+
+test('only an unscannable update of a clean listed skill is rolled back', () => {
+  const now = { incomplete: true, blocked: false, isNew: false }, old = { partial: false, sha: 'abc' };
+  assert.equal(keepPrevious(now, old), true);
+  assert.equal(keepPrevious({ ...now, blocked: true }, old), false);
+  assert.equal(keepPrevious(now, { ...old, partial: true }), false);
+  assert.equal(keepPrevious(now, undefined), false);
+});
+
+test('tags come from topics unless written by hand', () => {
+  const repo = { repositoryTopics: { nodes: [{ topic: { name: 'claude-code' } }, { topic: { name: 'pdf' } }] } };
+  assert.deepEqual(tagsFrom([], repo), ['pdf']);
+  assert.deepEqual(tagsFrom(['mine'], repo), ['mine']);
 });

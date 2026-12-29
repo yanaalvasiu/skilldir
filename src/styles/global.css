@@ -276,3 +276,6 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 a.tag:hover { text-decoration: underline; }
 .pager { display: flex; justify-content: space-between; margin-top: 20px; font-size: 13px; color: var(--muted); }
 .pager a { color: var(--fg); }
+
+.tabs { flex-wrap: wrap; }
+.catlinks { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 32px; }

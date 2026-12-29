@@ -1,6 +1,6 @@
 ---
 interface Props { title?: string; description?: string; type?: 'website' | 'article'; jsonLd?: object; noindex?: boolean }
-const { title = 'skilldir · Agent skills and MCP servers, ranked', description = 'A ranked directory of agent skills (SKILL.md) and MCP servers, refreshed daily by stars and 7-day growth.', type = 'website', jsonLd, noindex } = Astro.props;
+const { title = 'Agent skills (SKILL.md) and MCP servers, ranked · skilldir', description = 'A ranked directory of agent skills (SKILL.md) and MCP servers, refreshed daily by stars and 7-day growth.', type = 'website', jsonLd, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const desc = description.length > 160 ? description.slice(0, 157).trimEnd() + '…' : description;

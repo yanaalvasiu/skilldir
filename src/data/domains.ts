@@ -35,3 +35,17 @@ export const MCP_CATEGORIES = {
 } as const;
 export type McpCategory = keyof typeof MCP_CATEGORIES;
 export const MCP_CATEGORY_NAMES = Object.keys(MCP_CATEGORIES) as [McpCategory, ...McpCategory[]];
+
+// one sentence per MCP category page
+export const MCP_INTROS: Record<McpCategory, string> = {
+  Dev: 'MCP servers for development: code, repositories, errors and debugging.',
+  Browser: 'MCP servers that let an agent drive a web browser and scrape pages.',
+  Docs: 'MCP servers that give an agent current library and product documentation.',
+  Data: 'MCP servers for databases, vector stores and payments data.',
+  Cloud: 'MCP servers for cloud platforms, containers and infrastructure.',
+  Design: 'MCP servers that connect an agent to design and 3D tools.',
+  Productivity: 'MCP servers for notes, project tracking and workflow automation.',
+  Search: 'MCP servers for web search and research.',
+  Security: 'MCP servers for security work and reverse engineering.',
+  Other: 'MCP servers that do not fit one of the other categories yet.',
+};

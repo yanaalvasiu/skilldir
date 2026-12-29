@@ -1,0 +1,31 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Row from '../../../components/Row.astro';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import { MCP_CATEGORIES, MCP_INTROS, type McpCategory } from '../../../data/domains';
+import { MCP_ICONS } from '../../../data/domain-icons';
+import { mcpItems } from '../../../lib/items';
+import { breadcrumbs, itemList } from '../../../lib/ld';
+import { order, slug } from '../../../lib/rank';
+
+export function getStaticPaths() {
+  const cats = (Object.keys(MCP_CATEGORIES) as McpCategory[]).filter((c) => mcpItems.some((i) => i.cat === c));
+  return cats.map((c) => ({ params: { slug: slug(c) }, props: { c, cats } }));
+}
+const { c, cats } = Astro.props;
+const items = order(mcpItems.filter((i) => i.cat === c));
+const url = `/mcp/category/${slug(c)}/`;
+---
+<Base title={`${c} MCP servers, ranked · skilldir`} description={`${MCP_INTROS[c]} Ranked by stars and growth, refreshed daily.`} jsonLd={[breadcrumbs(Astro.site, ['MCP servers', '/mcp/'], [c, url]), itemList(Astro.site, items)]}>
+  <main class="wrap detail">
+    <a class="back" href="/mcp/"><ArrowLeft size={14} />All MCP servers</a>
+    <h1>{c} MCP servers</h1>
+    <p class="lead">{MCP_INTROS[c]}</p>
+    <nav class="chips catnav" aria-label="Categories">
+      {cats.map((n) => <a class="chip" href={`/mcp/category/${slug(n)}/`} aria-current={n === c ? 'page' : undefined}>{n}</a>)}
+    </nav>
+    <ul class="list">
+      {items.map((i) => <Row item={i} hue={MCP_CATEGORIES[c]} icon={MCP_ICONS[c]} />)}
+    </ul>
+  </main>
+</Base>

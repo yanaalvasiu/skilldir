@@ -8,7 +8,7 @@ import { DOMAINS, DOMAIN_NAMES, type Domain } from '../../../data/domains';
 import { ICONS } from '../../../data/domain-icons';
 import { skillItems } from '../../../lib/items';
 import { INTROS } from '../../../data/category-intros';
-import { breadcrumbs } from '../../../lib/ld';
+import { breadcrumbs, itemList } from '../../../lib/ld';
 import { order, slug } from '../../../lib/rank';
 
 export function getStaticPaths({ paginate }: { paginate: any }) {
@@ -22,7 +22,7 @@ const cats = [d, ...DOMAIN_NAMES.filter((n) => n !== d && skillItems.some((i) =>
 const to = (n: number) => `/category/${slug(d)}/${n > 1 ? `${n}/` : ''}`;
 const title = `${d}${page.currentPage > 1 ? `, page ${page.currentPage}` : ''} · Agent skills · skilldir`;
 ---
-<Base title={title} description={`${INTROS[d]} ${page.total} SKILL.md files, ranked daily.`} noindex={page.total === 0} jsonLd={breadcrumbs(Astro.site, ['Skills', '/'], [d, to(1)])}>
+<Base title={title} description={`${INTROS[d]} ${page.total} SKILL.md files, ranked daily.`} noindex={page.total === 0} jsonLd={[breadcrumbs(Astro.site, ['Skills', '/'], [d, to(1)]), itemList(Astro.site, page.data)]}>
   <main class="wrap detail">
     <a class="back" href="/#browse"><ArrowLeft size={14} />Search all skills</a>
     <h1>{d}</h1>
