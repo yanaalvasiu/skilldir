@@ -63,3 +63,26 @@ export function pruneHistory(history: Record<string, Record<string, number>>, to
     if (!Object.keys(h).length) delete history[id];
   }
 }
+
+type Blob = { path: string; type: string; mode: string; size?: number };
+
+/** Is the SKILL.md still there? An unreadable tree (null) counts as yes. */
+export const isAlive = (tree: Blob[] | null, path: string) =>
+  !tree || tree.some((t) => t.path === (path ? `${path}/SKILL.md` : 'SKILL.md'));
+
+/** Would the zip step have to skip files, so the skill could never be scanned in full? */
+export function tooBig(tree: Blob[], path: string, caps: { files: number; file: number; total: number }) {
+  const prefix = path ? `${path}/` : '';
+  const folder = tree.filter((t) => t.type === 'blob' && t.mode !== '120000' && t.path.startsWith(prefix));
+  return folder.length > caps.files || folder.some((t) => t.size! > caps.file) || folder.reduce((n, t) => n + t.size!, 0) > caps.total;
+}
+
+/** Most starred repos first, one skill per repo so no repo fills the day. */
+export function pickBacklog<T extends { repo: string }>(list: T[], stars: (repo: string) => number): T[] {
+  const taken = new Set<string>();
+  return [...list].sort((a, b) => stars(b.repo) - stars(a.repo)).filter((e) => !taken.has(e.repo) && !!taken.add(e.repo));
+}
+
+/** Should a listed skill stay on its last fully scanned commit? */
+export const keepPrevious = (now: { incomplete: boolean; blocked: boolean; isNew: boolean }, old?: { partial?: boolean; sha?: string | null }) =>
+  now.incomplete && !now.blocked && !now.isNew && old?.partial === false && !!old.sha;

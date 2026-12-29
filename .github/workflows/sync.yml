@@ -1,7 +1,11 @@
 name: sync
 on:
-  schedule: [{ cron: '0 5 * * *' }]
+  # off the hour: GitHub delays scheduled runs most at minute 0
+  schedule: [{ cron: '23 4 * * *' }]
+  # deploy merged changes without waiting for the next day (the bot's own push does not retrigger)
+  push: { branches: [main] }
   workflow_dispatch:
+concurrency: { group: sync }
 permissions:
   contents: write
 jobs:
@@ -12,9 +16,11 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      - run: npm test
       - run: npm run sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCOVER: ${{ github.event_name != 'push' }}
       - name: Commit if changed
         run: |
           git config user.name "sync-bot"
