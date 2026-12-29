@@ -336,7 +336,7 @@ const rollback = new Map<string, any>(); // id -> previous index record
 for (const j of zipJobs) {
   const old = prev.get(j.id);
   if (!keepPrevious({ incomplete: incomplete.has(j.id), blocked: blocked.has(j.id), isNew: found.includes(j.entry) }, old)) continue;
-  const bytes = await raw(j.repo, `${old.path ? `${old.path}/` : ''}SKILL.md`, old.sha);
+  const bytes = await raw(j.repo, `${old.path ? `${old.path}/` : ''}SKILL.md`, old.sha).catch(() => null);
   if (!bytes) continue;
   const text = Buffer.from(bytes).toString('utf8');
   const sets = [incomplete, linked, scripted, open, warned, deps];

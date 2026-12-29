@@ -143,13 +143,16 @@
   category: Productivity
 - repo: containers/kubernetes-mcp-server
   category: Cloud
+  config: { command: npx, args: [-y, kubernetes-mcp-server@latest] }
 - repo: microsoft/mcp
   category: Cloud
 - repo: chroma-core/chroma-mcp
   category: Data
 - repo: executeautomation/mcp-playwright
   category: Browser
+  config: { command: npx, args: [-y, '@executeautomation/playwright-mcp-server'] }
 - repo: antvis/mcp-server-chart
   category: Design
+  config: { command: npx, args: [-y, '@antv/mcp-server-chart'] }
 - repo: mrexodia/ida-pro-mcp
   category: Security

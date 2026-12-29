@@ -36,15 +36,16 @@ const open = (s as { open?: boolean }).open ?? isOpen(s.license, frontLicense(te
 const md = open ? text : '';
 // an unknown 'partial' is treated as partial
 const hasZip = open && partial === false && existsSync(`public/dl/${s.id}.zip`);
-const manual = hasZip
-  ? `mkdir -p .claude/skills && curl -fsSL ${new URL(`/dl/${s.id}.zip`, Astro.site)} -o .claude/skills/${s.id}.zip && unzip -o .claude/skills/${s.id}.zip -d .claude/skills && rm .claude/skills/${s.id}.zip`
-  : `mkdir -p .claude/skills/${s.name} && curl -fsSL ${s.rawUrl} -o .claude/skills/${s.name}/SKILL.md`;
+// takes the folder as an argument: the download URL can itself contain `.claude/skills`
+const manual = (to: string) => hasZip
+  ? `mkdir -p ${to} && curl -fsSL ${new URL(`/dl/${s.id}.zip`, Astro.site)} -o ${to}/${s.id}.zip && unzip -o ${to}/${s.id}.zip -d ${to} && rm ${to}/${s.id}.zip`
+  : `mkdir -p ${to}/${s.name} && curl -fsSL ${s.rawUrl} -o ${to}/${s.name}/SKILL.md`;
 const what = hasZip ? '' : ', SKILL.md only';
 const cmds = [
   { label: 'CLI', cmd: s.installCmd },
-  { label: `Claude Code${what}`, cmd: manual },
+  { label: `Claude Code${what}`, cmd: manual('.claude/skills') },
   // Codex and Cursor both read .agents/skills
-  { label: `Codex, Cursor${what}`, cmd: manual.replaceAll('.claude/skills', '.agents/skills') },
+  { label: `Codex, Cursor${what}`, cmd: manual('.agents/skills') },
 ];
 const ld = breadcrumbs(Astro.site, ['Skills', '/'], [s.domain, `/category/${slug(s.domain)}/`], [s.name, Astro.url.pathname]);
 const code = {
@@ -56,7 +57,7 @@ const code = {
   codeRepository: `https://github.com/${s.repo}`,
   dateModified: changedAt ?? undefined,
   keywords: tags.length ? tags.join(', ') : undefined,
-  license: s.license && s.license !== 'NOASSERTION' ? `https://spdx.org/licenses/${s.license}.html` : undefined,
+  license: open && s.license && s.license !== 'NOASSERTION' ? `https://spdx.org/licenses/${s.license}.html` : undefined,
 };
 const steps = ['Run a command in your project root', 'Restart your agent', 'Ask for it by name'];
 ---
