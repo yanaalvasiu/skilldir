@@ -1,4 +1,8 @@
 ---
+import Terminal from '@lucide/astro/icons/terminal';
+import MousePointer2 from '@lucide/astro/icons/mouse-pointer-2';
+import AgentIcon from '../../components/AgentIcon.astro';
+import { CLAUDE, OPENAI } from '../../data/agent-logos';
 import Base from '../../layouts/Base.astro';
 import { DOMAINS } from '../../data/domains';
 import { ICONS } from '../../data/domain-icons';
@@ -96,7 +100,12 @@ const steps = ['Run a command in your project root', 'Restart your agent', 'Ask 
     </ol>
     <div class="card">
       <div class="tabs">
-        {cmds.map((c, i) => <button class="tab" aria-pressed={i === 0} data-cmd={c.cmd}>{c.label}</button>)}
+        {cmds.map((c, i) => <button class="tab" aria-pressed={i === 0} data-cmd={c.cmd}>
+            {c.label === 'CLI' && <Terminal size={13} />}
+            {c.label === 'Claude Code' && <AgentIcon d={CLAUDE} />}
+            {c.label.startsWith('Codex') && <><AgentIcon d={OPENAI} box="0 0 256 260" /><MousePointer2 size={13} /></>}
+            {c.label}
+          </button>)}
         <button class="btn copy"><Copy size={13} /><span>Copy</span></button>
       </div>
       <code id="cmd">{cmds[0].cmd}</code>
