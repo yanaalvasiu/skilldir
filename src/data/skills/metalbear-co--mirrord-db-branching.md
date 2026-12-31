@@ -102,7 +102,7 @@ If neither is available, validate against `references/schema.json` in the mirror
 | MongoDB | `"mongodb"` | Remote | empty, all, collection filters | schema-less (no `schema` mode) |
 | Redis | `"redis"` | Remote **or** local | empty, all, `patterns` | `name` = DB **index** |
 | DynamoDB | `"dynamodb"` | Remote (local emulator pod) | empty, all, table filters | `iam_auth` **required** for `all` |
-| ClickHouse | `"clickhouse"` | Remote | empty, schema, all, filtered | |
+| ClickHouse | `"clickhouse"` | Remote | empty, schema, all, filtered | migrations (`container` flavor only) |
 | Google Spanner | `"spanner"` | Remote (emulator pod) | empty, schema, all, filtered | uses `SPANNER_EMULATOR_HOST` |
 | Amazon S3 | `"s3"` | Remote (provider — your AWS account) | empty, all, `objects` regex | Not a pod; see [Amazon S3](#amazon-s3) |
 | turbopuffer | `"turbopuffer"` | Remote (provider — your turbopuffer account) | empty, all | Not a pod; see [turbopuffer](#turbopuffer) |
@@ -123,7 +123,7 @@ If neither is available, validate against `references/schema.json` in the mirror
 | `creation_timeout_secs` | all | How long to wait for the branch to become ready. Default 60. Unrecoverable pod failures (e.g. `ImagePullBackOff`, `OOMKilled`) fail immediately instead of waiting. |
 | `copy` | all except generic | How the branch is cloned. See [Copy Modes](#copy-modes). |
 | `iam_auth` | mysql, mariadb, pg, dynamodb | IAM auth for AWS RDS / GCP Cloud SQL. See [IAM Authentication](#iam-authentication). |
-| `migrations` | mysql, mariadb, pg, mssql | Run schema migrations on the branch at creation. See [Schema Migrations](#schema-migrations). |
+| `migrations` | mysql, mariadb, pg, cockroachdb, mssql, clickhouse (`container` flavor only) | Run schema migrations on the branch at creation. See [Schema Migrations](#schema-migrations). |
 | `connection_settings` | pg | PostgreSQL session settings applied while reading the source (e.g. for RLS). |
 | `query_params` | pg | Query parameters on the **branch** connection the app receives (e.g. `sslmode`). See [Branch Query Parameters](#branch-query-parameters-postgresql). |
 | `additional_databases` | pg | More databases from the same source server, copied into the same branch pod alongside the branch's own database. See [Several Databases in One Branch](#several-databases-in-one-branch-postgresql). |
@@ -154,6 +154,7 @@ Enable the matching Helm value on the operator chart, and meet the minimum versi
 | Generic | 3.183.0 | 3.232.0 | 3.183.0 | `operator.genericBranching: true` |
 | Schema migrations | 3.182.0 | 3.230.0 | 3.182.0 | (per engine above) |
 | Schema migrations: inherited target env (`container` flavor) | 3.191.0 | 3.238.0 | 3.191.0 | (per engine above) |
+| Schema migrations on ClickHouse (`container` flavor only) | 3.187.0 | 3.302.0 | 3.187.0 | `operator.clickhouseBranching: true` |
 | Schema migrations: Liquibase (`liquibase` flavor) | 3.207.0 | 3.257.0 | 3.207.0 | (per engine above) |
 | Branch query params (`query_params`, pg only) | 3.197.0 | 3.250.0 | 3.197.0 | `operator.pgBranching: true` |
 | `additional_databases` (pg only) | 3.214.0 | 3.267.0 | 3.214.0 | `operator.pgBranching: true` |
@@ -441,7 +442,7 @@ Customize `mysqldump` / `mariadb-dump` / `pg_dump`. Available in all copy modes.
 
 ## Schema Migrations
 
-`migrations` runs your schema migrations against the branch at creation, before it becomes ready — so the branch matches the schema your working tree expects. Supported for **MySQL, MariaDB, PostgreSQL, MSSQL**. Requires the branch `name` to be set. Failure aborts the session (the app never starts against a half-migrated branch).
+`migrations` runs your schema migrations against the branch at creation, before it becomes ready — so the branch matches the schema your working tree expects. Supported for **MySQL, MariaDB, PostgreSQL, CockroachDB, MSSQL**, and, with the `container` flavor only, **ClickHouse**. Requires the branch `name` to be set. Failure aborts the session (the app never starts against a half-migrated branch).
 
 `flavor` selects what the Job runs: `"flyway"` for versioned SQL files run through Flyway, `"liquibase"` for Liquibase changelogs, or `"container"` to run your own image (a migration script or framework CLI baked into the image).
 
@@ -512,6 +513,8 @@ Exactly one of `path` or `search_path` is required.
 - `env`: optional extra env vars; entries override inherited values of the same name.
 
 The Job automatically inherits the target container's `env`/`envFrom`, and the operator redirects the branch's `connection` variables (e.g. `DATABASE_URL`) into that inherited environment — so most tools (a Rails `rake db:migrate`, a Django `manage.py migrate`) need no manual `env` wiring at all. Requires operator/Helm chart `3.191.0`+ and CLI `3.238.0`+; on older versions, wire the connection manually via `migrations.env` and the injected `MIRRORD_DB_*` vars instead. If a `connection` source is a `secret`/`gcp_secret_manager`/`aws_secrets_manager` without `env_var_name` set, the operator has no variable name to redirect and the migration fails — set `env_var_name` on that source, or ask the cluster admin to disable `migrationEnv.inherit` (an operator Helm setting; see the mirrord-operator skill for details).
+
+On ClickHouse, `MIRRORD_DB_PORT` and the redirected `connection` variables carry the native port, `9000`. A tool that uses HTTP connects to port `8123` of the same host: set its URL in `migrations.env`, e.g. `clickhouse+http://$(MIRRORD_DB_USER):$(MIRRORD_DB_PASSWORD)@$(MIRRORD_DB_HOST):8123/$(MIRRORD_DB_NAME)`. An HTTP address in a variable that `connection` does not name is inherited pointing at the source, so set that variable too.
 
 ## IAM Authentication
 
@@ -703,11 +706,6 @@ Requires operator/Helm chart **3.212.0+** and CLI **3.264.0+**, with the Helm ch
 
 For any stateful service mirrord has no built-in engine for (InfluxDB, Valkey, Cassandra, an internal service, …). A generic branch runs **your container image** and starts **empty by default** — no built-in copy modes, no IAM, a single redirected port. Prefer a first-class engine when one exists. When an empty branch isn't useful, add a [`copy` Job](#copying-data-into-the-branch) to populate it, or reference an admin [`profile`](#admin-profiles) that supplies one.
 
-You declare the params your service needs under `connection.params` (the fixed slots plus **any** custom key like `token`, `org`). The operator resolves each from the target pod and injects it into the branch container as `MIRRORD_PARAM_<NAME>` (Secret-backed params arrive as a `secretKeyRef`; the operator never reads the value). Reference them in `command`/`args`/`env` with Kubernetes' `$(VAR)` syntax so the branch bootstraps with the same values the app uses. Two built-ins are always available: `MIRRORD_BRANCH_ID` and (when `name` is set) `MIRRORD_DATABASE_NAME`. Use `$$(...)` for a literal `$(...)`.
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| `image` | Unless a `profile` supplies it | Full image reference including tag. `version` is not allowed. |
-| `port` | Un
+You declare the params your service needs under `connection.params` (the fix
 
 … truncated, read the full file on GitHub
