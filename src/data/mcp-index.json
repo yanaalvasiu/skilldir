@@ -12,15 +12,15 @@
       "touhou",
       "android"
     ],
-    "stars": 517914,
-    "starsDelta7d": 8464,
-    "starsDelta30d": 20569,
+    "stars": 518872,
+    "starsDelta7d": 8504,
+    "starsDelta30d": 21527,
     "updatedAt": "2026-12-30T17:27:47Z",
     "license": "MIT",
     "url": "https://github.com/morluto/rea",
     "config": null,
     "homepage": "https://rea.tools",
-    "rankScore": 757.73
+    "rankScore": 756.88
   },
   {
     "id": "D4Vinci--Scrapling",
@@ -35,44 +35,15 @@
       "playwright",
       "python"
     ],
-    "stars": 111188,
-    "starsDelta7d": 742,
-    "starsDelta30d": 2020,
-    "updatedAt": "2026-12-26T16:04:24Z",
+    "stars": 111264,
+    "starsDelta7d": 737,
+    "starsDelta30d": 2096,
+    "updatedAt": "2026-12-31T22:11:19Z",
     "license": "BSD-3-Clause",
     "url": "https://github.com/D4Vinci/Scrapling",
     "config": null,
     "homepage": "https://scrapling.readthedocs.io/en/latest/",
-    "rankScore": 644.59
-  },
-  {
-    "id": "ChromeDevTools--chrome-devtools-mcp",
-    "repo": "ChromeDevTools/chrome-devtools-mcp",
-    "name": "chrome-devtools-mcp",
-    "description": "Chrome DevTools for coding agents",
-    "category": "Browser",
-    "tags": [
-      "puppeteer",
-      "chrome-devtools",
-      "browser",
-      "chrome",
-      "debugging"
-    ],
-    "stars": 65049,
-    "starsDelta7d": 591,
-    "starsDelta30d": 1566,
-    "updatedAt": "2026-12-30T12:28:44Z",
-    "license": "BSD-3-Clause",
-    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-    "config": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "chrome-devtools-mcp@latest"
-      ]
-    },
-    "homepage": "https://developer.chrome.com/docs/devtools/agents",
-    "rankScore": 621.21
+    "rankScore": 648.74
   },
   {
     "id": "ahujasid--mcp-for-blender",
@@ -87,9 +58,9 @@
       "generative-ai",
       "python"
     ],
-    "stars": 42832,
-    "starsDelta7d": 1559,
-    "starsDelta30d": 1559,
+    "stars": 42998,
+    "starsDelta7d": 1725,
+    "starsDelta30d": 1725,
     "updatedAt": "2026-12-29T05:59:55Z",
     "license": "GPL-3.0",
     "url": "https://github.com/ahujasid/mcp-for-blender",
@@ -100,24 +71,7 @@
       ]
     },
     "homepage": "https://www.mcp-for-blender.com/",
-    "rankScore": 618.63
-  },
-  {
-    "id": "modelcontextprotocol--servers",
-    "repo": "modelcontextprotocol/servers",
-    "name": "reference-servers",
-    "description": "Model Context Protocol Reference Servers",
-    "category": "Dev",
-    "tags": [],
-    "stars": 93335,
-    "starsDelta7d": 193,
-    "starsDelta30d": 541,
-    "updatedAt": "2026-12-31T05:07:41Z",
-    "license": "NOASSERTION",
-    "url": "https://github.com/modelcontextprotocol/servers",
-    "config": null,
-    "homepage": "https://modelcontextprotocol.io",
-    "rankScore": 618.2
+    "rankScore": 619.53
   },
   {
     "id": "mksglu--context-mode",
@@ -132,15 +86,61 @@
       "antigravity",
       "kiro"
     ],
-    "stars": 45417,
-    "starsDelta7d": 1166,
-    "starsDelta30d": 7649,
-    "updatedAt": "2026-12-31T03:26:52Z",
+    "stars": 45516,
+    "starsDelta7d": 1097,
+    "starsDelta30d": 7748,
+    "updatedAt": "2027-01-01T08:01:19Z",
     "license": "NOASSERTION",
     "url": "https://github.com/mksglu/context-mode",
     "config": null,
     "homepage": "https://contextmode.ai/engine",
-    "rankScore": 618.02
+    "rankScore": 617.23
+  },
+  {
+    "id": "modelcontextprotocol--servers",
+    "repo": "modelcontextprotocol/servers",
+    "name": "reference-servers",
+    "description": "Model Context Protocol Reference Servers",
+    "category": "Dev",
+    "tags": [],
+    "stars": 93351,
+    "starsDelta7d": 183,
+    "starsDelta30d": 557,
+    "updatedAt": "2026-12-31T05:07:41Z",
+    "license": "NOASSERTION",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "config": null,
+    "homepage": "https://modelcontextprotocol.io",
+    "rankScore": 616.27
+  },
+  {
+    "id": "ChromeDevTools--chrome-devtools-mcp",
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "name": "chrome-devtools-mcp",
+    "description": "Chrome DevTools for coding agents",
+    "category": "Browser",
+    "tags": [
+      "puppeteer",
+      "chrome-devtools",
+      "browser",
+      "chrome",
+      "debugging"
+    ],
+    "stars": 65092,
+    "starsDelta7d": 406,
+    "starsDelta30d": 1609,
+    "updatedAt": "2026-12-30T12:28:44Z",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "config": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "homepage": "https://developer.chrome.com/docs/devtools/agents",
+    "rankScore": 613.71
   },
   {
     "id": "upstash--context7",
@@ -151,10 +151,10 @@
     "tags": [
       "vibe-coding"
     ],
-    "stars": 67200,
-    "starsDelta7d": 299,
-    "starsDelta30d": 896,
-    "updatedAt": "2026-12-31T12:37:32Z",
+    "stars": 67232,
+    "starsDelta7d": 288,
+    "starsDelta30d": 928,
+    "updatedAt": "2027-01-01T02:01:28Z",
     "license": "MIT",
     "url": "https://github.com/upstash/context7",
     "config": {
@@ -165,31 +165,7 @@
       }
     },
     "homepage": "https://context7.com",
-    "rankScore": 611.82
-  },
-  {
-    "id": "microsoft--playwright-mcp",
-    "repo": "microsoft/playwright-mcp",
-    "name": "playwright-mcp",
-    "description": "Playwright MCP server",
-    "category": "Browser",
-    "tags": [
-      "playwright"
-    ],
-    "stars": 41711,
-    "starsDelta7d": 300,
-    "starsDelta30d": 761,
-    "updatedAt": "2026-12-28T21:48:33Z",
-    "license": "Apache-2.0",
-    "url": "https://github.com/microsoft/playwright-mcp",
-    "config": {
-      "command": "npx",
-      "args": [
-        "@playwright/mcp@latest"
-      ]
-    },
-    "homepage": "https://www.npmjs.com/package/@playwright/mcp",
-    "rankScore": 588.55
+    "rankScore": 610.73
   },
   {
     "id": "DeusData--codebase-memory-mcp",
@@ -204,10 +180,10 @@
       "knowledge-graph",
       "sqlite"
     ],
-    "stars": 50513,
-    "starsDelta7d": 173,
-    "starsDelta30d": 563,
-    "updatedAt": "2026-12-27T14:14:26Z",
+    "stars": 50533,
+    "starsDelta7d": 162,
+    "starsDelta30d": 583,
+    "updatedAt": "2027-01-01T12:23:29Z",
     "license": "MIT",
     "url": "https://github.com/DeusData/codebase-memory-mcp",
     "config": {
@@ -218,7 +194,31 @@
       ]
     },
     "homepage": "https://deusdata.github.io/codebase-memory-mcp/",
-    "rankScore": 586.03
+    "rankScore": 588.82
+  },
+  {
+    "id": "microsoft--playwright-mcp",
+    "repo": "microsoft/playwright-mcp",
+    "name": "playwright-mcp",
+    "description": "Playwright MCP server",
+    "category": "Browser",
+    "tags": [
+      "playwright"
+    ],
+    "stars": 41734,
+    "starsDelta7d": 283,
+    "starsDelta30d": 784,
+    "updatedAt": "2026-12-28T21:48:33Z",
+    "license": "Apache-2.0",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "config": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    "homepage": "https://www.npmjs.com/package/@playwright/mcp",
+    "rankScore": 586.55
   },
   {
     "id": "apify--apify-mcp-server",
@@ -227,10 +227,10 @@
     "description": "The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools available on the Apify Store.",
     "category": "Search",
     "tags": [],
-    "stars": 23338,
-    "starsDelta7d": 913,
-    "starsDelta30d": 913,
-    "updatedAt": "2026-12-31T12:35:59Z",
+    "stars": 23438,
+    "starsDelta7d": 1013,
+    "starsDelta30d": 1013,
+    "updatedAt": "2026-12-31T17:35:23Z",
     "license": "MIT",
     "url": "https://github.com/apify/apify-mcp-server",
     "config": {
@@ -238,7 +238,7 @@
       "url": "https://mcp.apify.com"
     },
     "homepage": "https://mcp.apify.com",
-    "rankScore": 585.24
+    "rankScore": 586.42
   },
   {
     "id": "github--github-mcp-server",
@@ -249,10 +249,10 @@
     "tags": [
       "github"
     ],
-    "stars": 35664,
-    "starsDelta7d": 152,
-    "starsDelta30d": 442,
-    "updatedAt": "2026-12-31T05:51:50Z",
+    "stars": 35680,
+    "starsDelta7d": 143,
+    "starsDelta30d": 458,
+    "updatedAt": "2026-12-31T16:24:34Z",
     "license": "MIT",
     "url": "https://github.com/github/github-mcp-server",
     "config": {
@@ -263,7 +263,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 572.33
+    "rankScore": 570.72
   },
   {
     "id": "oraios--serena",
@@ -277,15 +277,15 @@
       "programming",
       "ide"
     ],
-    "stars": 32653,
-    "starsDelta7d": 159,
-    "starsDelta30d": 496,
+    "stars": 32662,
+    "starsDelta7d": 145,
+    "starsDelta30d": 505,
     "updatedAt": "2026-12-28T13:31:03Z",
     "license": "NOASSERTION",
     "url": "https://github.com/oraios/serena",
     "config": null,
     "homepage": "https://oraios.github.io/serena",
-    "rankScore": 566.59
+    "rankScore": 564
   },
   {
     "id": "CoplayDev--unity-mcp",
@@ -300,15 +300,15 @@
       "game-development",
       "gemini"
     ],
-    "stars": 17249,
-    "starsDelta7d": 281,
-    "starsDelta30d": 281,
-    "updatedAt": "2026-12-31T06:17:31Z",
+    "stars": 17273,
+    "starsDelta7d": 305,
+    "starsDelta30d": 305,
+    "updatedAt": "2027-01-01T09:16:19Z",
     "license": "MIT",
     "url": "https://github.com/CoplayDev/unity-mcp",
     "config": null,
     "homepage": "https://coplaydev.github.io/unity-mcp/",
-    "rankScore": 551.42
+    "rankScore": 553.01
   },
   {
     "id": "czlonkowski--n8n-mcp",
@@ -320,15 +320,15 @@
       "n8n",
       "workflows"
     ],
-    "stars": 23486,
-    "starsDelta7d": 35,
-    "starsDelta30d": 113,
+    "stars": 23491,
+    "starsDelta7d": 36,
+    "starsDelta30d": 118,
     "updatedAt": "2026-12-28T09:39:56Z",
     "license": "MIT",
     "url": "https://github.com/czlonkowski/n8n-mcp",
     "config": null,
     "homepage": "https://www.n8n-mcp.com/",
-    "rankScore": 526.21
+    "rankScore": 525.68
   },
   {
     "id": "googleapis--mcp-toolbox",
@@ -343,9 +343,9 @@
       "bigquery",
       "elasticsearch"
     ],
-    "stars": 17400,
-    "starsDelta7d": 39,
-    "starsDelta30d": 39,
+    "stars": 17408,
+    "starsDelta7d": 47,
+    "starsDelta30d": 47,
     "updatedAt": "2026-12-31T08:37:28Z",
     "license": "Apache-2.0",
     "url": "https://github.com/googleapis/mcp-toolbox",
@@ -359,7 +359,7 @@
       ]
     },
     "homepage": "https://mcp-toolbox.dev/documentation/introduction/",
-    "rankScore": 517.97
+    "rankScore": 520.14
   },
   {
     "id": "GLips--Figma-Context-MCP",
@@ -371,9 +371,9 @@
       "figma",
       "typescript"
     ],
-    "stars": 16519,
-    "starsDelta7d": 39,
-    "starsDelta30d": 83,
+    "stars": 16523,
+    "starsDelta7d": 37,
+    "starsDelta30d": 87,
     "updatedAt": "2026-12-20T06:26:13Z",
     "license": "MIT",
     "url": "https://github.com/GLips/Figma-Context-MCP",
@@ -389,7 +389,7 @@
       }
     },
     "homepage": "https://www.framelink.ai/",
-    "rankScore": 504.62
+    "rankScore": 502.73
   },
   {
     "id": "mendableai--firecrawl-mcp-server",
@@ -404,10 +404,10 @@
       "firecrawl",
       "firecrawl-ai"
     ],
-    "stars": 8184,
-    "starsDelta7d": 49,
-    "starsDelta30d": 133,
-    "updatedAt": "2026-12-31T03:52:17Z",
+    "stars": 8192,
+    "starsDelta7d": 56,
+    "starsDelta30d": 141,
+    "updatedAt": "2026-12-31T13:21:03Z",
     "license": "MIT",
     "url": "https://github.com/mendableai/firecrawl-mcp-server",
     "config": {
@@ -421,7 +421,7 @@
       }
     },
     "homepage": "https://firecrawl.dev",
-    "rankScore": 488.9
+    "rankScore": 490.59
   },
   {
     "id": "awslabs--mcp",
@@ -436,15 +436,15 @@
       "mcp-host",
       "mcp-tools"
     ],
-    "stars": 10087,
-    "starsDelta7d": 25,
-    "starsDelta30d": 65,
-    "updatedAt": "2026-12-31T02:43:53Z",
+    "stars": 10085,
+    "starsDelta7d": 22,
+    "starsDelta30d": 63,
+    "updatedAt": "2026-12-31T15:40:30Z",
     "license": "Apache-2.0",
     "url": "https://github.com/awslabs/mcp",
     "config": null,
     "homepage": "https://awslabs.github.io/mcp/",
-    "rankScore": 486.57
+    "rankScore": 483.95
   },
   {
     "id": "LaurieWired--GhidraMCP",
@@ -453,9 +453,9 @@
     "description": "MCP Server for Ghidra",
     "category": "Security",
     "tags": [],
-    "stars": 12444,
-    "starsDelta7d": 49,
-    "starsDelta30d": 49,
+    "stars": 12455,
+    "starsDelta7d": 60,
+    "starsDelta30d": 60,
     "updatedAt": "2026-10-10T20:08:37Z",
     "license": "Apache-2.0",
     "url": "https://github.com/LaurieWired/GhidraMCP",
@@ -470,7 +470,7 @@
       ]
     },
     "homepage": null,
-    "rankScore": 477.46
+    "rankScore": 480.95
   },
   {
     "id": "BrowserMCP--mcp",
@@ -482,15 +482,15 @@
       "browser-automation",
       "browser-extension"
     ],
-    "stars": 7575,
-    "starsDelta7d": 30,
-    "starsDelta30d": 30,
+    "stars": 7576,
+    "starsDelta7d": 31,
+    "starsDelta30d": 31,
     "updatedAt": "2026-12-29T01:51:11Z",
     "license": "Apache-2.0",
     "url": "https://github.com/BrowserMCP/mcp",
     "config": null,
     "homepage": "https://browsermcp.io",
-    "rankScore": 475.15
+    "rankScore": 474.69
   },
   {
     "id": "mrexodia--ida-pro-mcp",
@@ -505,15 +505,15 @@
       "reverse-engineering",
       "aiagent"
     ],
-    "stars": 13907,
-    "starsDelta7d": 11,
-    "starsDelta30d": 11,
+    "stars": 13913,
+    "starsDelta7d": 17,
+    "starsDelta30d": 17,
     "updatedAt": "2026-12-02T01:21:22Z",
     "license": "MIT",
     "url": "https://github.com/mrexodia/ida-pro-mcp",
     "config": null,
     "homepage": "https://plugins.hex-rays.com/mrexodia/ida-pro-mcp",
-    "rankScore": 458.02
+    "rankScore": 464.56
   },
   {
     "id": "sooperset--mcp-atlassian",
@@ -526,9 +526,9 @@
       "confluence",
       "jira"
     ],
-    "stars": 6261,
-    "starsDelta7d": 15,
-    "starsDelta30d": 15,
+    "stars": 6260,
+    "starsDelta7d": 14,
+    "starsDelta30d": 14,
     "updatedAt": "2026-12-31T03:18:32Z",
     "license": "MIT",
     "url": "https://github.com/sooperset/mcp-atlassian",
@@ -544,33 +544,7 @@
       }
     },
     "homepage": "https://mcp-atlassian.soomiles.com",
-    "rankScore": 457.45
-  },
-  {
-    "id": "exa-labs--exa-mcp-server",
-    "repo": "exa-labs/exa-mcp-server",
-    "name": "exa-mcp-server",
-    "description": "Exa MCP for web search and web crawling!",
-    "category": "Search",
-    "tags": [
-      "code-search",
-      "codesearch",
-      "crawling",
-      "web-search",
-      "websearch"
-    ],
-    "stars": 5392,
-    "starsDelta7d": 20,
-    "starsDelta30d": 20,
-    "updatedAt": "2026-12-19T03:34:34Z",
-    "license": "MIT",
-    "url": "https://github.com/exa-labs/exa-mcp-server",
-    "config": {
-      "type": "http",
-      "url": "https://mcp.exa.ai/mcp"
-    },
-    "homepage": "https://exa.ai/docs/reference/exa-mcp",
-    "rankScore": 443.69
+    "rankScore": 455.3
   },
   {
     "id": "zilliztech--claude-context",
@@ -585,9 +559,9 @@
       "embedding",
       "nodejs"
     ],
-    "stars": 12801,
-    "starsDelta7d": 5,
-    "starsDelta30d": 5,
+    "stars": 12803,
+    "starsDelta7d": 7,
+    "starsDelta30d": 7,
     "updatedAt": "2026-11-24T09:49:54Z",
     "license": "MIT",
     "url": "https://github.com/zilliztech/claude-context",
@@ -602,7 +576,33 @@
       }
     },
     "homepage": "https://github.com/zilliztech/claude-context/tree/master/docs",
-    "rankScore": 441.85
+    "rankScore": 446.86
+  },
+  {
+    "id": "exa-labs--exa-mcp-server",
+    "repo": "exa-labs/exa-mcp-server",
+    "name": "exa-mcp-server",
+    "description": "Exa MCP for web search and web crawling!",
+    "category": "Search",
+    "tags": [
+      "code-search",
+      "codesearch",
+      "crawling",
+      "web-search",
+      "websearch"
+    ],
+    "stars": 5397,
+    "starsDelta7d": 25,
+    "starsDelta30d": 25,
+    "updatedAt": "2026-12-19T03:34:34Z",
+    "license": "MIT",
+    "url": "https://github.com/exa-labs/exa-mcp-server",
+    "config": {
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp"
+    },
+    "homepage": "https://exa.ai/docs/reference/exa-mcp",
+    "rankScore": 446.43
   },
   {
     "id": "taylorwilsdon--google_workspace_mcp",
@@ -617,15 +617,15 @@
       "llm-tools",
       "google-chat"
     ],
-    "stars": 3714,
-    "starsDelta7d": 18,
-    "starsDelta30d": 18,
+    "stars": 3716,
+    "starsDelta7d": 20,
+    "starsDelta30d": 20,
     "updatedAt": "2026-12-30T19:24:50Z",
     "license": "MIT",
     "url": "https://github.com/taylorwilsdon/google_workspace_mcp",
     "config": null,
     "homepage": "https://workspacemcp.com",
-    "rankScore": 437.43
+    "rankScore": 438.17
   },
   {
     "id": "idosal--git-mcp",
@@ -638,9 +638,9 @@
       "copilot",
       "git"
     ],
-    "stars": 8595,
-    "starsDelta7d": 11,
-    "starsDelta30d": 11,
+    "stars": 8596,
+    "starsDelta7d": 12,
+    "starsDelta30d": 12,
     "updatedAt": "2026-05-08T14:21:24Z",
     "license": "Apache-2.0",
     "url": "https://github.com/idosal/git-mcp",
@@ -649,7 +649,7 @@
       "url": "https://gitmcp.io/OWNER/REPO"
     },
     "homepage": "https://gitmcp.io",
-    "rankScore": 436.6
+    "rankScore": 437.99
   },
   {
     "id": "grafana--mcp-grafana",
@@ -661,7 +661,7 @@
     "stars": 3835,
     "starsDelta7d": 14,
     "starsDelta30d": 14,
-    "updatedAt": "2026-12-31T07:04:26Z",
+    "updatedAt": "2027-01-01T09:58:31Z",
     "license": "Apache-2.0",
     "url": "https://github.com/grafana/mcp-grafana",
     "config": {
@@ -675,7 +675,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 435.2
+    "rankScore": 435.3
   },
   {
     "id": "cloudflare--mcp-server-cloudflare",
@@ -684,9 +684,9 @@
     "description": "Product specific Cloudflare MCP servers",
     "category": "Cloud",
     "tags": [],
-    "stars": 4563,
-    "starsDelta7d": 10,
-    "starsDelta30d": 32,
+    "stars": 4565,
+    "starsDelta7d": 12,
+    "starsDelta30d": 34,
     "updatedAt": "2026-12-21T10:57:48Z",
     "license": "Apache-2.0",
     "url": "https://github.com/cloudflare/mcp-server-cloudflare",
@@ -695,7 +695,7 @@
       "url": "https://mcp.cloudflare.com/mcp"
     },
     "homepage": null,
-    "rankScore": 427.52
+    "rankScore": 429.42
   },
   {
     "id": "blazickjp--arxiv-mcp-server",
@@ -710,9 +710,9 @@
       "research",
       "python"
     ],
-    "stars": 3368,
-    "starsDelta7d": 8,
-    "starsDelta30d": 8,
+    "stars": 3370,
+    "starsDelta7d": 10,
+    "starsDelta30d": 10,
     "updatedAt": "2026-12-30T00:40:57Z",
     "license": "Apache-2.0",
     "url": "https://github.com/blazickjp/arxiv-mcp-server",
@@ -723,7 +723,33 @@
       ]
     },
     "homepage": "https://www.pulsemcp.com/servers/blazickjp-arxiv-mcp-server",
-    "rankScore": 419.42
+    "rankScore": 421.92
+  },
+  {
+    "id": "stripe--agent-toolkit",
+    "repo": "stripe/agent-toolkit",
+    "name": "ai",
+    "description": "One-stop shop for building AI-powered products and businesses with Stripe.",
+    "category": "Data",
+    "tags": [
+      "llm-agents",
+      "python",
+      "typescript",
+      "workflows",
+      "gemini-cli-extension"
+    ],
+    "stars": 2187,
+    "starsDelta7d": 23,
+    "starsDelta30d": 54,
+    "updatedAt": "2026-12-31T23:20:46Z",
+    "license": "MIT",
+    "url": "https://github.com/stripe/agent-toolkit",
+    "config": {
+      "type": "http",
+      "url": "https://mcp.stripe.com"
+    },
+    "homepage": "https://docs.stripe.com/agents",
+    "rankScore": 418.64
   },
   {
     "id": "makenotion--notion-mcp-server",
@@ -749,7 +775,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 418.85
+    "rankScore": 417.84
   },
   {
     "id": "crystaldba--postgres-mcp",
@@ -758,9 +784,9 @@
     "description": "Postgres MCP Pro provides configurable read/write access and performance analysis for you and your AI agents.",
     "category": "Data",
     "tags": [],
-    "stars": 3568,
-    "starsDelta7d": 6,
-    "starsDelta30d": 6,
+    "stars": 3569,
+    "starsDelta7d": 7,
+    "starsDelta30d": 7,
     "updatedAt": "2026-12-25T07:14:50Z",
     "license": "MIT",
     "url": "https://github.com/crystaldba/postgres-mcp",
@@ -775,53 +801,98 @@
       }
     },
     "homepage": null,
-    "rankScore": 412.83
+    "rankScore": 414.15
   },
   {
-    "id": "supabase-community--supabase-mcp",
-    "repo": "supabase-community/supabase-mcp",
-    "name": "supabase",
-    "description": "Connect Supabase to your AI assistants",
-    "category": "Data",
+    "id": "MarkusPfundstein--mcp-obsidian",
+    "repo": "MarkusPfundstein/mcp-obsidian",
+    "name": "mcp-obsidian",
+    "description": "MCP server that interacts with Obsidian via the Obsidian rest API community plugin",
+    "category": "Productivity",
     "tags": [],
-    "stars": 3077,
-    "starsDelta7d": 6,
-    "starsDelta30d": 22,
-    "updatedAt": "2026-12-30T23:23:15Z",
-    "license": "Apache-2.0",
-    "url": "https://github.com/supabase-community/supabase-mcp",
+    "stars": 4600,
+    "starsDelta7d": 10,
+    "starsDelta30d": 10,
+    "updatedAt": "2026-08-31T11:49:01Z",
+    "license": "MIT",
+    "url": "https://github.com/MarkusPfundstein/mcp-obsidian",
     "config": {
-      "type": "http",
-      "url": "https://mcp.supabase.com/mcp"
+      "command": "uvx",
+      "args": [
+        "mcp-obsidian"
+      ],
+      "env": {
+        "OBSIDIAN_API_KEY": "YOUR_API_KEY"
+      }
     },
-    "homepage": "https://supabase.com/mcp",
-    "rankScore": 412.08
+    "homepage": null,
+    "rankScore": 407.94
   },
   {
-    "id": "stripe--agent-toolkit",
-    "repo": "stripe/agent-toolkit",
-    "name": "ai",
-    "description": "One-stop shop for building AI-powered products and businesses with Stripe.",
-    "category": "Data",
-    "tags": [
-      "llm-agents",
-      "python",
-      "typescript",
-      "workflows",
-      "gemini-cli-extension"
-    ],
-    "stars": 2181,
-    "starsDelta7d": 19,
-    "starsDelta30d": 48,
-    "updatedAt": "2026-12-24T20:11:38Z",
+    "id": "microsoft--mcp",
+    "repo": "microsoft/mcp",
+    "name": "mcp",
+    "description": "Catalog of official Microsoft MCP (Model Context Protocol) server implementations for AI-powered data access and tool integration",
+    "category": "Cloud",
+    "tags": [],
+    "stars": 3969,
+    "starsDelta7d": 2,
+    "starsDelta30d": 2,
+    "updatedAt": "2026-12-31T03:26:24Z",
     "license": "MIT",
-    "url": "https://github.com/stripe/agent-toolkit",
+    "url": "https://github.com/microsoft/mcp",
+    "config": null,
+    "homepage": null,
+    "rankScore": 407.56
+  },
+  {
+    "id": "antvis--mcp-server-chart",
+    "repo": "antvis/mcp-server-chart",
+    "name": "mcp-server-chart",
+    "description": "🤖 A visualization mcp & skills contains 25+ visual charts using @antvis. Using for chart generation and data analysis.",
+    "category": "Design",
+    "tags": [
+      "antv",
+      "visualization"
+    ],
+    "stars": 4458,
+    "starsDelta7d": 2,
+    "starsDelta30d": 2,
+    "updatedAt": "2026-12-25T08:22:09Z",
+    "license": "MIT",
+    "url": "https://github.com/antvis/mcp-server-chart",
     "config": {
-      "type": "http",
-      "url": "https://mcp.stripe.com"
+      "command": "npx",
+      "args": [
+        "-y",
+        "@antv/mcp-server-chart"
+      ]
     },
-    "homepage": "https://docs.stripe.com/agents",
-    "rankScore": 409.24
+    "homepage": "https://github.com/antvis/mcp-server-chart",
+    "rankScore": 406.81
+  },
+  {
+    "id": "tavily-ai--tavily-mcp",
+    "repo": "tavily-ai/tavily-mcp",
+    "name": "tavily-mcp",
+    "description": "Production ready MCP server with real-time search, extract, map & crawl.",
+    "category": "Search",
+    "tags": [],
+    "stars": 2560,
+    "starsDelta7d": 11,
+    "starsDelta30d": 11,
+    "updatedAt": "2026-12-24T10:10:44Z",
+    "license": "MIT",
+    "url": "https://github.com/tavily-ai/tavily-mcp",
+    "config": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://mcp.tavily.com/mcp"
+      ]
+    },
+    "homepage": null,
+    "rankScore": 405.89
   },
   {
     "id": "perplexityai--modelcontextprotocol",
@@ -847,127 +918,27 @@
       }
     },
     "homepage": "https://docs.perplexity.ai/guides/mcp-server",
-    "rankScore": 406.68
+    "rankScore": 405.66
   },
   {
-    "id": "tavily-ai--tavily-mcp",
-    "repo": "tavily-ai/tavily-mcp",
-    "name": "tavily-mcp",
-    "description": "Production ready MCP server with real-time search, extract, map & crawl.",
-    "category": "Search",
+    "id": "supabase-community--supabase-mcp",
+    "repo": "supabase-community/supabase-mcp",
+    "name": "supabase",
+    "description": "Connect Supabase to your AI assistants",
+    "category": "Data",
     "tags": [],
-    "stars": 2558,
-    "starsDelta7d": 9,
-    "starsDelta30d": 9,
-    "updatedAt": "2026-12-24T10:10:44Z",
-    "license": "MIT",
-    "url": "https://github.com/tavily-ai/tavily-mcp",
-    "config": {
-      "command": "npx",
-      "args": [
-        "mcp-remote",
-        "https://mcp.tavily.com/mcp"
-      ]
-    },
-    "homepage": null,
-    "rankScore": 403.7
-  },
-  {
-    "id": "MarkusPfundstein--mcp-obsidian",
-    "repo": "MarkusPfundstein/mcp-obsidian",
-    "name": "mcp-obsidian",
-    "description": "MCP server that interacts with Obsidian via the Obsidian rest API community plugin",
-    "category": "Productivity",
-    "tags": [],
-    "stars": 4597,
-    "starsDelta7d": 7,
-    "starsDelta30d": 7,
-    "updatedAt": "2026-08-31T11:49:01Z",
-    "license": "MIT",
-    "url": "https://github.com/MarkusPfundstein/mcp-obsidian",
-    "config": {
-      "command": "uvx",
-      "args": [
-        "mcp-obsidian"
-      ],
-      "env": {
-        "OBSIDIAN_API_KEY": "YOUR_API_KEY"
-      }
-    },
-    "homepage": null,
-    "rankScore": 402.38
-  },
-  {
-    "id": "antvis--mcp-server-chart",
-    "repo": "antvis/mcp-server-chart",
-    "name": "mcp-server-chart",
-    "description": "🤖 A visualization mcp & skills contains 25+ visual charts using @antvis. Using for chart generation and data analysis.",
-    "category": "Design",
-    "tags": [
-      "antv",
-      "visualization"
-    ],
-    "stars": 4457,
-    "starsDelta7d": 1,
-    "starsDelta30d": 1,
-    "updatedAt": "2026-12-25T08:22:09Z",
-    "license": "MIT",
-    "url": "https://github.com/antvis/mcp-server-chart",
-    "config": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@antv/mcp-server-chart"
-      ]
-    },
-    "homepage": "https://github.com/antvis/mcp-server-chart",
-    "rankScore": 400.78
-  },
-  {
-    "id": "containers--kubernetes-mcp-server",
-    "repo": "containers/kubernetes-mcp-server",
-    "name": "kubernetes-mcp-server",
-    "description": "Model Context Protocol (MCP) server for Kubernetes and OpenShift",
-    "category": "Cloud",
-    "tags": [
-      "containers",
-      "context",
-      "kubernetes",
-      "model",
-      "openshift"
-    ],
-    "stars": 2371,
-    "starsDelta7d": 5,
-    "starsDelta30d": 5,
-    "updatedAt": "2026-12-31T01:03:20Z",
+    "stars": 3076,
+    "starsDelta7d": 4,
+    "starsDelta30d": 21,
+    "updatedAt": "2026-12-30T23:23:15Z",
     "license": "Apache-2.0",
-    "url": "https://github.com/containers/kubernetes-mcp-server",
+    "url": "https://github.com/supabase-community/supabase-mcp",
     "config": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "kubernetes-mcp-server@latest"
-      ]
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
     },
-    "homepage": null,
-    "rankScore": 398.15
-  },
-  {
-    "id": "microsoft--mcp",
-    "repo": "microsoft/mcp",
-    "name": "mcp",
-    "description": "Catalog of official Microsoft MCP (Model Context Protocol) server implementations for AI-powered data access and tool integration",
-    "category": "Cloud",
-    "tags": [],
-    "stars": 3967,
-    "starsDelta7d": 0,
-    "starsDelta30d": 0,
-    "updatedAt": "2026-12-31T03:26:24Z",
-    "license": "MIT",
-    "url": "https://github.com/microsoft/mcp",
-    "config": null,
-    "homepage": null,
-    "rankScore": 389.47
+    "homepage": "https://supabase.com/mcp",
+    "rankScore": 405.2
   },
   {
     "id": "brave--brave-search-mcp-server",
@@ -976,10 +947,10 @@
     "description": "",
     "category": "Search",
     "tags": [],
-    "stars": 1676,
-    "starsDelta7d": 14,
-    "starsDelta30d": 14,
-    "updatedAt": "2026-12-20T01:10:00Z",
+    "stars": 1678,
+    "starsDelta7d": 16,
+    "starsDelta30d": 16,
+    "updatedAt": "2026-12-31T20:18:52Z",
     "license": "MIT",
     "url": "https://github.com/brave/brave-search-mcp-server",
     "config": {
@@ -995,7 +966,36 @@
       }
     },
     "homepage": null,
-    "rankScore": 388.02
+    "rankScore": 401.02
+  },
+  {
+    "id": "containers--kubernetes-mcp-server",
+    "repo": "containers/kubernetes-mcp-server",
+    "name": "kubernetes-mcp-server",
+    "description": "Model Context Protocol (MCP) server for Kubernetes and OpenShift",
+    "category": "Cloud",
+    "tags": [
+      "containers",
+      "context",
+      "kubernetes",
+      "model",
+      "openshift"
+    ],
+    "stars": 2372,
+    "starsDelta7d": 6,
+    "starsDelta30d": 6,
+    "updatedAt": "2026-12-31T01:03:20Z",
+    "license": "Apache-2.0",
+    "url": "https://github.com/containers/kubernetes-mcp-server",
+    "config": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "kubernetes-mcp-server@latest"
+      ]
+    },
+    "homepage": null,
+    "rankScore": 399.83
   },
   {
     "id": "MicrosoftDocs--mcp",
@@ -1021,7 +1021,7 @@
       "url": "https://learn.microsoft.com/api/mcp"
     },
     "homepage": "https://learn.microsoft.com",
-    "rankScore": 384.41
+    "rankScore": 383.39
   },
   {
     "id": "getsentry--sentry-mcp",
@@ -1034,10 +1034,10 @@
       "agentic-workflow",
       "cli"
     ],
-    "stars": 1023,
-    "starsDelta7d": 15,
-    "starsDelta30d": 32,
-    "updatedAt": "2026-12-31T11:57:37Z",
+    "stars": 1024,
+    "starsDelta7d": 14,
+    "starsDelta30d": 33,
+    "updatedAt": "2026-12-31T22:52:53Z",
     "license": "NOASSERTION",
     "url": "https://github.com/getsentry/sentry-mcp",
     "config": {
@@ -1045,7 +1045,7 @@
       "url": "https://mcp.sentry.dev/mcp"
     },
     "homepage": "https://mcp.sentry.dev",
-    "rankScore": 379.17
+    "rankScore": 377.52
   },
   {
     "id": "executeautomation--mcp-playwright",
@@ -1071,29 +1071,30 @@
     "rankScore": 375.47
   },
   {
-    "id": "hashicorp--terraform-mcp-server",
-    "repo": "hashicorp/terraform-mcp-server",
-    "name": "terraform-mcp-server",
-    "description": "The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.",
-    "category": "Cloud",
-    "tags": [],
-    "stars": 1577,
-    "starsDelta7d": 2,
-    "starsDelta30d": 12,
-    "updatedAt": "2026-12-30T12:12:19Z",
-    "license": "MPL-2.0",
-    "url": "https://github.com/hashicorp/terraform-mcp-server",
+    "id": "atlassian--atlassian-mcp-server",
+    "repo": "atlassian/atlassian-mcp-server",
+    "name": "atlassian-rovo",
+    "description": "Official remote MCP server for Atlassian. Securely connect Jira, Confluence, Jira Service Management, Bitbucket, and Compass to Claude, ChatGPT, Cursor, VS Code, and other AI tools using OAuth 2.1 or API tokens.",
+    "category": "Productivity",
+    "tags": [
+      "atlassian",
+      "bitbucket",
+      "chatgpt",
+      "compass",
+      "confluence"
+    ],
+    "stars": 1234,
+    "starsDelta7d": 9,
+    "starsDelta30d": 9,
+    "updatedAt": "2026-12-21T23:29:27Z",
+    "license": "Apache-2.0",
+    "url": "https://github.com/atlassian/atlassian-mcp-server",
     "config": {
-      "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "hashicorp/terraform-mcp-server:1.5.0"
-      ]
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
     },
-    "homepage": null,
-    "rankScore": 367.88
+    "homepage": "https://atlassian.com/platform/rovo-mcp",
+    "rankScore": 368.6
   },
   {
     "id": "qdrant--mcp-server-qdrant",
@@ -1105,9 +1106,9 @@
       "semantic-search",
       "windsurf"
     ],
-    "stars": 1593,
-    "starsDelta7d": 3,
-    "starsDelta30d": 3,
+    "stars": 1594,
+    "starsDelta7d": 4,
+    "starsDelta30d": 4,
     "updatedAt": "2026-12-22T18:13:09Z",
     "license": "Apache-2.0",
     "url": "https://github.com/qdrant/mcp-server-qdrant",
@@ -1123,33 +1124,7 @@
       }
     },
     "homepage": "https://qdrant.tech",
-    "rankScore": 365.56
-  },
-  {
-    "id": "atlassian--atlassian-mcp-server",
-    "repo": "atlassian/atlassian-mcp-server",
-    "name": "atlassian-rovo",
-    "description": "Official remote MCP server for Atlassian. Securely connect Jira, Confluence, Jira Service Management, Bitbucket, and Compass to Claude, ChatGPT, Cursor, VS Code, and other AI tools using OAuth 2.1 or API tokens.",
-    "category": "Productivity",
-    "tags": [
-      "atlassian",
-      "bitbucket",
-      "chatgpt",
-      "compass",
-      "confluence"
-    ],
-    "stars": 1231,
-    "starsDelta7d": 6,
-    "starsDelta30d": 6,
-    "updatedAt": "2026-12-21T23:29:27Z",
-    "license": "Apache-2.0",
-    "url": "https://github.com/atlassian/atlassian-mcp-server",
-    "config": {
-      "type": "http",
-      "url": "https://mcp.atlassian.com/v2/mcp"
-    },
-    "homepage": "https://atlassian.com/platform/rovo-mcp",
-    "rankScore": 363.32
+    "rankScore": 368.45
   },
   {
     "id": "korotovsky--slack-mcp-server",
@@ -1163,15 +1138,40 @@
       "slack-api",
       "govslack"
     ],
-    "stars": 1943,
-    "starsDelta7d": 6,
-    "starsDelta30d": 6,
+    "stars": 1945,
+    "starsDelta7d": 8,
+    "starsDelta30d": 8,
     "updatedAt": "2026-07-16T17:14:22Z",
     "license": "MIT",
     "url": "https://github.com/korotovsky/slack-mcp-server",
     "config": null,
     "homepage": null,
-    "rankScore": 362.67
+    "rankScore": 367.08
+  },
+  {
+    "id": "hashicorp--terraform-mcp-server",
+    "repo": "hashicorp/terraform-mcp-server",
+    "name": "terraform-mcp-server",
+    "description": "The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.",
+    "category": "Cloud",
+    "tags": [],
+    "stars": 1577,
+    "starsDelta7d": 1,
+    "starsDelta30d": 12,
+    "updatedAt": "2026-12-30T12:12:19Z",
+    "license": "MPL-2.0",
+    "url": "https://github.com/hashicorp/terraform-mcp-server",
+    "config": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "hashicorp/terraform-mcp-server:1.5.0"
+      ]
+    },
+    "homepage": null,
+    "rankScore": 359.82
   },
   {
     "id": "mongodb-js--mongodb-mcp-server",
@@ -1202,7 +1202,7 @@
       }
     },
     "homepage": null,
-    "rankScore": 356.09
+    "rankScore": 355.07
   },
   {
     "id": "Flux159--mcp-server-kubernetes",
@@ -1228,7 +1228,7 @@
       ]
     },
     "homepage": "https://www.npmjs.com/package/mcp-server-kubernetes",
-    "rankScore": 343.81
+    "rankScore": 342.79
   },
   {
     "id": "ClickHouse--mcp-clickhouse",
@@ -1245,7 +1245,7 @@
     "url": "https://github.com/ClickHouse/mcp-clickhouse",
     "config": null,
     "homepage": null,
-    "rankScore": 326.26
+    "rankScore": 325.24
   },
   {
     "id": "neondatabase--mcp-server-neon",
@@ -1257,7 +1257,7 @@
     "stars": 675,
     "starsDelta7d": 1,
     "starsDelta30d": 1,
-    "updatedAt": "2026-12-31T00:38:06Z",
+    "updatedAt": "2026-12-31T20:38:41Z",
     "license": "MIT",
     "url": "https://github.com/neondatabase/mcp-server-neon",
     "config": {
@@ -1265,7 +1265,7 @@
       "url": "https://mcp.neon.tech/mcp"
     },
     "homepage": "https://mcp-server-neon-jet.vercel.app",
-    "rankScore": 324.54
+    "rankScore": 324.35
   },
   {
     "id": "redis--mcp-redis",
@@ -1295,7 +1295,7 @@
       ]
     },
     "homepage": "https://redis.io/docs/latest/integrate/redis-mcp/",
-    "rankScore": 313.58
+    "rankScore": 312.57
   },
   {
     "id": "vercel--next-devtools-mcp",
