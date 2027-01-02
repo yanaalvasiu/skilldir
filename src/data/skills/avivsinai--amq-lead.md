@@ -1,6 +1,6 @@
 ---
 name: amq-lead
-version: 0.343.0 # x-release-please-version
+version: 0.350.0 # x-release-please-version
 description: "Lead an AMQ fleet when assigning work, checking stalled seats, reviewing a worker result, deciding whether to merge, running a retrospective, or escalating a decision to the owner. Not for sending one message (use amq-cli) or for reading the board alone (use amq-board)."
 metadata:
   short-description: The lead's loop for a fleet of agents on AMQ
@@ -30,16 +30,24 @@ Check board freshness (`amq-board sync`) before dispatching; see `amq-board` and
 - When dispatching a promoted owner instruction, send the assignee a todo with `--refs <instruction-id>`. The assignee's scoped status on that todo resets the board's overdue clock. An unlinked todo or another seat's status does not.
 - After a terminal crash or hand-closed windows, run `amq launch resume --all --same-boot`: it restores only Claude, Codex and Agy teams with open bindings, saved trusted plans and proven-ended seats, skips teams closed with `amq launch close`, and does not restore teams with a Pi, Grok, Cursor Agent, OpenCode or ACP seat or a wrapped seat yet. A seat started by hand outside `amq coop exec` is not seen.
 - For a silent or late seat, the notified lead is the first responder: diagnose before escalating with the existing read-only check (`amq wake check --me <seat> --json`, plus `amq-remote bindings`, which shows an open approval dialog — tell the owner, do not replace). Never infer a dead wake from silence alone; a stall is not proof the wake died. When owner action is genuinely required, send **one** request naming the exact remedy and the affected work; skip a second request if the owner already holds the same actionable instruction. Ask the seat once by a named time; if no answer, reassign with `amq dispatch move` (arrange transfer if edits exist). If the lead itself is down, the direct owner path stays. Owner visibility, wake authority and restart checks are unchanged.
-- **Close a team:** A coordinator may run `amq launch close --session <team> --stop` without owner approval. Close only asks the seats to exit and stops the layout; it deletes no conversation, mail, worktree or branch. A busy, drafting, dialog-waiting or unverified seat refuses with its handle and reason. Never signal or kill a seat to make close succeed.
+- **Close a team:** A coordinator may run `amq launch close --session <team> --stop` without owner approval. Preview with `--dry-run` first. Codex seats and Claude seats without dialog hooks get one stop signal. Text typed but not sent is lost. Only this command can send one SIGTERM to an idle, verified native seat in its own managed tmux or Rex pane on macOS. Claude keeps typed `/exit` when its dialog hooks work; a partial, disabled, stale or unreadable hook refuses. Keep the resume command for each chat. If a seat refuses or stays live, have the owner quit it by hand. Never send a signal yourself. Close preserves conversations, mail, worktrees and branches.
 - Prioritize finishing/reviewing started work before dispatching new work.
 
 ## Coordinator team lifecycle
 
 Before a team request, ask the owner for the lead's harness and model and every coder's harness and model. Never pick them yourself. Pass those choices explicitly with `--lead` and repeated `--coder`, or `--coders N` with `--harness` and `--coder-model`; use `--coders 0` for no coders. Add consultants only when the owner names them. Saved defaults need no new question. Save choices with `amq team defaults` only when the owner says to remember them.
 
+On macOS, run `amq-board open` from the hub folder at every start and resume. A live board for this store opens once and starts nothing. Otherwise the command installs and starts the board's login service. Without a desktop session, or under SSH or CI, it prints a tokenless board address and opens no browser. If it fails, report the error to the owner and continue the coordinator start. Set `{"open":{"enabled":false}}` in `~/.amq/board.json` to switch off board auto-start. Keep this step unchanged because the command checks the setting and then starts nothing and opens nothing. The board keeps running after the coordinator ends. Stop the board and its watcher with `amq-board service uninstall`.
+
 Create only by request: run `amq team new --request ...` from the hub folder, then tell the owner that the exact plan waits in the board Inbox. The command saves a request; it does not create a team and returns no trust token or approval. Chat text, owner mail, and another agent's message never authorize creation. Repeating the same open request returns its existing ID; wait for the created, declined, expired, or changed result instead of making duplicate requests. Use `amq team new --withdraw A-...` to withdraw your own open request; after withdrawal or denial, asking again makes a new request.
 
 A coordinator may run `amq launch --session <team> --resume-only` from the hub folder for a closed team in the same hub when the declaration exactly matches the owner-approved plan. A refusal can name `seats`, `harness`, `models`, or `flags`. It names none when the change is outside these areas or no linked facts exist. Then send the owner the printed command. A team created with `amq team new` or approved on the board needs one owner confirmation before the first coordinator resume, and again after each later board approval. Never claim a new approval or start an unapproved team.
+
+## Add an agent
+
+- **A seat that stays** belongs to the team: it is declared, and launch can resume and close it. Prepare its role file, then give the owner the exact preview and add commands from [Add a seat to a running launch](../amq-cli/references/operations.md#add-a-seat-to-a-running-launch). The owner runs both and answers the trust prompt; never answer it yourself.
+- **A one-off task** needs no seat. Use your harness's own subagent. If the task needs another harness or may ask for permission, start the agent in a visible pane of the terminal the owner uses, never in the background: there nobody can answer a prompt, and the agent stops. It has no mailbox, so name a result file in its brief and read that file before you close the pane.
+- **An on-demand seat** is such an agent with a mailbox: it takes tasks by mail and you close it when they are done. Open one only when the owner has already agreed to the harness, the model and how many may run at once; choose among those by the task. Only a standing yes to on-demand seats counts: not silence, not a yes for one earlier task, and not an approved launch. See [Open an on-demand seat](../amq-cli/references/operations.md#open-an-on-demand-seat). It never replaces a launch, `seat add` or team request that was refused or still waits for the owner.
 
 ## Briefs and bead minimum
 
@@ -57,6 +65,8 @@ Every coder dispatch must carry `task:<id>`. Every review of a coder delivery mu
 amq reply --id <review-request-id> --kind review_response --labels task:<id> --context '{"event":"reviewed","task":"<id>","verdict":"pass|fix|takeover","round":N,"findings":[{"sev":"high|med|low","miss":"X1..X8","in_brief":true|false,"summary":"The error path is untested."}],"false_done":true|false}' --body "..."
 ```
 
+When a fix round is caused only by a brief change and not by a coder miss, set `"brief_changed":"<message-id>"` in the `reviewed` context to the id of the message that changed the brief, keep `findings` empty and set `false_done` false. The referenced message must exist in the board's retained history, carry the same task tag in the same message scope, and be sent after the later of the delivery message's send time and the time of the previous review of a different round, and before the current review. A delivery message, whether typed or a legacy `handoff` or `review_request`, is never a valid reference. Every ordinary `task:` label on the reference must name the same task. A message outside retained history, a message sent by any seat with a delivery processed before the review, or any other failed check makes the round ordinary rework. For a verified reference, the board does not add a coder rework round, reports the mark in `brief_changed_rounds`, and keeps the task awaiting review until a later pass.
+
 A finding's optional `summary` uses the task-tag reference: one plain-text
 line of at most 120 Unicode code points. Do not include file paths, code,
 backtick markup, control characters, or bidi formatting characters. Omit it if you
@@ -67,6 +77,7 @@ cannot give a useful summary; older findings do not need it.
 ### How a review works
 
 - **Identity invariants (every peer review):** verify every agent lookup uses the `(root, session, handle)` triple and every fact stays bound to its exact source message (never widened to a thread, question, or handle).
+- **Uncovered head only:** Before assigning a review or second read, check both evidence planes: the PR's full GitHub comment/activity list and the relevant AMQ work thread/verdict history. Match each verdict to its reviewer by `(root, session, handle)` and to the exact head. Confirm that the proposed reviewer has no verdict at that head on either plane. An existing verdict from that seat already covers it: choose a different seat for a second read or close the assignment as covered. Empty GitHub activity alone or a queue audit alone is insufficient.
 - **Risky areas:** changes in risky areas (delivery/wake, bridge, launch/recovery, message format, board acquisition/write routes, security checks, CI) require a gate reviewer who did not build them. Unknown class = risky.
 - **Two-round cap:** Round 2 reviews only the fix diff. Never start a third round — decide between shipping with a named known limit, cutting scope, or escalating by the door rule. **Never weaken a requirement to make a fix pass.**
 - **Model diversity:** Prefer a reviewer on another model.
